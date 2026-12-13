@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jeux de la famille</title>
+<meta name="claude:search" content="Portail qui regroupe les jeux mobiles de la famille : Paroles Party, Blind Test Party, Praline Party, Sur le front et Globe-Trotteur. Grandes tuiles colorées avec icône, description, record personnel et bouton pour lancer chaque jeu. S'installe sur l'écran d'accueil comme une appli.">
+<meta name="theme-color" content="#160a30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: salle de jeux familiale, joyeuse, lumineuse
+   IDEA: une console de salon avec ses cartouches colorées
+   PICTURE: les cinq tuiles de jeux elles-mêmes, chacune avec son dessin
+   COLOUR and TYPE: nuit violette, tuiles rose, bleu, or, vert, orange; Lilita One + Nunito
+   LAYOUT: colonne mobile, titre court, grille de tuiles, pied discret */
+:root{color-scheme:dark;--bg:#160a30;--ink:#fff;--mute:#cbbdf3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;font-weight:700;background:radial-gradient(60% 40% at 10% 0%,#ff2e8845,transparent 70%),radial-gradient(55% 40% at 95% 5%,#2ec5ff38,transparent 70%),radial-gradient(80% 50% at 50% 105%,#b26bff45,transparent 70%),linear-gradient(#1d0b42,#120725);background-attachment:fixed;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(40px,12vw,58px);line-height:1;margin:10px 0 4px;text-align:center;color:#ffd23f;text-shadow:0 4px 0 #e0126c,0 0 30px #ffd23f70;transform:rotate(-2deg)}
+.sub{text-align:center;color:var(--mute);margin:8px 0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.grid{display:grid;gap:14px}
+.g{display:flex;gap:14px;align-items:center;text-decoration:none;color:#160a30;border-radius:26px;padding:14px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 7px 0 color-mix(in srgb,var(--b) 50%,#000),0 14px 28px #0007;transition:transform .12s;animation:in .5s both}
+.g:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--b) 50%,#000)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.g svg{flex:none;width:76px;height:76px;border-radius:20px;background:#ffffff40}
+.g b{display:block;font-family:'Lilita One';font-weight:400;font-size:25px;line-height:1.05}
+.g span{display:block;font-weight:800;font-size:14px;line-height:1.35}
+.g em{display:inline-block;margin-top:6px;font-style:normal;font-weight:900;font-size:13px;background:#160a30;color:#fff;border-radius:999px;padding:2px 10px}
+.g .lang{display:flex;gap:6px;margin-top:6px}
+.g .lang a{font-weight:900;font-size:13px;background:#160a30;color:#fff;border-radius:999px;padding:4px 10px;text-decoration:none}
+.inst{margin-top:22px;background:#ffffff12;border:2px solid #ffffff26;border-radius:18px;padding:12px 16px;color:var(--mute);font-size:14px}
+.inst b{color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <h1>Jeux de la famille</h1>
+  <p class="sub">Choisis ton jeu, et que la partie commence !</p>
+  <div class="grid" id="grid">
+    <a class="g" href="../paroles-party/" style="--a:#ff8fc0;--b:#e0126c;animation-delay:.05s">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="34" y="44" width="12" height="26" rx="5" fill="#160a30"/><rect x="28" y="40" width="24" height="8" rx="3" fill="#ffd23f"/><circle cx="40" cy="28" r="16" fill="#fff"/><path d="M28 24h24M27 30h26M36 13v30M44 13v30" stroke="#160a30" stroke-width="1.5" opacity=".35"/><text x="58" y="26" font-size="16" fill="#160a30">♪</text></svg>
+      <div><b>Paroles Party</b><span>Complète les paroles, grimpe les paliers. Solo, duel, défi du jour.</span><em id="sPP">Joue ta première partie</em></div></a>
+    <a class="g" href="../blind-test/" style="--a:#7eeaff;--b:#1592d6;animation-delay:.12s">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="26" fill="#160a30"/><circle cx="40" cy="40" r="19" fill="none" stroke="#3a2a5a" stroke-width="1.5"/><circle cx="40" cy="40" r="10" fill="#ff3d9a"/><path d="M40 30a10 10 0 0 1 10 10h-10z" fill="#facc15"/><circle cx="40" cy="40" r="2.5" fill="#160a30"/></svg>
+      <div><b>Blind Test Party</b><span>Buzzers géants et réponse au micro, en équipes ou en solo.</span><em id="sBT">Record solo : à toi de jouer</em></div></a>
+    <div class="g" style="--a:#ffe58a;--b:#e89a00;animation-delay:.19s">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 40l10-8v16zM66 40l-10-8v16z" fill="#ff3d9a"/><ellipse cx="40" cy="40" rx="18" ry="15" fill="#6b3a1a"/><ellipse cx="34" cy="34" rx="6" ry="4" fill="#fff" opacity=".35"/><path d="M28 44q12 8 24 0" stroke="#e8c48c" stroke-width="3" fill="none"/></svg>
+      <div><b>Praline Party</b><span>Tourne la roue, réponds juste et remplis ta boîte de pralines.</span>
+      <div class="lang"><a href="../praline-party/praline-party.html">Français</a><a href="../praline-party/praline-party-de.html">Deutsch</a></div></div></div>
+    <a class="g" href="../sur-le-front/" style="--a:#c79bff;--b:#7b3fd6;animation-delay:.26s">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="50" r="18" fill="#ffd6a8"/><rect x="18" y="30" width="44" height="7" rx="3" fill="#160a30"/><rect x="28" y="10" width="24" height="24" rx="4" fill="#fff"/><text x="40" y="29" font-size="18" text-anchor="middle" font-family="Lilita One,sans-serif" fill="#7b3fd6">?</text><circle cx="34" cy="50" r="2.5" fill="#160a30"/><circle cx="46" cy="50" r="2.5" fill="#160a30"/><path d="M34 58q6 5 12 0" stroke="#160a30" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <div><b>Sur le front</b><span>Le téléphone sur le front, les autres te font deviner.</span></div></a>
+    <a class="g" href="../globe-trotteur/" style="--a:#9af0a8;--b:#1f9a55;animation-delay:.33s">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="22" fill="#2ec5ff"/><path d="M28 30c6 2 8 8 4 12s2 10-4 12M46 24c-2 6 6 8 10 6M50 50c4-2 8 0 8 4" stroke="#3ddc84" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M52 14l14 8-6 2-3 6-3-5-6-2z" fill="#fff"/></svg>
+      <div><b>Globe-Trotteur</b><span>Une photo célèbre, quatre pays : où sommes-nous ?</span></div></a>
+  </div>
+  <div class="inst" id="inst"><b>Astuce :</b> ajoute cette page à l'écran d'accueil (menu ⋮ de Chrome, ou Partager puis « Sur l'écran d'accueil » sur iPhone) pour avoir tous les jeux sous une seule icône.</div>
+</main>
+<script>
+{
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const LV=[[0,'Chanteur de douche'],[200,'Choriste'],[600,'Fredonneur pro'],[1200,'Crooner'],[2500,'Diva du micro'],[5000,'Star du karaoké'],[9000,'Disque de platine'],[15000,'Légende vivante']];
+const pp=get('pp_prof',null);
+if(pp&&pp.xp){let i=0;while(i<LV.length-1&&pp.xp>=LV[i+1][0])i++;document.getElementById('sPP').textContent=`Niveau ${i+1} · ${LV[i][1]}${pp.soloBest?' · record solo '+pp.soloBest:''}`}
+const bt=get('bt_solo_best',0);if(bt)document.getElementById('sBT').textContent=`Record solo : ${bt} pts`;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('inst').remove();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
