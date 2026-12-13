@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>try{var L=localStorage.getItem('jeux_lang'),M={"fr": "index.html", "en": "index-en.html", "de": "index-de.html", "ar": "index-ar.html"};if(L&&M[L]&&L!=='fr'&&!/[?&]stay/.test(location.search))location.replace(M[L])}catch(e){}</script>
+<style>.lgsw{display:inline-flex;gap:3px;background:rgba(0,0,0,.28);border-radius:999px;padding:3px;direction:ltr}.lgsw a{font:800 12px/1 system-ui,sans-serif;color:#fff;text-decoration:none;padding:7px 8px;border-radius:999px;min-width:30px;text-align:center;opacity:.75}.lgsw a.on{background:#fff;color:#1a0b2e;opacity:1}</style>
+<style>.lgrow{display:flex;justify-content:center;margin:0 0 6px}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jeux de la famille</title>
@@ -44,6 +48,7 @@ h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(40px,12vw
 </head>
 <body>
 <main>
+  <div class="lgrow"><nav class="lgsw" aria-label="Langue / Language"><a href="index.html" class="on" lang="fr" title="Français" onclick="try{localStorage.setItem('jeux_lang','fr')}catch(e){}">FR</a><a href="index-en.html" class="" lang="en" title="English" onclick="try{localStorage.setItem('jeux_lang','en')}catch(e){}">EN</a><a href="index-de.html" class="" lang="de" title="Deutsch" onclick="try{localStorage.setItem('jeux_lang','de')}catch(e){}">DE</a><a href="index-ar.html" class="" lang="ar" title="العربية" onclick="try{localStorage.setItem('jeux_lang','ar')}catch(e){}">ع</a></nav></div>
   <h1>Jeux de la famille</h1>
   <p class="sub">Choisis ton jeu, et que la partie commence !</p>
   <div class="grid" id="grid">
@@ -53,10 +58,9 @@ h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(40px,12vw
     <a class="g" href="../blind-test/" style="--a:#7eeaff;--b:#1592d6;animation-delay:.12s">
       <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="26" fill="#160a30"/><circle cx="40" cy="40" r="19" fill="none" stroke="#3a2a5a" stroke-width="1.5"/><circle cx="40" cy="40" r="10" fill="#ff3d9a"/><path d="M40 30a10 10 0 0 1 10 10h-10z" fill="#facc15"/><circle cx="40" cy="40" r="2.5" fill="#160a30"/></svg>
       <div><b>Blind Test Party</b><span>Buzzers géants et réponse au micro, en équipes ou en solo.</span><em id="sBT">Record solo : à toi de jouer</em></div></a>
-    <div class="g" style="--a:#ffe58a;--b:#e89a00;animation-delay:.19s">
+    <a class="g" href="../praline-party/praline-party.html" style="--a:#ffe58a;--b:#e89a00;animation-delay:.19s">
       <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 40l10-8v16zM66 40l-10-8v16z" fill="#ff3d9a"/><ellipse cx="40" cy="40" rx="18" ry="15" fill="#6b3a1a"/><ellipse cx="34" cy="34" rx="6" ry="4" fill="#fff" opacity=".35"/><path d="M28 44q12 8 24 0" stroke="#e8c48c" stroke-width="3" fill="none"/></svg>
-      <div><b>Praline Party</b><span>Tourne la roue, réponds juste et remplis ta boîte de pralines.</span>
-      <div class="lang"><a href="../praline-party/praline-party.html">Français</a><a href="../praline-party/praline-party-de.html">Deutsch</a></div></div></div>
+      <div><b>Praline Party</b><span>Tourne la roue, réponds juste et remplis ta boîte de pralines.</span></div></a>
     <a class="g" href="../sur-le-front/" style="--a:#c79bff;--b:#7b3fd6;animation-delay:.26s">
       <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="50" r="18" fill="#ffd6a8"/><rect x="18" y="30" width="44" height="7" rx="3" fill="#160a30"/><rect x="28" y="10" width="24" height="24" rx="4" fill="#fff"/><text x="40" y="29" font-size="18" text-anchor="middle" font-family="Lilita One,sans-serif" fill="#7b3fd6">?</text><circle cx="34" cy="50" r="2.5" fill="#160a30"/><circle cx="46" cy="50" r="2.5" fill="#160a30"/><path d="M34 58q6 5 12 0" stroke="#160a30" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
       <div><b>Sur le front</b><span>Le téléphone sur le front, les autres te font deviner.</span></div></a>
