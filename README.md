@@ -9,6 +9,7 @@ Tous nos jeux mobiles réunis sous une seule icône.
 - 🍫 **Praline Party** : quiz à roue (français et allemand)
 - 🤔 **Sur le front** : devinettes, téléphone sur le front
 - 🌍 **Globe-Trotteur** : une photo, quatre pays
+- 🪘 **Jungle Tam-Tam** : plateau fantasy façon manga, énigmes, mini-jeux et 5 mondes
 
 ## L'installer
 Chrome : menu ⋮ puis « Ajouter à l'écran d'accueil ». iPhone : Safari, Partager, « Sur l'écran d'accueil ».

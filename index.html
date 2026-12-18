@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jeux de la famille</title>
-<meta name="claude:search" content="Portail qui regroupe les jeux mobiles de la famille : Paroles Party, Blind Test Party, Praline Party, Sur le front et Globe-Trotteur. Grandes tuiles colorées avec icône, description, record personnel et bouton pour lancer chaque jeu. S'installe sur l'écran d'accueil comme une appli.">
+<meta name="claude:search" content="Portail qui regroupe les jeux mobiles de la famille : Paroles Party, Blind Test Party, Praline Party, Sur le front, Globe-Trotteur et Jungle Tam-Tam. Grandes tuiles colorées avec icône, description, record personnel et bouton pour lancer chaque jeu. S'installe sur l'écran d'accueil comme une appli.">
 <meta name="theme-color" content="#160a30">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -67,6 +67,9 @@ h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(40px,12vw
     <a class="g" href="../globe-trotteur/" style="--a:#9af0a8;--b:#1f9a55;animation-delay:.33s">
       <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="22" fill="#2ec5ff"/><path d="M28 30c6 2 8 8 4 12s2 10-4 12M46 24c-2 6 6 8 10 6M50 50c4-2 8 0 8 4" stroke="#3ddc84" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M52 14l14 8-6 2-3 6-3-5-6-2z" fill="#fff"/></svg>
       <div><b>Globe-Trotteur</b><span>Une photo célèbre, quatre pays : où sommes-nous ?</span></div></a>
+    <a class="g" href="../jungle-tamtam/" style="--a:#d9b8ff;--b:#6a3fd0;animation-delay:.40s">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 22q10-14 22-6-12 0-16 12z" fill="#3ddc84"/><path d="M60 20q-8-12-20-4 10 0 14 10z" fill="#1f9a55"/><path d="M22 34h36l-5 32H27z" fill="#a8682f"/><ellipse cx="40" cy="34" rx="18" ry="6" fill="#f3dfb0" stroke="#160a30" stroke-width="2"/><path d="M25 48l6-5 6 5 6-5 6 5 6-5" stroke="#ff3d9a" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M52 10l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#ffd23f" stroke="#160a30" stroke-width="1.2"/><circle cx="30" cy="26" r="2" fill="#fff"/></svg>
+      <div><b>Jungle Tam-Tam</b><span>Plateau fantasy façon manga : héros, énigmes, mini-jeux et 5 mondes.</span><em id="sJT">Commence l’aventure</em></div></a>
   </div>
   <div class="inst" id="inst"><b>Astuce :</b> ajoute cette page à l'écran d'accueil (menu ⋮ de Chrome, ou Partager puis « Sur l'écran d'accueil » sur iPhone) pour avoir tous les jeux sous une seule icône.</div>
 </main>
@@ -76,6 +79,7 @@ const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.pars
 const LV=[[0,'Chanteur de douche'],[200,'Choriste'],[600,'Fredonneur pro'],[1200,'Crooner'],[2500,'Diva du micro'],[5000,'Star du karaoké'],[9000,'Disque de platine'],[15000,'Légende vivante']];
 const pp=get('pp_prof',null);
 if(pp&&pp.xp){let i=0;while(i<LV.length-1&&pp.xp>=LV[i+1][0])i++;document.getElementById('sPP').textContent=`Niveau ${i+1} · ${LV[i][1]}${pp.soloBest?' · record solo '+pp.soloBest:''}`}
+const jt=get('jt2_prog',null);if(jt&&jt.stars){const st=jt.stars.reduce((a,b)=>a+b,0),w=Math.min(5,1+jt.stars.filter(x=>x>0).length);if(st)document.getElementById('sJT').textContent=`⭐ ${st} / 15 étoiles · monde ${w} débloqué`}
 const bt=get('bt_solo_best',0);if(bt)document.getElementById('sBT').textContent=`Record solo : ${bt} pts`;
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('inst').remove();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
