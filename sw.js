@@ -1,5 +1,5 @@
 // Jeux de la famille : la page d'accueil s'ouvre même hors ligne
-const CACHE='jeux-famille-v2',FILES=['./','index.html','index-en.html','index-de.html','index-ar.html','manifest.webmanifest','favicon.svg','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const CACHE='jeux-famille-v3',FILES=['./','index.html','index-en.html','index-de.html','index-ar.html','manifest.webmanifest','favicon.svg','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.includes('/jeux-famille/'))return;
