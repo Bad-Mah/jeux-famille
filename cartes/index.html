@@ -118,6 +118,7 @@ nav{background:#130630f2}nav button{background:none;box-shadow:none}nav [aria-se
 <section id="set" class="col" hidden>
  <h1>Réglages</h1>
  <label class="f">Langue des cartes scannées<select id="lg"><option value="fr">Français<option value="en">Anglais<option value="de">Allemand<option value="es">Espagnol<option value="it">Italien</select></label>
+ <div class="box col" style="gap:12px"><h2>Stockage</h2><label class="f">Photos de tes cartes<select id="phm"><option value="leger">Légères, environ 30 Ko (conseillé)<option value="mini">Miniatures, environ 12 Ko<option value="aucune">Aucune, image officielle à la place</select></label><p class="soft" id="stk"></p><button id="phgo">Alléger les photos déjà rangées</button></div>
  <label class="c"><input type="checkbox" id="autok"> Ranger sans me demander quand la carte est reconnue avec certitude</label>
  <div><h2>Sites de valorisation</h2><p class="soft">Cardmarket et TCGplayer sont relevés automatiquement. Pour les autres, un bouton ouvre la recherche et tu notes le prix vu : il entre dans le calcul.</p></div>
  <div id="sl"></div>
@@ -152,7 +153,7 @@ const put=c=>tx('cards','readwrite',s=>s.put(c)),del=id=>tx('cards','readwrite',
 /* ---------- Sites ---------- */
 const G=d=>`https://www.google.com/search?q=site:${d}+{q}`;
 const BASE=[['Cardmarket','https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString={q}'],['TCGplayer','https://www.tcgplayer.com/search/pokemon/product?productLineName=pokemon&q={en}'],['eBay France, ventes conclues','https://www.ebay.fr/sch/i.html?_nkw={q}&LH_Sold=1&LH_Complete=1'],['eBay US, ventes conclues','https://www.ebay.com/sch/i.html?_nkw={en}&LH_Sold=1&LH_Complete=1'],['PriceCharting','https://www.pricecharting.com/search-products?type=prices&q={en}'],['PSA, prix aux enchères','https://www.psacard.com/auctionprices/search?q={en}'],['Pokécardex',G('pokecardex.com')],['CardTrader',G('cardtrader.com')],['Pokémon Price Tracker','https://www.google.com/search?q=site:pokemonpricetracker.com+{en}'],['Vinted','https://www.vinted.fr/catalog?search_text={q}'],['Leboncoin','https://www.leboncoin.fr/recherche?text={q}'],['Rakuten',G('fr.shopping.rakuten.com')],['Catawiki','https://www.catawiki.com/fr/s?q={q}'],['Google Shopping','https://www.google.com/search?tbm=shop&q={q}']].map(([n,u])=>({n,u,on:true,base:true}));
-let cfg={lang:'fr',autok:false,view:'dr',g1:'type',g2:'style',so:'v',sites:BASE},cards=[],items=[],rate=null;
+let cfg={lang:'fr',photos:'leger',autok:false,view:'dr',g1:'type',g2:'style',so:'v',sites:BASE},cards=[],items=[],rate=null;
 const link=(s,c)=>{const nb=c.official?`${c.localId}/${String(c.official).padStart(String(c.localId).length,'0')}`:c.localId,j=n=>encodeURIComponent([n,nb,c.grade].filter(Boolean).join(' '));return s.u.replaceAll('{q}',j(c.name)).replaceAll('{en}',j(c.en||c.name))};
 
 /* ---------- Base de cartes TCGdex ---------- */
@@ -207,7 +208,7 @@ function quotes(c){
  for(const[n,v]of Object.entries(c.seen||{}))if(v!=null){const i=o.findIndex(x=>x.n===n);if(i>=0)o.splice(i,1);o.push({n,v,t:'prix noté par toi'})}
  return o}
 const worth=c=>{const v=quotes(c).map(q=>q.v).filter(x=>x!=null).sort((a,b)=>a-b),n=v.length;return n?{mid:Math.round((n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2)*100)/100,low:v[0],high:v[n-1],n}:null};
-const val=c=>c.fixed??worth(c)?.mid??0;
+const val=c=>c.fixed??worth(c)?.mid??c.est??0;
 
 /* ---------- Géométrie : trouver les 4 bords, redresser ---------- */
 function detect(src,sx,sy,sw,sh,lo,hi){
@@ -239,6 +240,14 @@ function warp(im,q,w,hh){
  return o}
 const toCanvas=im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').putImageData(im,0,0);return c};
 const blobOf=c=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('Image illisible.')),'image/jpeg',.9));
+/* photos rangées : redimensionnées puis compressées (WebP, sinon JPEG) sous un poids cible */
+const PH={leger:[420,34e3],mini:[260,15e3]};
+const enc=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+async function slim(src,mode=cfg.photos){
+ const P=PH[mode];if(!P||!src)return null;let u;const im=src instanceof Blob?await loadImg(u=URL.createObjectURL(src)):src;if(u)URL.revokeObjectURL(u);
+ const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,w=Math.min(P[0],W),c=document.createElement('canvas');c.width=w;c.height=Math.round(w*H/W);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);
+ let best=null;for(const q of[.8,.7,.6,.5,.4]){let b=await enc(c,'image/webp',q);if(b?.type!=='image/webp')b=await enc(c,'image/jpeg',q);if(b&&(!best||b.size<best.size))best=b;if(best?.size<=P[1])break}
+ return src instanceof Blob&&src.size<=best.size?src:best}
 const sharp=im=>{const d=im.data,W=im.width;let s=0,n=0;for(let y=2;y<im.height-2;y+=2)for(let x=2;x<W-2;x+=2){const p=(y*W+x)*4+1,l=4*d[p]-d[p-4]-d[p+4]-d[p-W*4]-d[p+W*4];s+=l*l;n++}return s/n};
 /* empreinte visuelle : couleurs réduites et normalisées */
 function sign(src){const c=document.createElement('canvas');c.width=16;c.height=22;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,16,22);const d=x.getImageData(0,0,16,22).data,o=[];for(let k=0;k<3;k++){const a=[];for(let i=k;i<d.length;i+=4)a.push(d[i]);const m=a.reduce((x,y)=>x+y)/a.length,s=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)||1;o.push(...a.map(v=>(v-m)/s))}return o}
@@ -283,7 +292,7 @@ async function read(x){
  }catch(e){x.st='ko';x.msg=e.message||'Lecture ratée.'}drawItems()}
 async function keep(x){
  const c=x.c,v=val(c),dup=cards.find(o=>o.tid===c.tid&&o.lang===c.lang&&o.fin===c.fin&&o.cond===c.cond&&o.grade===c.grade);
- if(dup){dup.qty++;await put(dup);x.saved=dup.id}else{c.id=x.saved||'c'+uid();c.photo=x.blob;c.added=Date.now();c.hist=v?[{d:today(),v}]:[];await put(c);cards.push(c);x.saved=c.id}
+ if(dup){dup.qty++;await put(dup);x.saved=dup.id}else{c.id=x.saved||'c'+uid();c.photo=await slim(x.blob).catch(()=>x.blob);c.pm=cfg.photos;c.added=Date.now();c.hist=v?[{d:today(),v}]:[];await put(c);cards.push(c);x.saved=c.id}
  party();
  draw()}
 const act=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=items.find(i=>i.k===b.dataset.k),a=b.dataset.a;if(!x)return;
@@ -405,7 +414,7 @@ function openCard(c,x){
  <div><h2>Prix par site</h2><p class="soft">Ouvre un site, puis note le prix vu pour l’ajouter au calcul.</p>${cfg.sites.filter(s=>s.on).map((s,i)=>`<div class="q"><div><a target="_blank" rel="noopener" href="${h(link(s,c))}">${h(s.n)}</a><br><span class="soft" data-t="${h(s.n)}"></span></div><input data-s="${h(s.n)}" inputmode="decimal" aria-label="Prix vu sur ${h(s.n)}" placeholder="€" value="${h(c.seen?.[s.n]??'')}"></div>`).join('')}</div>
  ${own&&c.hist?.length>1?`<div><h2>Évolution</h2>${chart(c.hist)}</div>`:''}
  <p id="shm" role="status"></p><div class="row"><button class="go" id="e_ok">${own?'Enregistrer':'Ranger'}</button>${own?'<button id="e_re">Actualiser le prix</button><button id="e_del">Retirer</button>':''}</div>`;
- const t={...c,seen:{...c.seen}},show=()=>{const w=worth(t),qs=quotes(t);$('wv').innerHTML=t.fixed!=null?`<p>Valeur imposée</p><p class="big" style="font-size:40px">${eur(t.fixed)}</p>`:w?`<p>Valeur estimée</p><p class="big" style="font-size:40px">${eur(w.mid)}</p><p class="soft">${w.n>1?`Médiane de ${w.n} prix, de ${eur(w.low)} à ${eur(w.high)}`:'Un seul prix disponible : à recouper'}</p>`:`<p><b>Pas encore de cote</b></p><p class="soft">${t.grade?'Les prix automatiques concernent les cartes non gradées.':'Aucun prix automatique pour cette carte.'} Note un prix vu ci-dessous.</p>`;for(const e of $('shb').querySelectorAll('[data-t]')){const q=qs.find(q=>q.n===e.dataset.t);e.textContent=q?(q.v!=null?eur(q.v)+', ':'')+q.t:''}};
+ const t={...c,seen:{...c.seen}},show=()=>{const w=worth(t),qs=quotes(t);$('wv').innerHTML=t.fixed!=null?`<p>Valeur imposée</p><p class="big" style="font-size:40px">${eur(t.fixed)}</p>`:w?`<p>Valeur estimée</p><p class="big" style="font-size:40px">${eur(w.mid)}</p><p class="soft">${w.n>1?`Médiane de ${w.n} prix, de ${eur(w.low)} à ${eur(w.high)}`:'Un seul prix disponible : à recouper'}</p>`:t.est!=null?`<p>Estimation d’origine</p><p class="big" style="font-size:40px">${eur(t.est)}</p><p class="soft">Relevée lors du premier scan. Actualise ou note un prix ci-dessous.</p>`:`<p><b>Pas encore de cote</b></p><p class="soft">${t.grade?'Les prix automatiques concernent les cartes non gradées.':'Aucun prix automatique pour cette carte.'} Note un prix vu ci-dessous.</p>`;for(const e of $('shb').querySelectorAll('[data-t]')){const q=qs.find(q=>q.n===e.dataset.t);e.textContent=q?(q.v!=null?eur(q.v)+', ':'')+q.t:''}};
  $('shb').oninput=e=>{const k=e.target.id?.slice(2),v=e.target.value;if(e.target.dataset.s)t.seen[e.target.dataset.s]=num(v);else if(['paid','fixed'].includes(k))t[k]=num(v);else if(k==='qty')t.qty=Math.max(1,Math.round(num(v)||1));else if(k)t[k]=v.trim();if(k==='fin'){restyle(t);$('e_style').value=t.style}show()};
  const store=async()=>{const v=val(t),H=t.hist||[];if(v&&H.at(-1)?.v!==v)t.hist=[...H.filter(p=>p.d!==today()),{d:today(),v}].slice(-200);if(own)await put(t);Object.assign(c,t)};
  $('e_ok').onclick=async()=>{try{await store();if(!own)await keep(x||{c});$('sheet').close();drawItems();draw()}catch{$('shm').textContent='Enregistrement impossible : stockage du navigateur plein ou bloqué.'}};
@@ -414,20 +423,36 @@ function openCard(c,x){
  $('tilt').onpointermove=e=>{const r=$('tilt').getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;$('tilt').style.transform=`rotateY(${a*22}deg) rotateX(${-b*22}deg)`;$('tilt').style.setProperty('--sx',50+a*90+'%')};$('tilt').onpointerleave=()=>$('tilt').style.transform='';
  show();if(!$('sheet').open)$('sheet').showModal();$('sheet').scrollTop=0}
 const chart=H=>{const v=H.map(p=>p.v),a=Math.min(...v),b=Math.max(...v),P=v.map((y,i)=>[4+i*292/(v.length-1),74-(b>a?(y-a)/(b-a):.5)*64].map(n=>n.toFixed(1)));return`<svg class="chart" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="De ${eur(v[0])} à ${eur(v.at(-1))}"><polyline points="${P.map(p=>p.join()).join(' ')}" fill="none" stroke="#ffd23f" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><p class="soft">${eur(v[0])} le ${H[0].d.split('-').reverse().join('/')}, ${eur(v.at(-1))} le ${H.at(-1).d.split('-').reverse().join('/')}</p>`};
-async function refresh(c){const d=await api(c.lang+'/cards/'+encodeURIComponent(c.tid));await getRate();let p=d?.pricing;if(!p&&c.lang!=='en')p=(await api('en/cards/'+encodeURIComponent(c.tid)))?.pricing;if(p)c.pricing=p}
+async function complete(c){
+ const no=parseNo(c.official?c.localId+'/'+c.official:'')||{no:c.localId,of:''};let l=await lookup(c.lang,no,c.name);
+ l=l.filter(x=>sameNo(x.localId,no.no)).map(x=>({...x,s:Math.max(like(c.name,x.name),like(x.name,c.name))})).filter(x=>x.s>.7).sort((a,b)=>b.s-a.s);
+ if(l.length>1){const w=flat(c.setName).split(' ').filter(x=>x.length>3);if(c.photo)try{const me=sign(await loadImg(pic(c)));await Promise.all(l.slice(0,12).map(async x=>{try{x.v=corr(me,sign(await loadImg(img(x),true)))}catch{}}))}catch{}
+  for(const x of l)x.t=x.s+(x.v||0)+w.filter(k=>flat(x.setName||'').includes(k)).length*.4;l.sort((a,b)=>b.t-a.t);if(l[0].t-l[1].t<.1)throw Error('Plusieurs cartes possibles.')}
+ if(!l.length)throw Error('Fiche introuvable dans la base.');
+ const d=await detail(l[0],c.lang),keepf=['id','fin','cond','grade','qty','paid','fixed','seen','drawer','photo','pm','added','hist','est'];for(const k in d)if(!keepf.includes(k)&&d[k]!=null&&d[k]!=='')c[k]=d[k];restyle(c)}
+async function refresh(c){if(!c.tid)return complete(c);const d=await api(c.lang+'/cards/'+encodeURIComponent(c.tid));await getRate();let p=d?.pricing;if(!p&&c.lang!=='en')p=(await api('en/cards/'+encodeURIComponent(c.tid)))?.pricing;if(p)c.pricing=p}
 
 /* ---------- Réglages ---------- */
-function drawSet(){$('lg').value=cfg.lang;$('autok').checked=cfg.autok;for(const k of['g1','g2','so'])$(k).value=cfg[k];$('sl').innerHTML=cfg.sites.map((s,i)=>`<div class="q"><label class="c"><input type="checkbox" data-i="${i}" ${s.on?'checked':''}>${h(s.n)}</label>${s.base?'':`<button data-rm="${i}">Retirer</button>`}</div>`).join('')}
-$('lg').onchange=e=>{cfg.lang=e.target.value;saveCfg()};$('autok').onchange=e=>{cfg.autok=e.target.checked;saveCfg()};
+function drawSet(){$('lg').value=cfg.lang;$('phm').value=cfg.photos;drawStk();$('autok').checked=cfg.autok;for(const k of['g1','g2','so'])$(k).value=cfg[k];$('sl').innerHTML=cfg.sites.map((s,i)=>`<div class="q"><label class="c"><input type="checkbox" data-i="${i}" ${s.on?'checked':''}>${h(s.n)}</label>${s.base?'':`<button data-rm="${i}">Retirer</button>`}</div>`).join('')}
+$('lg').onchange=e=>{cfg.lang=e.target.value;saveCfg()};const ko=n=>n>1e6?(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:1})+' Mo':Math.round(n/1e3)+' Ko';
+const drawStk=()=>{const n=cards.filter(c=>c.photo).length,s=cards.reduce((a,c)=>a+(c.photo?.size||0),0);$('stk').textContent=`${n} photo${n>1?'s':''} enregistrée${n>1?'s':''}, ${ko(s)} au total.`};
+$('phm').onchange=e=>{cfg.photos=e.target.value;saveCfg()};
+$('phgo').onclick=async e=>{const b=e.target,T=b.textContent;
+ const lose=cards.filter(c=>c.photo&&!c.image);
+ if(cfg.photos==='aucune'&&!b.dataset.y){b.dataset.y=1;b.textContent='Confirmer : supprimer mes photos';return}
+ delete b.dataset.y;b.disabled=true;b.textContent='Allègement…';let k=0;
+ for(const c of cards){if(!c.photo||(cfg.photos==='aucune'&&!c.image))continue;try{const n=await slim(c.photo);if(n!==c.photo){c.photo=n;c.pm=cfg.photos;await put(c);k++}}catch{}}
+ urls.forEach(u=>URL.revokeObjectURL(u));urls.clear();b.disabled=false;b.textContent='Alléger les photos déjà rangées';drawStk();draw();$('smsg').textContent='';$('stk').textContent+=k?` ${k} allégée${k>1?'s':''}.`:' Rien à alléger.'+(cfg.photos==='aucune'&&lose.length?` ${lose.length} gardée${lose.length>1?'s':''}, faute d’image officielle.`:'')};
+$('autok').onchange=e=>{cfg.autok=e.target.checked;saveCfg()};
 $('sl').onchange=e=>{cfg.sites[e.target.dataset.i].on=e.target.checked;saveCfg()};$('sl').onclick=e=>{if(e.target.dataset.rm){cfg.sites.splice(+e.target.dataset.rm,1);saveCfg();drawSet()}};
 $('sadd').onsubmit=e=>{e.preventDefault();const n=$('sn').value.trim(),u=$('su').value.trim();if(!n||!safe(u)||!u.includes('{q}'))return $('smsg').textContent='Il faut un nom et une adresse en https:// contenant {q}.';cfg.sites.push({n,u,on:true});saveCfg();e.target.reset();drawSet()};
 const down=(t,n,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 $('exj').onclick=async()=>down(JSON.stringify({app:'cote-cartes',v:1,cfg,cards:await Promise.all(cards.map(async c=>({...c,photo:c.photo?await b64(c.photo):null})))}),`cote-cartes-${today()}.json`,'application/json');
 $('exc').onclick=()=>{const q=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},n=v=>v==null?'':String(v).replace('.',',');down('\ufeff'+[['Nom','Numéro','Série','Type','Nature','Style','Rareté','Finition','État','Gradation','Langue','Exemplaires','Prix payé','Valeur','Tiroir'].join(';'),...cards.map(c=>[...[c.name,c.localId+(c.official?' / '+c.official:''),c.setName,c.types?.join(' '),c.category,c.style,c.rarity,FIN[c.fin],c.cond,c.grade,c.lang].map(q),c.qty,n(c.paid),n(val(c)),q(c.drawer)].join(';'))].join('\r\n'),`cote-cartes-${today()}.csv`,'text/csv')};
-$('imj').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='cote-cartes'||!Array.isArray(d.cards))throw 0;let n=0;for(const c of d.cards){if(!c.id||!c.name)continue;let ph=null;if(/^data:image\/jpeg;base64,/.test(c.photo||'')){const s=atob(c.photo.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);ph=new Blob([u],{type:'image/jpeg'})}await put({...c,photo:ph});n++}await load();$('smsg').textContent=`${n} carte${n>1?'s':''} restaurée${n>1?'s':''}.`}catch{$('smsg').textContent='Ce fichier n’est pas une sauvegarde de l’appli.'}};
-$('upd').onclick=async e=>{const b=e.target,t=b.textContent;b.disabled=true;let ko=0;for(let i=0;i<cards.length;i++){b.textContent=`Actualisation ${i+1} sur ${cards.length}`;const c=cards[i];try{await refresh(c);const v=val(c);if(v&&c.hist?.at(-1)?.v!==v)c.hist=[...(c.hist||[]).filter(p=>p.d!==today()),{d:today(),v}].slice(-200);await put(c)}catch{ko++}await new Promise(r=>setTimeout(r,150))}b.disabled=false;b.textContent=t;$('smsg').textContent=ko?`${ko} prix non actualisés. Réessaie plus tard.`:'Prix à jour.';draw()};
-document.querySelector('nav').onclick=e=>{const t=e.target.dataset.tab;if(!t)return;for(const b of document.querySelectorAll('nav button')){b.setAttribute('aria-selected',b.dataset.tab===t);$(b.dataset.tab).hidden=b.dataset.tab!==t}scrollTo(0,0);if(t==='coll')draw()};
+$('imj').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='cote-cartes'||!Array.isArray(d.cards))throw 0;let n=0;for(const c of d.cards){if(!c.id||!c.name)continue;let ph=null;if(/^data:image\/(jpeg|webp);base64,/.test(c.photo||'')){const s=atob(c.photo.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);ph=await slim(new Blob([u],{type:c.photo.slice(5,c.photo.indexOf(';'))})).catch(()=>null)}await put({...c,photo:ph});n++}await load();$('smsg').textContent=`${n} carte${n>1?'s':''} restaurée${n>1?'s':''}.`;if(cards.some(c=>!c.tid))$('upd').click()}catch{$('smsg').textContent='Ce fichier n’est pas une sauvegarde de l’appli.'}};
+$('upd').onclick=async e=>{const b=e.target,t=b.textContent;b.disabled=true;let kx=0;for(let i=0;i<cards.length;i++){b.textContent=`Actualisation ${i+1} sur ${cards.length}`;const c=cards[i];try{await refresh(c);const v=val(c);if(v&&c.hist?.at(-1)?.v!==v)c.hist=[...(c.hist||[]).filter(p=>p.d!==today()),{d:today(),v}].slice(-200);await put(c)}catch{kx++}await new Promise(r=>setTimeout(r,150))}b.disabled=false;b.textContent=t;$('smsg').textContent=kx?`${kx} carte${kx>1?'s':''} non actualisée${kx>1?'s':''} : leur dernière valeur est conservée.`:'Prix à jour.';draw()};
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.tab;if(!t)return;for(const b of document.querySelectorAll('nav button')){b.setAttribute('aria-selected',b.dataset.tab===t);$(b.dataset.tab).hidden=b.dataset.tab!==t}scrollTo(0,0);if(t==='coll')draw();if(t==='set')drawStk()};
 
 async function load(){cards=await tx('cards','readonly',s=>s.getAll())||[];urls.clear();draw()}
 (async()=>{try{const c=await kget('cfg');if(c)cfg={...cfg,...c,sites:[...BASE.map(b=>({...b,on:c.sites?.find(s=>s.n===b.n)?.on??true})),...(c.sites||[]).filter(s=>!s.base&&safe(s.u))]};drawSet();await getRate();await load();navigator.storage?.persist?.()}catch{drawSet();say('Le stockage du navigateur est bloqué : la collection ne sera pas conservée. Évite la navigation privée.',true)}})();
