@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Family games</title>
-<meta name="claude:search" content="Portail qui regroupe les jeux mobiles de la famille : Paroles Party, Blind Test Party, Praline Party, Sur le front, Globe-Trotteur, Jungle Tam-Tam et Qui a éteint le phare ? Grandes tuiles colorées avec icône, description, record personnel et bouton pour lancer chaque jeu. S'installe sur l'écran d'accueil comme une appli.">
+<meta name="claude:search" content="Portail qui regroupe les jeux mobiles de la famille : Paroles Party, Blind Test Party, Praline Party, Sur le front, Globe-Trotteur, Jungle Tam-Tam et Qui a éteint le phare ?, plus Cote mes cartes, un scanner de cartes à collectionner Grandes tuiles colorées avec icône, description, record personnel et bouton pour lancer chaque jeu. S'installe sur l'écran d'accueil comme une appli.">
 <meta name="theme-color" content="#160a30">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -74,6 +74,9 @@ h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(40px,12vw
     <a class="g" href="../phare/" style="--a:#ffc05c;--b:#ff5a45;animation-delay:.47s">
       <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 21L4 8v28zM40 21l36-13v28z" fill="#fff3a8"/><path d="M8 66q14-14 32-14t32 14z" fill="#3ddc84"/><path d="M31 62l4-34h10l4 34z" fill="#fff"/><path d="M33.800 38h12.400l1.200 10H32.600z" fill="#e8285f"/><rect x="31" y="26" width="18" height="4" rx="1.500" fill="#160a30"/><rect x="35" y="16" width="10" height="10" fill="#ffd23f"/><path d="M32 16l8-8 8 8z" fill="#e8285f"/><path d="M37 62v-6q3-4 6 0v6z" fill="#160a30"/><path d="M4 68q9-6 18 0t18 0 18 0 18 0" stroke="#0a9aa3" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
       <div><b>Who put out the lighthouse?</b><span>Island mystery: tides, clues and suspects. Solo, together, daily case.</span><em id="sPH">Open your first case</em></div></a>
+    <a class="g" href="cartes/" style="--a:#ffb3a8;--b:#c23a5e;animation-delay:.54s">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="18" width="32" height="45" rx="4" fill="#160a30" transform="rotate(-12 30 40)"/><rect x="30" y="16" width="34" height="48" rx="4" fill="#fff" transform="rotate(8 47 40)"/><g transform="rotate(8 47 40)"><rect x="34" y="21" width="26" height="20" rx="2" fill="#2ec5ff"/><path d="M47 23l2.500 5.500 6 .6-4.500 4 1.300 5.900-5.300-3-5.300 3 1.300-5.900-4.500-4 6-.6z" fill="#ffd23f"/><path d="M35 47h24M35 53h16" stroke="#160a30" stroke-width="3" stroke-linecap="round"/></g></svg>
+      <div><b>Card scanner</b><span>Scan your trading cards, check their value and file them in drawers. In French.</span><em id="sCR">Scan your first card</em></div></a>
   </div>
   <div class="inst" id="inst"><b>Tip:</b> add this page to your home screen (Chrome ⋮ menu, or Share then “Add to Home Screen” on iPhone) to have every game under one icon.</div>
 </main>
@@ -85,6 +88,7 @@ const pp=get('pp_prof',null);
 if(pp&&pp.xp){let i=0;while(i<LV.length-1&&pp.xp>=LV[i+1][0])i++;document.getElementById('sPP').textContent=`Level ${i+1} · ${LV[i][1]}${pp.soloBest?' · solo record '+pp.soloBest:''}`}
 const jt=get('jt2_prog',null);if(jt&&jt.stars){const st=jt.stars.reduce((a,b)=>a+b,0),w=Math.min(5,1+jt.stars.filter(x=>x>0).length);if(st)document.getElementById('sJT').textContent=`⭐ ${st} / 15 stars · world ${w} unlocked`}
 const ph=get('phare1',null);if(ph&&ph.stars){const n=Object.values(ph.stars).reduce((a,b)=>a+b,0);if(n)document.getElementById('sPH').textContent=`⭐ ${n} / 36 stars`}
+const cr=get('cartes_resume',null);if(cr&&cr.n)document.getElementById('sCR').textContent=`${cr.n} card${cr.n>1?'s':''} · €${Math.round(cr.v)}`;
 const bt=get('bt_solo_best',0);if(bt)document.getElementById('sBT').textContent=`Solo record: ${bt} pts`;
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('inst').remove();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

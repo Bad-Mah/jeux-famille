@@ -11,6 +11,7 @@ Tous nos jeux mobiles réunis sous une seule icône.
 - 🌍 **Globe-Trotteur** : une photo, un pays, défi du jour
 - 🪘 **Jungle Tam-Tam** : plateau fantasy façon manga, énigmes, mini-jeux et 5 mondes
 - 🔦 **Qui a éteint le phare ?** : enquête sur une île au rythme des marées, solo ou jusqu'à 6
+- 🃏 **Cote mes cartes** : scanner, estimer et ranger ses cartes à collectionner (dossier `cartes`)
 
 ## L'installer
 Chrome : menu ⋮ puis « Ajouter à l'écran d'accueil ». iPhone : Safari, Partager, « Sur l'écran d'accueil ».
