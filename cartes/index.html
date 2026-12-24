@@ -69,7 +69,7 @@ button,.btn{font-weight:900;border:0;border-radius:16px;background:#5b35c9;box-s
 button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #351b85}
 .go{background:linear-gradient(#ffe066,#ffbf1f);color:var(--on);box-shadow:0 5px 0 #b87300}.go:active{box-shadow:0 1px 0 #b87300}
 .blue{background:linear-gradient(#7eeaff,#35b8f2);color:var(--on);box-shadow:0 5px 0 #0f6fa3}.green{background:linear-gradient(#9dffb8,#3ddc84);color:var(--on);box-shadow:0 5px 0 #178a4b}.pink{background:linear-gradient(#ff9ccb,#ff5fa5);color:var(--on);box-shadow:0 5px 0 #b01f65}
-input,select{border:2px solid var(--line);border-radius:14px;font-weight:700}
+input,select,textarea{border:2px solid var(--line);border-radius:14px;font-weight:700}
 .box{border-radius:22px;border:2px solid #ffffff1f}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:8px;align-items:center;background:linear-gradient(120deg,#ff4d97,#ff8a3d);border-radius:28px;padding:18px 10px 18px 20px;color:#fff;box-shadow:0 7px 0 #a3235c;overflow:hidden}
 .hero h1{color:#160a30}.hero p{color:#160a30;margin-top:8px;font-size:15px;line-height:1.35}.hero svg{width:100%;display:block;overflow:visible}
@@ -119,11 +119,14 @@ nav{background:#130630f2}nav button{background:none;box-shadow:none}nav [aria-se
  <h1>Réglages</h1>
  <label class="f">Langue des cartes scannées<select id="lg"><option value="fr">Français<option value="en">Anglais<option value="de">Allemand<option value="es">Espagnol<option value="it">Italien</select></label>
  <div class="box col" style="gap:12px"><h2>Stockage</h2><label class="f">Photos de tes cartes<select id="phm"><option value="leger">Légères, environ 30 Ko (conseillé)<option value="mini">Miniatures, environ 12 Ko<option value="aucune">Aucune, image officielle à la place</select></label><p class="soft" id="stk"></p><button id="phgo">Alléger les photos déjà rangées</button></div>
+ <label class="f">Déclenchement du scan en direct<select id="camm"><option value="vite">Rapide<option value="normal">Normal, une seconde sans bouger<option value="lent">Patient, deux secondes<option value="non">Seulement avec le bouton Capturer</select></label>
  <label class="c"><input type="checkbox" id="autok"> Ranger sans me demander quand la carte est reconnue avec certitude</label>
  <div><h2>Sites de valorisation</h2><p class="soft">Cardmarket et TCGplayer sont relevés automatiquement. Pour les autres, un bouton ouvre la recherche et tu notes le prix vu : il entre dans le calcul.</p></div>
  <div id="sl"></div>
  <form id="sadd" class="box col" style="gap:12px"><h3>Ajouter un site</h3><label class="f">Nom<input id="sn"></label><label class="f">Adresse de recherche, avec {q} à la place de la carte<input id="su" placeholder="https://exemple.fr/recherche?q={q}" autocapitalize="off"></label><button>Ajouter</button></form>
+ <div class="box col" style="gap:12px"><h3>Ventes eBay automatiques (facultatif)</h3><p class="soft">Avec une clé gratuite de poketrace.com, l’appli ajoute la moyenne des ventes eBay à chaque actualisation. Prix américains, pour la version anglaise. La clé reste dans ce navigateur.</p><label class="f">Clé PokéTrace<input id="ptk" autocomplete="off" autocapitalize="off"></label></div>
  <div class="col" style="gap:12px"><h2>Sauvegarde</h2><p class="soft">La collection est stockée dans ce navigateur seulement. Exporte-la régulièrement : effacer les données du navigateur l’efface aussi.</p><div class="row"><button id="exj">Exporter la sauvegarde</button><button id="exc">Exporter en CSV</button><label class="btn">Restaurer<input type="file" id="imj" accept=".json,application/json"></label></div><p id="smsg" role="status"></p></div>
+ <button class="go" id="srv">Relever les prix sur tous les sites</button>
  <button id="upd">Actualiser les prix de toute la collection</button>
 </section>
 </main>
@@ -134,6 +137,14 @@ nav{background:#130630f2}nav button{background:none;box-shadow:none}nav [aria-se
 
 <dialog id="crop" aria-label="Recadrer"><div class="hd"><h2>Recadrer</h2><button data-close>Annuler</button></div><div class="in col" style="max-width:560px"><p>Place les quatre points sur les coins de la carte.</p><canvas id="cc"></canvas><button class="go" id="cok">Utiliser ce cadrage</button></div></dialog>
 <dialog id="sheet" aria-label="Fiche de la carte"><div class="hd"><h2 id="sht"></h2><button data-close>Fermer</button></div><div class="in col" id="shb" style="max-width:640px"></div></dialog>
+
+<dialog id="sv" aria-label="Relevé des prix"><div class="hd"><h2>Prix de tous les sites</h2><button id="svx">Fermer</button></div><div class="in col" style="max-width:640px">
+ <p>Claude cherche les prix sur le web (eBay, Cardmarket, Vinted, PriceCharting…) et l’appli les range par site.</p>
+ <label class="f">Cartes à relever<select id="svw"><option value="v">Celles qui valent 1 € ou plus<option value="s">Celles sans prix automatique<option value="a">Toutes</select></label>
+ <div class="box col" style="gap:12px"><h3>1. Copie ta liste</h3><button class="pink" id="svc">Copier la liste</button><p class="soft" id="svn"></p></div>
+ <div class="box col" style="gap:12px"><h3>2. Colle-la dans le relevé Claude</h3><a class="btn blue" id="sva" target="_blank" rel="noopener" href="https://claude.ai/artifact/DHpcFzxgzkbsMjfGiJ1uqL">Ouvrir le relevé</a><p class="soft">Il s’ouvre avec ton compte Claude et utilise ton quota.</p></div>
+ <div class="box col" style="gap:12px"><h3>3. Rapporte les prix ici</h3><label class="f">Résultat du relevé<textarea id="svt" rows="4" placeholder="Colle ici le résultat"></textarea></label><button class="go" id="svi">Ajouter les prix</button><p id="svm" role="status"></p></div>
+</div></dialog>
 
 <script>
 {
@@ -153,7 +164,7 @@ const put=c=>tx('cards','readwrite',s=>s.put(c)),del=id=>tx('cards','readwrite',
 /* ---------- Sites ---------- */
 const G=d=>`https://www.google.com/search?q=site:${d}+{q}`;
 const BASE=[['Cardmarket','https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString={q}'],['TCGplayer','https://www.tcgplayer.com/search/pokemon/product?productLineName=pokemon&q={en}'],['eBay France, ventes conclues','https://www.ebay.fr/sch/i.html?_nkw={q}&LH_Sold=1&LH_Complete=1'],['eBay US, ventes conclues','https://www.ebay.com/sch/i.html?_nkw={en}&LH_Sold=1&LH_Complete=1'],['PriceCharting','https://www.pricecharting.com/search-products?type=prices&q={en}'],['PSA, prix aux enchères','https://www.psacard.com/auctionprices/search?q={en}'],['Pokécardex',G('pokecardex.com')],['CardTrader',G('cardtrader.com')],['Pokémon Price Tracker','https://www.google.com/search?q=site:pokemonpricetracker.com+{en}'],['Vinted','https://www.vinted.fr/catalog?search_text={q}'],['Leboncoin','https://www.leboncoin.fr/recherche?text={q}'],['Rakuten',G('fr.shopping.rakuten.com')],['Catawiki','https://www.catawiki.com/fr/s?q={q}'],['Google Shopping','https://www.google.com/search?tbm=shop&q={q}']].map(([n,u])=>({n,u,on:true,base:true}));
-let cfg={lang:'fr',photos:'leger',autok:false,view:'dr',g1:'type',g2:'style',so:'v',sites:BASE},cards=[],items=[],rate=null;
+let cfg={lang:'fr',cam:'normal',key:'',photos:'leger',autok:false,view:'dr',g1:'type',g2:'style',so:'v',sites:BASE},cards=[],items=[],rate=null;
 const link=(s,c)=>{const nb=c.official?`${c.localId}/${String(c.official).padStart(String(c.localId).length,'0')}`:c.localId,j=n=>encodeURIComponent([n,nb,c.grade].filter(Boolean).join(' '));return s.u.replaceAll('{q}',j(c.name)).replaceAll('{en}',j(c.en||c.name))};
 
 /* ---------- Base de cartes TCGdex ---------- */
@@ -205,32 +216,46 @@ function quotes(c){
   if(cm){const s=c.fin!=='normal'&&c.variants?.normal&&(cm['trend-holo']||cm['avg30-holo'])?'-holo':'',v=cm['trend'+s]||cm['avg30'+s]||cm['avg'+s];if(v>0)o.push({n:'Cardmarket',v,auto:1,t:[cm['avg30'+s]>0&&`moyenne 30 jours ${eur(cm['avg30'+s])}`,cm['low'+s]>0&&`plus bas ${eur(cm['low'+s])}`,cm.updated&&'relevé du '+String(cm.updated).slice(0,10).split('-').reverse().join('/')].filter(Boolean).join(', ')})}
   if(tp){const ks=Object.keys(tp).filter(k=>tp[k]&&typeof tp[k]==='object'),re={normal:/^normal$/i,holo:/^holo/i,reverse:/reverse/i,'1ed':/1st|first/i}[c.fin],k=ks.find(k=>re.test(k))||(c.fin==='normal'?ks[0]:null),m=k&&(tp[k].marketPrice||tp[k].midPrice);if(m>0)o.push({n:'TCGplayer',v:rate?m*rate:null,auto:1,t:`${m.toLocaleString('fr-FR',{style:'currency',currency:'USD'})}, marché américain`+(rate?'':', taux de change indisponible')})}
  }
- for(const[n,v]of Object.entries(c.seen||{}))if(v!=null){const i=o.findIndex(x=>x.n===n);if(i>=0)o.splice(i,1);o.push({n,v,t:'prix noté par toi'})}
+ for(const[n,v]of Object.entries(c.seen||{}))if(v!=null){const i=o.findIndex(x=>x.n===n);if(i>=0)o.splice(i,1);o.push({n,v,t:c.src?.[n]?[c.src[n].k,c.src[n].d,'relevé du '+c.src[n].on].filter(Boolean).join(', '):'prix noté par toi',u:c.src?.[n]?.u})}
  return o}
 const worth=c=>{const v=quotes(c).map(q=>q.v).filter(x=>x!=null).sort((a,b)=>a-b),n=v.length;return n?{mid:Math.round((n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2)*100)/100,low:v[0],high:v[n-1],n}:null};
 const val=c=>c.fixed??worth(c)?.mid??c.est??0;
 
 /* ---------- Géométrie : trouver les 4 bords, redresser ---------- */
-function detect(src,sx,sy,sw,sh,lo,hi){
- const W=Math.round(sw>sh?210*sw/sh:150),H=Math.round(W*sh/sw),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,sx,sy,sw,sh,0,0,W,H);
- const d=x.getImageData(0,0,W,H).data,A=new Float32Array(W*H),B=new Float32Array(W*H);
- for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){const p=(j*W+i)*4;let a=0,b=0;for(let k=0;k<3;k++){a=Math.max(a,Math.abs(d[p+4+k]-d[p-4+k]));b=Math.max(b,Math.abs(d[p+W*4+k]-d[p-W*4+k]))}A[j*W+i]=Math.min(a,70);B[j*W+i]=Math.min(b,70)}
- const line=(vert,far)=>{
-  const M=vert?W:H,N=vert?H:W,E=vert?A:B,best=[];let top=0;
-  for(let o=Math.max(2,Math.round(M*lo));o<=M*hi;o++){let b=null;const mid=far?M-1-o:o;
-   for(let s=-.12;s<=.121;s+=.0133){let sum=0,on=0,n=0;for(let t=Math.round(N*.27);t<N*.73;t+=2){const q=Math.round(mid+s*(t-N/2));if(q<1||q>M-2){n++;continue}const e=vert?E[t*W+q]:E[q*W+t];sum+=e;if(e>13)on++;n++}const cov=on/n,sc=sum/n*cov;if(!b||sc>b.sc)b={sc,cov,mid,s}}
-   best.push(b);top=Math.max(top,b.sc)}
-  let i=best.findIndex(b=>b.sc>=top*.62);while(i<best.length-1&&best[i+1].sc>best[i].sc)i++;return best[i]};
- const L=line(1,0),R=line(1,1),T=line(0,0),Bt=line(0,1);
- const X=(v,k)=>{const y=(k.mid+k.s*(v.mid-v.s*H/2-W/2))/(1-k.s*v.s);return[v.mid+v.s*(y-H/2),y]};
- const q=[X(L,T),X(R,T),X(R,Bt),X(L,Bt)],D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),w=(D(q[0],q[1])+D(q[3],q[2]))/2,hh=(D(q[0],q[3])+D(q[1],q[2]))/2,r=w/hh;
- const ok=[L,R,T,Bt].every(l=>l.cov>.6&&l.sc>9)&&r>.63&&r<.8;
- return{ok,sc:Math.min(L.sc,R.sc,T.sc,Bt.sc),q:q.map(([a,b])=>[a/W,b/H]),data:d,W,H}}
-/* photo importée : la carte peut être n'importe où, on essaie plusieurs fenêtres */
-function locate(b){
- const W=b.width,H=b.height,m=Math.min(H,W/.716);let best=null;
- for(const k of[1.15,1,.85,.7,.55]){const h=m*k,w=h*.716;for(let i=0;i<5;i++)for(let j=0;j<5;j++){const x=(W-w)*i/4,y=(H-h)*j/4,r=detect(b,x,y,w,h,.015,.23);if(r.ok){const s=r.sc*Math.sqrt(k);if(!best||s>best.s)best={s,q:r.q.map(([a,c])=>[(x+a*w)/W,(y+c*h)/H])}}}}
- return best?.q}
+/* Cherche dans l'image réduite le meilleur quadrilatère aux proportions d'une carte.
+   px : RGBA, W×H (grand côté ~200). opt.min / opt.max : largeur de carte admise, en fraction de l'image. */
+function fitCard(px,W,H,opt={}){
+ const n=W*H,R=[new Float32Array(n),new Float32Array(n),new Float32Array(n)];
+ for(let k=0;k<3;k++){const c=R[k],t=new Float32Array(n);for(let i=0;i<n;i++)c[i]=px[i*4+k];
+  for(let r=0;r<2;r++){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;t[i]=(c[x?i-1:i]+2*c[i]+c[x<W-1?i+1:i])/4}for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;c[i]=(t[y?i-W:i]+2*t[i]+t[y<H-1?i+W:i])/4}}}
+ const A=new Float32Array(n),B=new Float32Array(n);
+ for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){const i=y*W+x;let a=0,b=0;for(let k=0;k<3;k++){const c=R[k];a+=Math.abs(c[i+1]-c[i-1])+.5*Math.abs(c[i+2]-c[i-2]);b+=Math.abs(c[i+W]-c[i-W])+.5*Math.abs(c[i+2*W]-c[i-2*W])}A[i]=a/3;B[i]=b/3}
+ const norm=M=>{const s=Array.from(M).filter((v,i)=>i%7===0).sort((a,b)=>a-b),f=s[s.length*.5|0]*1.1;for(let i=0;i<n;i++)M[i]=Math.min(26,Math.max(0,M[i]-f))};norm(A);norm(B);
+ // versions élargies pour la recherche grossière
+ const wide=(M,d)=>{const o=new Float32Array(n);for(let i=2*W+2;i<n-2*W-2;i++)o[i]=Math.max(M[i],M[i-d],M[i+d],.8*M[i-2*d],.8*M[i+2*d]);return o},Aw=wide(A,1),Bw=wide(B,W);
+ const side=(M,x0,y0,x1,y1,N)=>{let s=0,c=0;for(let k=0;k<N;k++){const t=.07+.86*k/(N-1),x=Math.round(x0+(x1-x0)*t),y=Math.round(y0+(y1-y0)*t);if(x<1||y<1||x>=W-1||y>=H-1)continue;const v=M[y*W+x];s+=v;if(v>2.2)c++}return s/N*(c/N)};
+ const score=(q,a,b,N)=>{const s=[side(b,...q[0],...q[1],N),side(a,...q[1],...q[2],N),side(b,...q[3],...q[2],N),side(a,...q[0],...q[3],N)],m=Math.min(...s);return{t:(s[0]+s[1]+s[2]+s[3])/4*.45+m*.55,m,s}};
+ const rect=(cx,cy,w,r)=>{const h=w*88/63,c=Math.cos(r),s=Math.sin(r);return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[cx+i*w/2*c-j*h/2*s,cy+i*w/2*s+j*h/2*c])};
+ const lo=(opt.min||.5)*Math.min(W,H*63/88),hi=(opt.max||1)*Math.min(W,H*63/88),C=[];
+ for(let w=lo;w<=hi;w*=1.055){const h=w*88/63,st=Math.max(2.5,w*.04),mx=W-w,my=H-h,c0=opt.near?W/2-opt.near*W:w/2-2,c1=opt.near?W/2+opt.near*W:W-w/2+2,d0=opt.near?H/2-opt.near*H:h/2-2,d1=opt.near?H/2+opt.near*H:H-h/2+2;
+  for(let cy=d0;cy<=d1+.1;cy+=st)for(let cx=c0;cx<=c1+.1;cx+=st)for(const r of[-.14,-.07,0,.07,.14]){const q=rect(cx,cy,w,r),s=score(q,Aw,Bw,13);C.push({q,t:s.t*(.35+w/W),w})}}
+ C.sort((a,b)=>b.t-a.t);const top=[];for(const c of C){if(top.every(o=>Math.hypot(o.q[0][0]-c.q[0][0],o.q[0][1]-c.q[0][1])+Math.hypot(o.q[2][0]-c.q[2][0],o.q[2][1]-c.q[2][1])>c.w*.09))top.push(c);if(top.length>=9)break}
+ const shape=q=>{const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),t=D(q[0],q[1]),b=D(q[3],q[2]),l=D(q[0],q[3]),r=D(q[1],q[2]),a=(t+b)/(l+r);return Math.max(0,1-Math.pow(Math.abs(a-.716)/.05,2)*.5)*Math.max(0,1-Math.pow((t/b-1)/.16,2)*.4)*Math.max(0,1-Math.pow((l/r-1)/.16,2)*.4)};
+ const val=q=>{const s=score(q,A,B,30);return{t:s.t*shape(q),m:s.m,s:s.s}};
+ const climb=q=>{q=q.map(p=>p.slice());let v=val(q);for(const st of[2.5,1.2,.6])for(let it=0;it<14;it++){let up=false;
+   for(const g of[[0,1],[1,2],[2,3],[3,0],[0],[1],[2],[3],[0,1,2,3]])for(const[dx,dy]of[[st,0],[-st,0],[0,st],[0,-st]]){const z=q.map((p,i)=>g.includes(i)?[p[0]+dx,p[1]+dy]:p),u=val(z);if(u.t>v.t+1e-4){q=z;v=u;up=true}}if(!up)break}return{q,...v}};
+ let best=null;for(const c of top){const r=climb(c.q);const u=r.t*(.35+(r.q[1][0]-r.q[0][0]+r.q[2][0]-r.q[3][0])/2/W);r.u=u;if(!best||u>best.u)best=r}
+ if(!best)return{ok:false,t:0};
+ // le liseré intérieur est souvent plus contrasté que le vrai bord : on tente un cadre un peu plus grand
+ for(let pass=0;pass<3;pass++){let out=null;const Q=best.q,cx=Q.reduce((s,p)=>s+p[0],0)/4,cy=Q.reduce((s,p)=>s+p[1],0)/4,hh=(Q[3][1]-Q[0][1]+Q[2][1]-Q[1][1])/2,ww=(Q[1][0]-Q[0][0]+Q[2][0]-Q[3][0])/2,area=q=>Math.abs(q.reduce((s,p,i)=>{const z=q[(i+1)%4];return s+p[0]*z[1]-z[0]*p[1]},0)/2),a0=area(Q),T=[];
+  for(const k of[1.05,1.08,1.11,1.14])T.push(Q.map(p=>[cx+(p[0]-cx)*k,cy+(p[1]-cy)*k]));
+  for(const k of[.04,.07,.1,.13]){T.push(Q.map((p,i)=>i<2?[p[0],p[1]-hh*k]:p),Q.map((p,i)=>i>1?[p[0],p[1]+hh*k]:p),Q.map((p,i)=>i%3===0?[p[0]-ww*k,p[1]]:p),Q.map((p,i)=>i%3?[p[0]+ww*k,p[1]]:p))}
+  for(const z of T){const r=climb(z),g=area(r.q)/a0;if(g>1.03&&g<1.4&&r.t>best.t*(opt.outer||.5)&&r.m>1.5&&shape(r.q)>.8){r.w=r.t*Math.pow(g,1.5);if(!out||r.w>out.w)out=r}}if(out)best=out;else break}
+ return{ok:best.m>(opt.floor||1.5)&&shape(best.q)>.72,t:best.t,m:best.m,s:best.s,q:best.q.map(([x,y])=>[x/W,y/H])}}
+
+function shrinkPx(src,sx,sy,sw,sh,max){const k=max/Math.max(sw,sh),c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);return x.getImageData(0,0,c.width,c.height)}
+const detect=(src,s,max=132)=>{const im=shrinkPx(src,...s,max),r=fitCard(im.data,im.width,im.height,{min:.56,max:.985,near:.07,floor:2.2});return{...r,data:im.data,W:im.width,H:im.height}};
+const locate=b=>{const im=shrinkPx(b,0,0,b.width,b.height,200),r=fitCard(im.data,im.width,im.height);return r.ok?r.q:null};
 /* homographie rectangle unité -> quadrilatère */
 function warp(im,q,w,hh){
  const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,z=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/z,k=(dx1*sy-sx*dy1)/z,a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;
@@ -281,7 +306,7 @@ async function recognise(c){
 /* ---------- File de cartes scannées ---------- */
 const row=x=>{const c=x.c,w=c&&worth(c);return`<div class="it"><div class="cd" style="background-image:url('${x.url}')"></div><div>${x.st==='read'?'<p class="pulse">Lecture de la carte…</p>':x.st==='ko'?`<p class="bad">${h(x.msg)}</p>`:x.st==='pick'?'<p><b>Laquelle est-ce ?</b></p>':`<p><b>${h(c.name)}</b> <span class="soft">${h([c.localId+(c.official?'/'+c.official:''),c.setName].join(', '))}</span></p><p>${w?`<span class="v">${eur(w.mid)}</span>`:'<span class="soft">Pas de cote automatique</span>'}</p>`}
  ${x.st==='pick'||x.other?`<div class="pick">${x.list.slice(0,8).map((o,i)=>`<button data-a="is" data-i="${i}" data-k="${x.k}"><span class="cd" style="background-image:url('${h(img(o))}')">${img(o)?'':h(o.name)}</span>${h(o.setName||o.localId)}</button>`).join('')}</div>`:''}</div>
- <div class="row">${x.st==='ok'?(x.saved?'<button disabled>Rangée</button>':`<button class="go" data-a="keep" data-k="${x.k}">Ranger</button>`)+`<button data-a="see" data-k="${x.k}">Fiche</button>${x.list?.length>1&&!x.saved?`<button data-a="other" data-k="${x.k}">Autre</button>`:''}`:''}${x.st==='ko'?`<button data-a="again" data-k="${x.k}">Relire</button><button data-a="crop" data-k="${x.k}">Recadrer</button>`:''}${x.saved?'':`<button data-a="drop" data-k="${x.k}">Ignorer</button>`}</div></div>`};
+ <div class="row">${x.st==='ok'?(x.saved?'<button disabled>Rangée</button>':`<button class="go" data-a="keep" data-k="${x.k}">Ranger</button>`)+`<button data-a="see" data-k="${x.k}">Fiche</button>${x.list?.length>1&&!x.saved?`<button data-a="other" data-k="${x.k}">Autre</button>`:''}${x.saved?'':`<button data-a="crop" data-k="${x.k}">Recadrer</button>`}`:''}${x.st==='ko'?`<button data-a="again" data-k="${x.k}">Relire</button><button data-a="crop" data-k="${x.k}">Recadrer</button>`:''}${x.saved?'':`<button data-a="drop" data-k="${x.k}">Ignorer</button>`}</div></div>`};
 const drawItems=()=>{$('sess').hidden=!items.length;$('items').innerHTML=items.map(row).join('');$('now').innerHTML=items[0]?row(items[0]):'';if(stream)tip()};
 async function add(canvas,raw){const b=await blobOf(canvas),x={k:uid(),canvas,raw,blob:b,url:URL.createObjectURL(b)};items.unshift(x);read(x)}
 async function read(x){
@@ -308,40 +333,57 @@ const act=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=it
 $('items').onclick=$('now').onclick=act;
 
 /* ---------- Caméra ---------- */
-const vid=$('vid'),ov=$('ov');let stream=null,run=0,prev=null,still=0,lastSig=null,shots=[],busy=false;
+const vid=$('vid'),ov=$('ov');let stream=null,run=0,prev=null,old=null,bestT=0,lastT=0,since=0,miss=0,lastSig=null,busy=false;
 const waiting=()=>items.filter(x=>x.st==='read').length;
 const tip=t=>$('tip').textContent=t||(waiting()>3?'Lecture en cours, patiente un instant…':items.length?'Présente la carte suivante':'Place la carte dans le cadre');
-function region(k){const v=vid.getBoundingClientRect(),f=$('frame').getBoundingClientRect(),s=Math.max(v.width/vid.videoWidth,v.height/vid.videoHeight),w=f.width*k,hh=f.height*k,l=f.left+f.width/2-w/2,t=f.top+f.height/2-hh/2;return{scr:[l,t,w,hh],src:[vid.videoWidth/2+(l-v.width/2)/s,vid.videoHeight/2+(t-v.height/2)/s,w/s,hh/s]}}
-const grab=q=>{const[x,y,w,hh]=region(1.24).src,k=Math.min(1,1500/hh),c=document.createElement('canvas');c.width=w*k|0;c.height=hh*k|0;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(vid,x,y,w,hh,0,0,c.width,c.height);const im=g.getImageData(0,0,c.width,c.height);return{raw:c,im:warp(im,q.map(([a,b])=>[a*c.width,b*c.height]),734,1024)}};
-const mid=[[.097,.097],[.903,.097],[.903,.903],[.097,.903]];
-function outline(q,ok){const r=region(1.24).scr,k=devicePixelRatio||1,g=ov.getContext('2d');ov.width=innerWidth*k;ov.height=innerHeight*k;g.scale(k,k);if(!q)return;g.beginPath();q.forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](r[0]+a*r[2],r[1]+b*r[3]));g.closePath();g.lineWidth=5;g.lineJoin='round';g.strokeStyle=ok?'#8ff0ae':'#ffd23f';g.stroke()}
+/* zone analysée autour du cadre, sans jamais sortir de l'image de la caméra */
+function region(){const v=vid.getBoundingClientRect(),f=$('frame').getBoundingClientRect(),s=Math.max(v.width/vid.videoWidth,v.height/vid.videoHeight),cx=f.left+f.width/2,cy=f.top+f.height/2,X=vid.videoWidth*s/2-3,Y=vid.videoHeight*s/2-3,
+ w=2*Math.min(f.width*.72,X-Math.abs(cx-v.width/2)),hh=2*Math.min(f.height*.68,Y-Math.abs(cy-v.height/2)),l=cx-w/2,t=cy-hh/2;
+ return{scr:[l,t,w,hh],src:[vid.videoWidth/2+(l-v.width/2)/s,vid.videoHeight/2+(t-v.height/2)/s,w/s,hh/s],mid:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[.5+a*f.width/2/w,.5+b*f.height/2/hh])}}
+const grab=q=>{const[x,y,w,hh]=region().src,k=Math.min(1,1500/hh),c=document.createElement('canvas');c.width=w*k|0;c.height=hh*k|0;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(vid,x,y,w,hh,0,0,c.width,c.height);const im=g.getImageData(0,0,c.width,c.height);return{raw:c,im:warp(im,q.map(([a,b])=>[a*c.width,b*c.height]),734,1024)}};
+function outline(q,done){const r=region().scr,k=devicePixelRatio||1,g=ov.getContext('2d');ov.width=innerWidth*k;ov.height=innerHeight*k;g.scale(k,k);if(!q)return;const P=q.map(([a,b])=>[r[0]+a*r[2],r[1]+b*r[3]]);g.lineJoin='round';
+ g.beginPath();P.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));g.closePath();g.lineWidth=4;g.strokeStyle='#ffffffcc';g.stroke();
+ if(done>0){const L=P.map((p,i)=>Math.hypot(p[0]-P[(i+1)%4][0],p[1]-P[(i+1)%4][1])),T=L.reduce((a,b)=>a+b);g.setLineDash([T*Math.min(1,done),T]);g.lineWidth=8;g.strokeStyle='#5fe08a';g.stroke()}}
+/* suivi : contour lissé, une image ratée ne casse rien, capture après une vraie pause */
+const HOLD={vite:600,normal:1200,lent:2200};
 function loop(){
  clearTimeout(run);if(!stream)return;
  if(vid.videoWidth&&!busy){
-  const r=detect(vid,...region(1.24).src,.015,.23);
-  if(r.ok){
-   const move=prev?r.q.reduce((s,p,i)=>s+Math.hypot(p[0]-prev[i][0],p[1]-prev[i][1]),0)/4:1;prev=r.q;
-   const sg=sign(toCanvas(warp({data:r.data,width:r.W,height:r.H},r.q.map(([a,b])=>[a*r.W,b*r.H]),32,44))),same=lastSig&&corr(sg,lastSig)>.86;
-   if(same){still=0;shots=[];outline(r.q,true);tip()}
-   else if(waiting()>3){tip();outline(r.q)}
-   else{still=move<.012?still+1:0;if(!still)shots=[];outline(r.q,still>1);tip(still?'Ne bouge plus…':'Carte repérée');
-    if(still>1){const s=grab(r.q);s.sh=sharp(s.im);shots.push(s)}
-    if(shots.length>=3){const b=shots.sort((a,b)=>b.sh-a.sh)[0];lastSig=sg;shots=[];still=0;flash();add(toCanvas(b.im),b.raw)}}
-  }else{prev=null;still=0;shots=[];outline(null);tip()}
+  const r=detect(vid,region().src),now=performance.now();
+  // immobilité : différence entre deux images, pas entre deux contours
+  let df=99;if(old&&old.length===r.data.length){df=0;for(let i=1;i<r.data.length;i+=16)df+=Math.abs(r.data[i]-old[i]);df/=r.data.length/16}old=r.data;const calm=df<11,dt=Math.min(400,now-(lastT||now));lastT=now;
+  if(df>17){since=now;bestT=0}else if(!calm)since=Math.min(now,since+dt);
+  if(r.ok){miss=0;const near=prev&&Math.max(...r.q.map((p,i)=>Math.hypot(p[0]-prev[i][0],p[1]-prev[i][1])))<.05;
+   if(near)prev=prev.map((p,i)=>[p[0]*.65+r.q[i][0]*.35,p[1]*.65+r.q[i][1]*.35]);
+   else if(!prev||df>17||r.t>bestT*1.08)prev=r.q; // carte immobile : on garde le meilleur contour vu
+   bestT=Math.max(bestT*.995,r.t);
+   const sg=sign(toCanvas(warp({data:r.data,width:r.W,height:r.H},prev.map(([a,b])=>[a*r.W,b*r.H]),32,44))),same=lastSig&&corr(sg,lastSig)>.84;
+   const hold=HOLD[cfg.cam],big=prev.some(p=>p[0]<.02||p[0]>.98||p[1]<.015||p[1]>.985);if(big)since=now;const done=hold&&!same?(now-since)/hold:0;outline(prev,done);
+   if(same)tip();else if(big)tip('Éloigne un peu le téléphone');else if(waiting()>3){tip();since=now}else if(!hold)tip('Carte repérée : appuie sur Capturer');else tip(done>.15?'Ne bouge plus…':'Carte repérée');
+   if(done>=1&&waiting()<=3){lastSig=sg;since=now;snap(prev)}
+  }else if(++miss>4){prev=null;since=now;outline(null);tip()}
  }
- run=setTimeout(loop,110)}
+ run=setTimeout(loop,60)}
+/* plusieurs images nettes, la meilleure est recadrée en pleine définition */
+async function snap(q){
+ if(busy)return;busy=true;let b=null;
+ try{for(let i=0;i<3;i++){const s=grab(q);s.sh=sharp(s.im);if(!b||s.sh>b.sh)b=s;if(i<2)await new Promise(r=>setTimeout(r,70))}
+  const im=shrinkPx(b.raw,0,0,b.raw.width,b.raw.height,200),f=fitCard(im.data,im.width,im.height,{min:.56,max:.985,near:.08,floor:1.8});
+  if(f.ok&&f.q.every((p,i)=>Math.hypot(p[0]-q[i][0],p[1]-q[i][1])<.1))b.im=warp(b.raw.getContext('2d').getImageData(0,0,b.raw.width,b.raw.height),f.q.map(([x,y])=>[x*b.raw.width,y*b.raw.height]),734,1024);
+  flash();add(toCanvas(b.im),b.raw);lastSig=sign(toCanvas(b.im))}catch{tip('Capture ratée, réessaie.')}
+ busy=false}
 const flash=()=>{navigator.vibrate?.(50);$('frame').animate?.([{background:'#fffc'},{background:'transparent'}],280)};
 function closeCam(){clearTimeout(run);stream?.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null;$('cam').hidden=true;document.body.style.overflow=''}
 $('live').onclick=async()=>{
  if(stream||busy)return;busy=true;say('');
  try{if(!navigator.mediaDevices?.getUserMedia)throw{name:'Insecure'};
   stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1440}}});
-  $('cam').hidden=false;document.body.style.overflow='hidden';vid.srcObject=stream;await vid.play().catch(()=>{});prev=lastSig=null;still=0;shots=[];
+  $('cam').hidden=false;document.body.style.overflow='hidden';vid.srcObject=stream;await vid.play().catch(()=>{});prev=old=lastSig=null;bestT=miss=0;since=performance.now();
   const t=stream.getVideoTracks()[0],cp=t.getCapabilities?.()||{};t.onended=closeCam;$('torch').hidden=!cp.torch;$('torch').dataset.on='';if(cp.focusMode?.includes('continuous'))t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{});
   ocr().catch(e=>say(e.message,true));tip();
  }catch(e){say(e.name==='Insecure'?'La caméra en direct demande une adresse en https. Mets ce fichier en ligne, ou utilise « Prendre une photo ».':e.name==='NotAllowedError'?'Caméra refusée. Autorise-la pour ce site dans les réglages du navigateur, puis réessaie.':'Caméra introuvable ou déjà utilisée par une autre appli.',true)}
  busy=false;loop()};
-$('shot').onclick=()=>{if(!stream||!vid.videoWidth)return;const r=detect(vid,...region(1.24).src,.015,.23),s=grab(r.ok?r.q:mid);lastSig=sign(toCanvas(s.im));shots=[];flash();add(toCanvas(s.im),s.raw)};
+$('shot').onclick=()=>{if(!stream||!vid.videoWidth)return;const r=prev?{ok:1,q:prev}:detect(vid,region().src);snap(r.ok?r.q:region().mid)};
 $('camx').onclick=()=>{closeCam();if(items.length)$('sess').scrollIntoView()};
 $('torch').onclick=async()=>{const b=$('torch'),on=!b.dataset.on;try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]});b.dataset.on=on?1:''}catch{b.hidden=true}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)closeCam()});addEventListener('keydown',e=>{if(e.key==='Escape'&&stream)closeCam()});
@@ -411,14 +453,15 @@ function openCard(c,x){
  <div class="box" id="wv"></div>
  <div class="two"><label class="f">Finition<select id="e_fin">${opt(FIN,c.fin)}</select></label><label class="f">État<select id="e_cond">${opt(st,c.cond)}</select></label><label class="f">Gradation<input id="e_grade" value="${h(c.grade)}" placeholder="PSA 9, PCA 10…"></label><label class="f">Exemplaires<input id="e_qty" inputmode="numeric" value="${h(c.qty)}"></label><label class="f">Prix payé par carte (€)<input id="e_paid" inputmode="decimal" value="${h(c.paid??'')}"></label><label class="f">Valeur imposée (€)<input id="e_fixed" inputmode="decimal" value="${h(c.fixed??'')}" placeholder="Automatique"></label><label class="f">Style de carte<input id="e_style" value="${h(c.style)}" list="dls"></label><label class="f">Tiroir personnel<input id="e_drawer" value="${h(c.drawer)}" list="dld" placeholder="À vendre, Favoris…"></label></div>
  <datalist id="dls">${[...new Set(cards.map(o=>o.style))].map(s=>`<option value="${h(s)}">`).join('')}</datalist><datalist id="dld">${[...new Set(cards.map(o=>o.drawer).filter(Boolean))].map(s=>`<option value="${h(s)}">`).join('')}</datalist>
- <div><h2>Prix par site</h2><p class="soft">Ouvre un site, puis note le prix vu pour l’ajouter au calcul.</p>${cfg.sites.filter(s=>s.on).map((s,i)=>`<div class="q"><div><a target="_blank" rel="noopener" href="${h(link(s,c))}">${h(s.n)}</a><br><span class="soft" data-t="${h(s.n)}"></span></div><input data-s="${h(s.n)}" inputmode="decimal" aria-label="Prix vu sur ${h(s.n)}" placeholder="€" value="${h(c.seen?.[s.n]??'')}"></div>`).join('')}</div>
+ <div><h2>Prix par site</h2><p class="soft">Ouvre un site, puis note le prix vu pour l’ajouter au calcul.</p>${[...cfg.sites.filter(s=>s.on),...Object.keys(c.seen||{}).filter(n=>c.seen[n]!=null&&!cfg.sites.some(s=>s.on&&s.n===n)).map(n=>({n,u:''}))].map((s,i)=>`<div class="q"><div><a target="_blank" rel="noopener" href="${h(safe(c.src?.[s.n]?.u)?c.src[s.n].u:link(s,c)||c.src?.[s.n]?.u||'#')}">${h(s.n)}</a><br><span class="soft" data-t="${h(s.n)}"></span></div><input data-s="${h(s.n)}" inputmode="decimal" aria-label="Prix vu sur ${h(s.n)}" placeholder="€" value="${h(c.seen?.[s.n]??'')}"></div>`).join('')}</div>
  ${own&&c.hist?.length>1?`<div><h2>Évolution</h2>${chart(c.hist)}</div>`:''}
- <p id="shm" role="status"></p><div class="row"><button class="go" id="e_ok">${own?'Enregistrer':'Ranger'}</button>${own?'<button id="e_re">Actualiser le prix</button><button id="e_del">Retirer</button>':''}</div>`;
- const t={...c,seen:{...c.seen}},show=()=>{const w=worth(t),qs=quotes(t);$('wv').innerHTML=t.fixed!=null?`<p>Valeur imposée</p><p class="big" style="font-size:40px">${eur(t.fixed)}</p>`:w?`<p>Valeur estimée</p><p class="big" style="font-size:40px">${eur(w.mid)}</p><p class="soft">${w.n>1?`Médiane de ${w.n} prix, de ${eur(w.low)} à ${eur(w.high)}`:'Un seul prix disponible : à recouper'}</p>`:t.est!=null?`<p>Estimation d’origine</p><p class="big" style="font-size:40px">${eur(t.est)}</p><p class="soft">Relevée lors du premier scan. Actualise ou note un prix ci-dessous.</p>`:`<p><b>Pas encore de cote</b></p><p class="soft">${t.grade?'Les prix automatiques concernent les cartes non gradées.':'Aucun prix automatique pour cette carte.'} Note un prix vu ci-dessous.</p>`;for(const e of $('shb').querySelectorAll('[data-t]')){const q=qs.find(q=>q.n===e.dataset.t);e.textContent=q?(q.v!=null?eur(q.v)+', ':'')+q.t:''}};
- $('shb').oninput=e=>{const k=e.target.id?.slice(2),v=e.target.value;if(e.target.dataset.s)t.seen[e.target.dataset.s]=num(v);else if(['paid','fixed'].includes(k))t[k]=num(v);else if(k==='qty')t.qty=Math.max(1,Math.round(num(v)||1));else if(k)t[k]=v.trim();if(k==='fin'){restyle(t);$('e_style').value=t.style}show()};
+ <p id="shm" role="status"></p><div class="row"><button class="go" id="e_ok">${own?'Enregistrer':'Ranger'}</button>${own?'<button id="e_re">Actualiser le prix</button><button id="e_all">Relever sur tous les sites</button><button id="e_del">Retirer</button>':''}</div>`;
+ const t={...c,seen:{...c.seen},src:{...c.src}},show=()=>{const w=worth(t),qs=quotes(t);$('wv').innerHTML=t.fixed!=null?`<p>Valeur imposée</p><p class="big" style="font-size:40px">${eur(t.fixed)}</p>`:w?`<p>Valeur estimée</p><p class="big" style="font-size:40px">${eur(w.mid)}</p><p class="soft">${w.n>1?`Médiane de ${w.n} prix, de ${eur(w.low)} à ${eur(w.high)}`:'Un seul prix disponible : à recouper'}</p>`:t.est!=null?`<p>Estimation d’origine</p><p class="big" style="font-size:40px">${eur(t.est)}</p><p class="soft">Relevée lors du premier scan. Actualise ou note un prix ci-dessous.</p>`:`<p><b>Pas encore de cote</b></p><p class="soft">${t.grade?'Les prix automatiques concernent les cartes non gradées.':'Aucun prix automatique pour cette carte.'} Note un prix vu ci-dessous.</p>`;for(const e of $('shb').querySelectorAll('[data-t]')){const q=qs.find(q=>q.n===e.dataset.t);e.textContent=q?(q.v!=null?eur(q.v)+', ':'')+q.t:''}};
+ $('shb').oninput=e=>{const k=e.target.id?.slice(2),v=e.target.value;if(e.target.dataset.s){t.seen[e.target.dataset.s]=num(v);if(t.src)delete t.src[e.target.dataset.s]}else if(['paid','fixed'].includes(k))t[k]=num(v);else if(k==='qty')t.qty=Math.max(1,Math.round(num(v)||1));else if(k)t[k]=v.trim();if(k==='fin'){restyle(t);$('e_style').value=t.style}show()};
  const store=async()=>{const v=val(t),H=t.hist||[];if(v&&H.at(-1)?.v!==v)t.hist=[...H.filter(p=>p.d!==today()),{d:today(),v}].slice(-200);if(own)await put(t);Object.assign(c,t)};
  $('e_ok').onclick=async()=>{try{await store();if(!own)await keep(x||{c});$('sheet').close();drawItems();draw()}catch{$('shm').textContent='Enregistrement impossible : stockage du navigateur plein ou bloqué.'}};
  if(own){$('e_re').onclick=async()=>{$('shm').textContent='Actualisation…';try{await refresh(t);show();await store();draw();$('shm').textContent='Prix à jour.'}catch(e){$('shm').textContent=e.message}};
+  $('e_all').onclick=()=>{$('sheet').close();survey([c])};
   $('e_del').onclick=async e=>{if(!e.target.dataset.y){e.target.dataset.y=1;e.target.textContent='Confirmer le retrait';return}await del(c.id);cards=cards.filter(o=>o!==c);for(const i of items)if(i.saved===c.id)i.saved=null;$('sheet').close();drawItems();draw()}}
  $('tilt').onpointermove=e=>{const r=$('tilt').getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;$('tilt').style.transform=`rotateY(${a*22}deg) rotateX(${-b*22}deg)`;$('tilt').style.setProperty('--sx',50+a*90+'%')};$('tilt').onpointerleave=()=>$('tilt').style.transform='';
  show();if(!$('sheet').open)$('sheet').showModal();$('sheet').scrollTop=0}
@@ -429,13 +472,40 @@ async function complete(c){
  if(l.length>1){const w=flat(c.setName).split(' ').filter(x=>x.length>3);if(c.photo)try{const me=sign(await loadImg(pic(c)));await Promise.all(l.slice(0,12).map(async x=>{try{x.v=corr(me,sign(await loadImg(img(x),true)))}catch{}}))}catch{}
   for(const x of l)x.t=x.s+(x.v||0)+w.filter(k=>flat(x.setName||'').includes(k)).length*.4;l.sort((a,b)=>b.t-a.t);if(l[0].t-l[1].t<.1)throw Error('Plusieurs cartes possibles.')}
  if(!l.length)throw Error('Fiche introuvable dans la base.');
- const d=await detail(l[0],c.lang),keepf=['id','fin','cond','grade','qty','paid','fixed','seen','drawer','photo','pm','added','hist','est'];for(const k in d)if(!keepf.includes(k)&&d[k]!=null&&d[k]!=='')c[k]=d[k];restyle(c)}
-async function refresh(c){if(!c.tid)return complete(c);const d=await api(c.lang+'/cards/'+encodeURIComponent(c.tid));await getRate();let p=d?.pricing;if(!p&&c.lang!=='en')p=(await api('en/cards/'+encodeURIComponent(c.tid)))?.pricing;if(p)c.pricing=p}
+ const d=await detail(l[0],c.lang),keepf=['id','fin','cond','grade','qty','paid','fixed','seen','src','drawer','photo','pm','added','hist','est'];for(const k in d)if(!keepf.includes(k)&&d[k]!=null&&d[k]!=='')c[k]=d[k];restyle(c)}
+/* ventes eBay via PokéTrace, si l'utilisateur a mis sa clé */
+let ptErr='';
+async function ebay(c){
+ if(!cfg.key||c.grade||!(c.en||c.name))return;ptErr='';
+ try{const r=await fetch('https://api.poketrace.com/v1/cards?limit=20&search='+encodeURIComponent(c.en||c.name),{headers:{'X-API-Key':cfg.key}});if(!r.ok){ptErr=r.status===401?'Clé PokéTrace refusée.':r.status===429?'Limite PokéTrace atteinte pour aujourd’hui.':'PokéTrace ne répond pas.';return}
+  const l=((await r.json()).data||[]).filter(x=>{const n=parseNo(x.cardNumber||x.details?.cardNumber);return n&&sameNo(n.no,c.localId)&&(!c.official||!n.of||+n.of===c.official)});
+  const g=x=>x.prices?.ebay?.NEAR_MINT?.avg??x.prices?.NEAR_MINT?.US?.ebay?.avg,re={holo:/^holo/i,reverse:/reverse/i,normal:/normal/i,'1ed':/1st/i}[c.fin],x=l.find(x=>g(x)>0&&re.test(x.variant||''))||l.find(x=>g(x)>0);
+  await getRate();if(x&&rate){(c.seen??={})['eBay US, ventes conclues']=Math.round(g(x)*rate*100)/100;(c.src??={})['eBay US, ventes conclues']={k:'moyenne des ventes',d:'version anglaise',on:today().split('-').reverse().join('/'),u:''}}
+ }catch{ptErr='PokéTrace n’accepte pas l’accès direct depuis cette page.'}}
+async function refresh(c){await ebay(c);if(!c.tid)return complete(c);const d=await api(c.lang+'/cards/'+encodeURIComponent(c.tid));await getRate();let p=d?.pricing;if(!p&&c.lang!=='en')p=(await api('en/cards/'+encodeURIComponent(c.tid)))?.pricing;if(p)c.pricing=p}
+
+/* ---------- Relevé multi-sites par Claude ---------- */
+let svL=null;
+const svPick=()=>svL||cards.filter(c=>$('svw').value==='a'||($('svw').value==='v'?val(c)>=1:!quotes(c).some(q=>q.auto&&q.v!=null)));
+const svShow=()=>{const n=svPick().length;$('svn').textContent=n?`${n} carte${n>1?'s':''} dans la liste.`:'Aucune carte dans ce choix.';$('svc').disabled=!n};
+function survey(l){svL=l||null;$('svw').parentElement.hidden=!!l;$('svm').textContent='';$('svt').value='';svShow();$('sv').showModal()}
+$('srv').onclick=()=>survey();$('svw').onchange=svShow;$('svx').onclick=()=>$('sv').close();
+$('svc').onclick=async()=>{const s=JSON.stringify({cote:1,sites:cfg.sites.filter(s=>s.on).map(s=>s.n),l:svPick().map(c=>({i:c.id,n:c.name,e:c.en,no:c.localId+(c.official?'/'+c.official:''),s:c.setName,f:FIN[c.fin],c:c.cond,g:c.grade,l:c.lang}))});
+ try{await navigator.clipboard.writeText(s);$('svn').textContent='Liste copiée. Passe à l’étape 2.'}catch{$('svt').value=s;$('svt').select();$('svn').textContent='Copie automatique refusée : copie le texte affiché à l’étape 3.'}};
+$('svi').onclick=async()=>{
+ try{const m=$('svt').value.match(/\{[\s\S]*\}/),d=JSON.parse(m[0]);if(!Array.isArray(d.r))throw 0;let n=0,k=0;
+  for(const x of d.r){const c=cards.find(c=>c.id===x.i);if(!c||!Array.isArray(x.q))continue;const auto=quotes(c).filter(q=>q.auto).map(q=>q.n);let hit=0;
+   for(const q of x.q.slice(0,12)){const s=String(q.s||'').slice(0,40),v=num(q.p);if(!s||v==null||!v||v>1e6||auto.includes(s))continue;(c.seen??={})[s]=v;(c.src??={})[s]={k:String(q.k||'').slice(0,30),d:String(q.d||'').slice(0,60),u:safe(q.u)?q.u:'',on:today().split('-').reverse().join('/')};hit++}
+   if(hit){const v=val(c);c.hist=[...(c.hist||[]).filter(p=>p.d!==today()),{d:today(),v}].slice(-200);await put(c);n+=hit;k++}}
+  $('svm').textContent=n?`${n} prix ajoutés sur ${k} carte${k>1?'s':''}.`:'Aucun nouveau prix dans ce relevé.';$('svt').value='';draw();if(n)party()
+ }catch{$('svm').textContent='Ce texte n’est pas un résultat de relevé. Utilise le bouton « Copier les prix » du relevé.'}};
 
 /* ---------- Réglages ---------- */
-function drawSet(){$('lg').value=cfg.lang;$('phm').value=cfg.photos;drawStk();$('autok').checked=cfg.autok;for(const k of['g1','g2','so'])$(k).value=cfg[k];$('sl').innerHTML=cfg.sites.map((s,i)=>`<div class="q"><label class="c"><input type="checkbox" data-i="${i}" ${s.on?'checked':''}>${h(s.n)}</label>${s.base?'':`<button data-rm="${i}">Retirer</button>`}</div>`).join('')}
+function drawSet(){$('lg').value=cfg.lang;$('phm').value=cfg.photos;$('camm').value=cfg.cam;$('ptk').value=cfg.key;drawStk();$('autok').checked=cfg.autok;for(const k of['g1','g2','so'])$(k).value=cfg[k];$('sl').innerHTML=cfg.sites.map((s,i)=>`<div class="q"><label class="c"><input type="checkbox" data-i="${i}" ${s.on?'checked':''}>${h(s.n)}</label>${s.base?'':`<button data-rm="${i}">Retirer</button>`}</div>`).join('')}
+$('ptk').onchange=e=>{cfg.key=e.target.value.trim();saveCfg()};
 $('lg').onchange=e=>{cfg.lang=e.target.value;saveCfg()};const ko=n=>n>1e6?(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:1})+' Mo':Math.round(n/1e3)+' Ko';
 const drawStk=()=>{const n=cards.filter(c=>c.photo).length,s=cards.reduce((a,c)=>a+(c.photo?.size||0),0);$('stk').textContent=`${n} photo${n>1?'s':''} enregistrée${n>1?'s':''}, ${ko(s)} au total.`};
+$('camm').onchange=e=>{cfg.cam=e.target.value;saveCfg()};
 $('phm').onchange=e=>{cfg.photos=e.target.value;saveCfg()};
 $('phgo').onclick=async e=>{const b=e.target,T=b.textContent;
  const lose=cards.filter(c=>c.photo&&!c.image);
@@ -448,10 +518,10 @@ $('sl').onchange=e=>{cfg.sites[e.target.dataset.i].on=e.target.checked;saveCfg()
 $('sadd').onsubmit=e=>{e.preventDefault();const n=$('sn').value.trim(),u=$('su').value.trim();if(!n||!safe(u)||!u.includes('{q}'))return $('smsg').textContent='Il faut un nom et une adresse en https:// contenant {q}.';cfg.sites.push({n,u,on:true});saveCfg();e.target.reset();drawSet()};
 const down=(t,n,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
-$('exj').onclick=async()=>down(JSON.stringify({app:'cote-cartes',v:1,cfg,cards:await Promise.all(cards.map(async c=>({...c,photo:c.photo?await b64(c.photo):null})))}),`cote-cartes-${today()}.json`,'application/json');
+$('exj').onclick=async()=>down(JSON.stringify({app:'cote-cartes',v:1,cfg:{...cfg,key:''},cards:await Promise.all(cards.map(async c=>({...c,photo:c.photo?await b64(c.photo):null})))}),`cote-cartes-${today()}.json`,'application/json');
 $('exc').onclick=()=>{const q=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},n=v=>v==null?'':String(v).replace('.',',');down('\ufeff'+[['Nom','Numéro','Série','Type','Nature','Style','Rareté','Finition','État','Gradation','Langue','Exemplaires','Prix payé','Valeur','Tiroir'].join(';'),...cards.map(c=>[...[c.name,c.localId+(c.official?' / '+c.official:''),c.setName,c.types?.join(' '),c.category,c.style,c.rarity,FIN[c.fin],c.cond,c.grade,c.lang].map(q),c.qty,n(c.paid),n(val(c)),q(c.drawer)].join(';'))].join('\r\n'),`cote-cartes-${today()}.csv`,'text/csv')};
-$('imj').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='cote-cartes'||!Array.isArray(d.cards))throw 0;let n=0;for(const c of d.cards){if(!c.id||!c.name)continue;let ph=null;if(/^data:image\/(jpeg|webp);base64,/.test(c.photo||'')){const s=atob(c.photo.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);ph=await slim(new Blob([u],{type:c.photo.slice(5,c.photo.indexOf(';'))})).catch(()=>null)}await put({...c,photo:ph});n++}await load();$('smsg').textContent=`${n} carte${n>1?'s':''} restaurée${n>1?'s':''}.`;if(cards.some(c=>!c.tid))$('upd').click()}catch{$('smsg').textContent='Ce fichier n’est pas une sauvegarde de l’appli.'}};
-$('upd').onclick=async e=>{const b=e.target,t=b.textContent;b.disabled=true;let kx=0;for(let i=0;i<cards.length;i++){b.textContent=`Actualisation ${i+1} sur ${cards.length}`;const c=cards[i];try{await refresh(c);const v=val(c);if(v&&c.hist?.at(-1)?.v!==v)c.hist=[...(c.hist||[]).filter(p=>p.d!==today()),{d:today(),v}].slice(-200);await put(c)}catch{kx++}await new Promise(r=>setTimeout(r,150))}b.disabled=false;b.textContent=t;$('smsg').textContent=kx?`${kx} carte${kx>1?'s':''} non actualisée${kx>1?'s':''} : leur dernière valeur est conservée.`:'Prix à jour.';draw()};
+$('imj').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='cote-cartes'||!Array.isArray(d.cards))throw 0;let n=0;for(const c of d.cards){if(!c.id||!c.name)continue;let ph=null;if(/^data:image\/(jpeg|webp);base64,/.test(c.photo||'')){const s=atob(c.photo.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);ph=await slim(new Blob([u],{type:c.photo.slice(5,c.photo.indexOf(';'))})).catch(()=>null)}const ex=cards.find(o=>o.id===c.id);await put(ex?{...c,...ex,photo:ph||ex.photo}:{...c,photo:ph});n++}await load();$('smsg').textContent=`${n} carte${n>1?'s':''} restaurée${n>1?'s':''}.`;if(cards.some(c=>!c.tid))$('upd').click()}catch{$('smsg').textContent='Ce fichier n’est pas une sauvegarde de l’appli.'}};
+$('upd').onclick=async e=>{const b=e.target,t=b.textContent;b.disabled=true;let kx=0;for(let i=0;i<cards.length;i++){b.textContent=`Actualisation ${i+1} sur ${cards.length}`;const c=cards[i];try{await refresh(c);const v=val(c);if(v&&c.hist?.at(-1)?.v!==v)c.hist=[...(c.hist||[]).filter(p=>p.d!==today()),{d:today(),v}].slice(-200);await put(c)}catch{kx++}await new Promise(r=>setTimeout(r,150))}b.disabled=false;b.textContent=t;$('smsg').textContent=kx?`${kx} carte${kx>1?'s':''} non actualisée${kx>1?'s':''} : leur dernière valeur est conservée.`:'Prix à jour.';if(ptErr)$('smsg').textContent+=' '+ptErr;draw()};
 document.querySelector('nav').onclick=e=>{const t=e.target.dataset.tab;if(!t)return;for(const b of document.querySelectorAll('nav button')){b.setAttribute('aria-selected',b.dataset.tab===t);$(b.dataset.tab).hidden=b.dataset.tab!==t}scrollTo(0,0);if(t==='coll')draw();if(t==='set')drawStk()};
 
 async function load(){cards=await tx('cards','readonly',s=>s.getAll())||[];urls.clear();draw()}
