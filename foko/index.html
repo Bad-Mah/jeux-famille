@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Foko</title><link rel="author" data-site href="../foko-site/">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RIniDze8hRB03lZRp7xHojYUt9kyXaxQDp2VKlt0T+w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Foko</title><link rel="author" data-site href="../foko-site/">
 <meta name="description" content="Foko, un jeu de stratégie à deux : empile, encercle, tiens les feux. Seul, à deux ou à distance.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174a70">
 <meta property="og:title" content="Foko"><meta property="og:description" content="Empile, encercle, tiens les feux.">
@@ -276,7 +276,7 @@ const stopPeer=()=>{try{peer?.destroy()}catch{}peer=null},lm=x=>{const e=$('lm')
 function wire(c,host,code){let G0=null;const link={code,send:x=>c.send(x),close:()=>{try{c.close()}catch{}stopPeer()}};
  const start=(b,me)=>{newGame({mode:'live',b,me,flip:me<0,link});G0=G;tune([523,659])};
  c.on('open',()=>{if(host){const b=Math.min(3,S.bd);c.send({k:'go',b,you:-1});start(b,1)}});
- c.on('data',d=>{if(!d||typeof d!=='object')return;if(d.k==='go'&&!host&&BD[d.b]&&(d.you===1||d.you===-1))return start(d.b,d.you);if(!G||G!==G0)return;
+ c.on('data',d=>{if(!d||typeof d!=='object')return;if(d.k==='go'&&!host&&Number.isInteger(d.b)&&d.b>=0&&d.b<4&&(d.you===1||d.you===-1))return start(d.b,d.you);if(!G||G!==G0)return;
   if(d.k==='mv'&&!G.end&&G.s.t!==G.me&&d.n===G.s.n&&legal.includes(d.m))doMove(d.m);
   if(d.k==='rev'&&G.end&&host)again()});
  const again=()=>{const me=-G.me,b=G.b;c.send({k:'go',b,you:-me});start(b,me)};link.again=()=>host?again():c.send({k:'rev'});
