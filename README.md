@@ -11,7 +11,7 @@ Tous nos jeux mobiles réunis sous une seule icône.
 - 🌍 **Globe-Trotteur** : une photo, un pays, défi du jour
 - 🪘 **Jungle Tam-Tam** : plateau fantasy façon manga, énigmes, mini-jeux et 5 mondes
 - 🔦 **Qui a éteint le phare ?** : enquête sur une île au rythme des marées, solo ou jusqu'à 6
-- 🔥 **Montjoie** : jeu de stratégie original, seul, à deux ou à distance (dossier `montjoie`)
+- 🔥 **Montjoie** : jeu de stratégie original, en 3D, seul, à deux ou à distance (dossier `montjoie`)
 - 🃏 **Cote mes cartes** : scanner, estimer et ranger ses cartes à collectionner (dossier `cartes`)
 
 ## L'installer
