@@ -1,0 +1,6 @@
+{
+  // Hébergement de playfoko.com chez Cloudflare : seul le dossier playfoko est publié
+  "name": "jeux-famille",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./playfoko", "not_found_handling": "404-page" }
+}

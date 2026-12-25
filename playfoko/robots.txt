@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://playfoko.com/sitemap.xml
