@@ -2,5 +2,9 @@
   // Hébergement de playfoko.com chez Cloudflare : seul le dossier playfoko est publié
   "name": "jeux-famille",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // le domaine est inscrit ici pour que chaque mise à jour le garde
+  "routes": [{ "pattern": "playfoko.com", "custom_domain": true }],
   "assets": { "directory": "./playfoko", "not_found_handling": "404-page" }
 }
