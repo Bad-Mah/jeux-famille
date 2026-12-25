@@ -82,6 +82,9 @@ h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(40px,12vw
     <a class="g" href="cartes/" style="--a:#ffb3a8;--b:#c23a5e;animation-delay:.54s">
       <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="18" width="32" height="45" rx="4" fill="#160a30" transform="rotate(-12 30 40)"/><rect x="30" y="16" width="34" height="48" rx="4" fill="#fff" transform="rotate(8 47 40)"/><g transform="rotate(8 47 40)"><rect x="34" y="21" width="26" height="20" rx="2" fill="#2ec5ff"/><path d="M47 23l2.500 5.500 6 .6-4.500 4 1.300 5.900-5.300-3-5.300 3 1.300-5.900-4.500-4 6-.6z" fill="#ffd23f"/><path d="M35 47h24M35 53h16" stroke="#160a30" stroke-width="3" stroke-linecap="round"/></g></svg>
       <div><b>ماسح البطاقات</b><span>امسح بطاقاتك وقدّر قيمتها ورتّبها في أدراج. بالفرنسية.</span><em id="sCR">امسح بطاقتك الأولى</em></div></a>
+    <a class="g" href="mamie/" style="--a:#ffd0ea;--b:#7a3fa8;animation-delay:.58s">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="15" rx="6.500" ry="12" fill="#fff" transform="rotate(0 32 32)"/><ellipse cx="32" cy="15" rx="6.500" ry="12" fill="#fff" transform="rotate(45 32 32)"/><ellipse cx="32" cy="15" rx="6.500" ry="12" fill="#fff" transform="rotate(90 32 32)"/><ellipse cx="32" cy="15" rx="6.500" ry="12" fill="#fff" transform="rotate(135 32 32)"/><ellipse cx="32" cy="15" rx="6.500" ry="12" fill="#fff" transform="rotate(180 32 32)"/><ellipse cx="32" cy="15" rx="6.500" ry="12" fill="#fff" transform="rotate(225 32 32)"/><ellipse cx="32" cy="15" rx="6.500" ry="12" fill="#fff" transform="rotate(270 32 32)"/><ellipse cx="32" cy="15" rx="6.500" ry="12" fill="#fff" transform="rotate(315 32 32)"/><circle cx="32" cy="32" r="9" fill="#ffc21a"/></svg>
+      <div><b>حديقة الجدة</b><span>اثنتا عشرة لعبة كلمات بخط كبير، بالفرنسية، وحديقة تزهر مع اللعب.</span><em id="sMA">بالفرنسية</em></div></a>
   </div>
   <div class="inst" id="inst"><b>نصيحة:</b> أضف هذه الصفحة إلى الشاشة الرئيسية (قائمة ⋮ في كروم، أو مشاركة ثم «إضافة إلى الشاشة الرئيسية» على آيفون) لتجمع كل الألعاب تحت أيقونة واحدة.</div>
 </main>
@@ -94,6 +97,7 @@ if(pp&&pp.xp){let i=0;while(i<LV.length-1&&pp.xp>=LV[i+1][0])i++;document.getEle
 const jt=get('jt2_prog',null);if(jt&&jt.stars){const st=jt.stars.reduce((a,b)=>a+b,0),w=Math.min(5,1+jt.stars.filter(x=>x>0).length);if(st)document.getElementById('sJT').textContent=`⭐ ${st} / 15 نجمة · العالم ${w} مفتوح`}
 const ph=get('phare1',null);if(ph&&ph.stars){const n=Object.values(ph.stars).reduce((a,b)=>a+b,0);if(n)document.getElementById('sPH').textContent=`⭐ ${n} / 36 نجمة`}
 const mj=get('montjoie1',null);if(mj&&mj.g)document.getElementById('sMJ').textContent=`التصنيف ${mj.elo} · 🔥 ${mj.fl||0}`;
+const ma=get('mamie1',null);if(ma&&ma.j&&ma.j.length>1)document.getElementById('sMA').textContent=`🌼 ${ma.j.length} زهرة`;
 const cr=get('cartes_resume',null);if(cr&&cr.n)document.getElementById('sCR').textContent=`البطاقات: ${cr.n} · ${Math.round(cr.v)} €`;
 const bt=get('bt_solo_best',0);if(bt)document.getElementById('sBT').textContent=`الرقم الفردي: ${bt} نقطة`;
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('inst').remove();
