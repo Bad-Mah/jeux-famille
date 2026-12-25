@@ -1,5 +1,5 @@
-/* Vue 3D de Montjoie : même partie, même règles, autre regard. Dépend de three.min.js. */
-window.Montjoie3D=function(onCell){
+/* Vue 3D de Foko : même partie, même règles, autre regard. Dépend de three.min.js. */
+window.Foko3D=function(onCell){
 const T=THREE,PI=Math.PI,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 const cv=R.domElement;cv.id='bd3';cv.tabIndex=0;cv.style.cssText='display:block;width:100%;touch-action:pan-y;border-radius:22px;outline-offset:-4px;cursor:pointer';
@@ -68,7 +68,7 @@ const api={canvas:cv,
 cv.vue=api;return api};
 
 /* Le vrai jeu : les pièces à imprimer, montées ou démontées. Renvoie une fonction k (0 monté, 1 démonté). */
-window.Montjoie3D.model=function(host){
+window.Foko3D.model=function(host){
 const T=THREE,PI=Math.PI,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
 const cv=R.domElement;cv.style.cssText='display:block;width:100%;touch-action:pan-y;cursor:grab';host.append(cv);
 const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,10,3000),A=new T.Group();A.rotation.x=-PI/2;S.add(A,new T.HemisphereLight(0xfff1d6,0x2b4a55,1.5));const sun=new T.DirectionalLight(0xffe6c0,2.6);sun.position.set(-150,300,120);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-210,right:210,top:210,bottom:-210,near:50,far:700});sun.shadow.normalBias=.6;S.add(sun);
