@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Foko</title><script>
+// Foko a déménagé : on emporte la progression et l'éventuelle invitation
+let s='',l='';try{const x=localStorage.getItem('montjoie1');l=localStorage.getItem('jeux_lang')||'';if(x)s=btoa(String.fromCharCode(...new TextEncoder().encode(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}catch{}
+const h=location.hash.slice(1);location.replace('https://playfoko.com/jouer/'+(s?'#sauve='+s+'&l='+l+'&h='+h:h?'#'+h:''));
+</script></head><body style="font:18px/1.5 sans-serif;padding:24px"><p>Foko a déménagé : <a href="https://playfoko.com/jouer/">playfoko.com</a></p></body></html>
