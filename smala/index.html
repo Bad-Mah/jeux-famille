@@ -186,7 +186,7 @@ textarea{min-height:130px;resize:vertical}
  <div class="top"><button class="chip" data-home><span data-t="back"></span></button></div>
  <h2 data-t="multi"></h2>
  <div class="card">
-  <div class="row2" style="margin:0"><div><label for="t0">🔴 <span id="l0"></span></label><input type="text" id="t0" maxlength="16"></div><div><label for="t1">🔵 <span id="l1"></span></label><input type="text" id="t1" maxlength="16"></div></div>
+  <div class="row2" style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div><label for="t0">🔴 <span id="l0"></span></label><div class="ps-row"><span class="pav" data-i="0" style="display:grid"></span><input type="text" id="t0" maxlength="16"></div></div><div><label for="t1">🔵 <span id="l1"></span></label><div class="ps-row"><span class="pav" data-i="1" style="display:grid"></span><input type="text" id="t1" maxlength="16"></div></div></div>
   <div class="lab" data-t="mode"></div><div class="seg" id="smode"></div>
   <div class="lab" data-t="rounds"></div><div class="seg" id="srnd"><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button></div>
   <div class="lab" data-t="theme"></div><div class="opts" id="sth"></div>
@@ -221,14 +221,14 @@ textarea{min-height:130px;resize:vertical}
 <section id="join" class="scr">
  <div class="top"><button class="chip" id="jx"><span data-t="back"></span></button></div>
  <h2 data-tt="joinB"></h2>
- <form class="card" id="jf"><label for="jc" data-tt="code"></label><input type="text" id="jc" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:8px;font-size:26px;text-align:center" dir="ltr"><label for="jn" data-tt="name"></label><input type="text" id="jn" maxlength="14" autocomplete="off"><p id="je" role="alert" style="margin:10px 0 0;color:var(--gold)"></p><button class="btn gold" data-tt="go"></button></form>
+ <form class="card" id="jf"><label for="jc" data-tt="code"></label><input type="text" id="jc" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:8px;font-size:26px;text-align:center" dir="ltr"><label for="jn" data-tt="name"></label><div class="ps-row"><span class="pav" data-i="me" style="display:grid"></span><input type="text" id="jn" maxlength="14" autocomplete="off"></div><p id="je" role="alert" style="margin:10px 0 0;color:var(--gold)"></p><button class="btn gold" data-tt="go"></button></form>
 </section>
 <section id="pad" class="scr">
  <div class="gtop"><button class="quit" id="pq" aria-label="Quitter">✕</button><div class="sc" id="ps"></div></div>
  <div id="pn" aria-live="polite"></div><div id="pb"></div>
 </section>
 <div class="modal" id="modal"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
-<script src="textes.js"></script>
+<script src="perso.js"></script><script src="textes.js"></script>
 <script src="questions-fr.js"></script><script src="questions-en.js"></script><script src="questions-de.js"></script><script src="questions-ar.js"></script>
 <script src="jeu.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>

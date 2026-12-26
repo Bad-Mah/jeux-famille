@@ -211,10 +211,11 @@ const sc=()=>{store.set('sp_conf',conf);setup()};
 const segOn=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(b){SND.click();f(b.dataset.v);sc()}};
 segOn('#smode',v=>{conf.mode=v;conf.voice=v==='vo'});segOn('#srnd',v=>conf.rounds=+v);segOn('#sth',v=>conf.th=isNaN(v)?v:+v);
 [0,1].forEach(i=>$('#t'+i).oninput=e=>{conf.n[i]=e.target.value;store.set('sp_conf',conf)});
+$$('.pav').forEach(e=>e.innerHTML=PS.btn(e.dataset.i==='me'?'me':+e.dataset.i));
 on('bmulti',()=>{SND.click();setup();show('setup')});
 on('mgo',()=>{if(conf.th==='own'&&own.length<3)return toast(fmt(T.ownNeed,{n:3}),3000);SND.click();md()==='tel'?openTV():startTeams()});
 function startTeams(){let n=conf.rounds,refs=draw(conf.th,n);if(refs.length<n){if(conf.th==='own'){if(refs.length<3)return toast(fmt(T.ownNeed,{n:3}),3000);n=refs.length}else n=refs.length}
- tok++;G={mode:'multi',lang:LANG,lv:typeof conf.th==='number'?conf.th:rnd(NL),refs,i:0,rounds:n,voice:conf.voice,lead:0,teams:[0,1].map(i=>({n:conf.n[i].trim()||T.tdef[i],s:0}))};theme(G.lv);G.tel=!!REM;if(REM)REM.on=true;startQ()}
+ tok++;G={mode:'multi',lang:LANG,lv:typeof conf.th==='number'?conf.th:rnd(NL),refs,i:0,rounds:n,voice:conf.voice,lead:0,teams:[0,1].map(i=>({n:PS.tag(i,conf.n[i].trim()||T.tdef[i]),s:0}))};theme(G.lv);G.tel=!!REM;if(REM)REM.on=true;startQ()}
 const nm=i=>G.teams[i].n;
 function buzz(t,p){if(!G||G.ph!=='buzz')return;SND.buzz(t);if(p){G.who=p.id;toast('📱 '+esc(p.n)+' !')}G.cur=t;G.ph='duel';render();turn();ctl()}
 addEventListener('keydown',e=>{if(G&&G.ph==='buzz'&&!e.repeat){const k=e.key.toLowerCase();if(k==='a'||k==='q')buzz(0);if(k==='l'||k==='p')buzz(1);if('aqlp'.includes(k))e.preventDefault()}});
@@ -226,9 +227,9 @@ function after(i){
   G.cur=1-G.cur;G.who=null;render();turn();ctl();return}
  if(G.ph==='play'){if(!left().length)return endR(G.ctl);if(i<0&&G.x>=3){G.ph='steal';G.cur=1-G.ctl;SND.fan()}render();turn();ctl();return}
  if(G.ph==='steal')endR(i>=0?G.cur:G.ctl,i>=0)}
-function endR(w,stolen){const p=G.pot*G.mult;G.over=true;G.cur=w;G.lead=w;G.teams[w].s+=p;render();$('#ctl').innerHTML='';say(fmt(stolen?T.stolen:T.wins,{n:nm(w),p}),true);SND.win();boom(140,w?.75:.25);G.i++;saveRun();G.i--;revealRest(ctl)}
+function endR(w,stolen){PS.pop(nm(w),1);const p=G.pot*G.mult;G.over=true;G.cur=w;G.lead=w;G.teams[w].s+=p;render();$('#ctl').innerHTML='';say(fmt(stolen?T.stolen:T.wins,{n:nm(w),p}),true);SND.win();boom(140,w?.75:.25);G.i++;saveRun();G.i--;revealRest(ctl)}
 function podium(){const o=[0,1].sort((a,b)=>G.teams[b].s-G.teams[a].s);return`<div style="display:grid;gap:7px;margin:10px 0">${o.map((t,i)=>`<div class="it" style="margin:0;${i?'':'background:linear-gradient(#ffe27a,#ffb703);color:#3a1a00'}"><span class="e">${i?'🥈':'🥇'}</span><div><b>${esc(nm(t))}</b></div><b>${G.teams[t].s}</b></div>`).join('')}</div>`}
-function multiEnd(){const[a,b]=G.teams,w=a.s===b.s?G.lead:a.s>b.s?0:1,TG=150;G.w=w;tro('fam');SND.fan();boom(220);show('final');$('#fb').innerHTML='';$('#fh').innerHTML=`<small>${T.fin}</small><b>${esc(nm(w))}</b>`;
+function multiEnd(){const[a,b]=G.teams,w=a.s===b.s?G.lead:a.s>b.s?0:1,TG=150;G.w=w;tro('fam');SND.fan();boom(220);show('final');$('#fb').innerHTML='';$('#fh').innerHTML=`<small>${T.fin}</small><b data-win>${esc(nm(w))}</b>`;
  modal(`<div class="bige">🏆</div><h3>${fmt(T.gwin,{n:esc(nm(w))})}</h3>${podium()}<p>${fmt(T.target,{n:TG})}</p><button class="btn gold" id="e1">⚡ ${T.fin}</button><button class="btn ghost" id="e2">${T.home}</button>`);
  on('e2',()=>{store.set('sp_run',null);goHome()});on('e1',()=>{const qs=draw('mix',5,G.refs).map(r=>parse(raw(r)));
   const go=(j,prev)=>{const s=j?45:35,pp=G.tel&&REM?finP(w,j):null;if(REM)REM.fin=pp&&pp.id;modal(`<div class="bige">${face(j?3:2)}</div><h3>${pp?'📱 '+esc(pp.n):fmt(T.finP,{n:j+1})}</h3><p>${j?T.finP2:T.finP1}</p><p>${fmt(T.finD,{s})}</p><button class="btn gold" id="fg">${T.start}</button>`);on('fg',()=>{closeM();rapid({qs,s,voice:G.voice,taken:prev,who:pp&&pp.id,title:(pp?pp.n:nm(w))+' · '+(j+1)+'/2',done:f=>{if(REM&&j)REM.fin=null;return j?reveal(qs,[prev,f.res],t=>{store.set('sp_run',null);const ok=t>=TG;if(ok){tro('jack');SND.fan();boom(300)}else SND.lose();modal(`<div class="bige">${ok?'💎':'🎈'}</div><h3>${ok?T.jackpot:T.noJack}</h3><p style="color:#fff;font-size:26px">${t} / ${TG}</p>${podium()}<button class="btn gold" id="e1">${T.again}</button><button class="btn ghost" id="e2">${T.home}</button>`);on('e1',()=>{if(REM)return toLobby();goHome();setup();show('setup')});on('e2',goHome)}):go(1,f.res)}})})};go(0,null)})}
@@ -268,7 +269,7 @@ const TC=['linear-gradient(#ff5566,#b80d2b)','linear-gradient(#3f8cff,#1546b8)']
 $('#telrow').hidden=!LINK;
 
 /* ---------- l'écran de télé (hôte) ---------- */
-const tname=i=>conf.n[i].trim()||T.tdef[i],team=i=>REM.ps.filter(p=>p.team===i),send=(p,o)=>{try{if(p.c&&p.c.open)p.c.send(o)}catch(e){}};
+const tname=i=>PS.tag(i,conf.n[i].trim()||T.tdef[i]),team=i=>REM.ps.filter(p=>p.team===i),send=(p,o)=>{try{if(p.c&&p.c.open)p.c.send(o)}catch(e){}};
 const online=p=>!!(p.c&&p.c.open);
 function openTV(){tone(1,.01,'sine',.0001);wake();show('tv');
  if(REM){lobby();return}
@@ -283,7 +284,7 @@ function host(){const R=REM,p=R.peer=new Peer('smalaparty-'+R.code,PO);
 function qr(){const u=location.origin+location.pathname+'?join='+REM.code+(LOCAL&&PO.port?'&ph='+PO.port:'');try{const q=qrcode(0,'M');q.addData(u);q.make();$('#tvqr').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}$('#tvcode').textContent=REM.code;$('#tvurl').textContent=u.replace(/^https?:\/\//,'')}
 function lobby(){if(!REM)return;$('#tvteams').innerHTML=[0,1].map(i=>`<div class="tt" style="background:${TBG[i]}"><b>${i?'🔵':'🔴'} ${esc(tname(i))}</b>${team(i).map(p=>`<span>${online(p)?'📱':'📴'} ${esc(p.n)}</span>`).join('')||'<span>…</span>'}</div>`).join('');const ok=[0,1].every(i=>team(i).some(online)),b=$('#tvgo');b.disabled=!ok;b.textContent=ok?T.start:T.tel.need}
 function hostGot(c,d){if(!d||typeof d!=='object')return;const str=(v,n)=>String(v==null?'':v).slice(0,n);
- if(d.t==='hello'){const id=str(d.id,20),n=str(d.name,14).trim()||'?';if(!id)return;let p=REM.ps.find(x=>x.id===id);if(!p){if(REM.ps.length>=16){try{c.send({t:'full'})}catch(e){}return}p={id,team:-1};REM.ps.push(p);SND.coin();toast('📱 '+esc(n))}p.n=n;p.c=c;lobby();push();return}
+ if(d.t==='hello'){const id=str(d.id,20),n=(PS.ok(d.a)?d.a+' ':'')+(str(d.name,14).trim()||'?');if(!id)return;let p=REM.ps.find(x=>x.id===id);if(!p){if(REM.ps.length>=16){try{c.send({t:'full'})}catch(e){}return}p={id,team:-1};REM.ps.push(p);SND.coin();toast('📱 '+esc(n))}p.n=n;p.c=c;lobby();push();return}
  const p=REM.ps.find(x=>x.c===c);if(!p)return;
  if(d.t==='team'){if((d.v===0||d.v===1)&&(!REM.on||p.team<0)){p.team=d.v;SND.buzz(d.v);lobby();push()}return}
  if(p.team<0)return;
@@ -322,7 +323,7 @@ $('#jf').onsubmit=e=>{e.preventDefault();const c=$('#jc').value.toUpperCase().re
 function join(code,name){leave();SND.click();wake();const C=CL={code,name,key:''};show('pad');$('#pb').innerHTML=`<div class="msg big">${T.tel.conn}</div>`;$('#ps').innerHTML='';note('');
  load(LIB.peer).then(()=>{if(CL!==C)return;const p=C.peer=new Peer(PO);p.on('open',link);
   p.on('error',e=>{if(CL!==C)return;if(e.type==='peer-unavailable'&&!C.ok){leave();openJoin(code,T.tel.nf)}else retry()});p.on('disconnected',()=>{if(CL===C)retry()})},()=>{if(CL===C){leave();openJoin(code,T.tel.err)}})}
-function link(){const C=CL;if(!C||!C.peer||C.peer.destroyed||C.peer.disconnected||(C.conn&&C.conn.open))return;try{const c=C.conn=C.peer.connect('smalaparty-'+C.code,{reliable:true});c.on('open',()=>c.send({t:'hello',id:myId,name:C.name}));c.on('data',d=>{if(CL===C&&C.conn===c)got(d)});c.on('close',()=>{if(CL===C&&C.conn===c)retry()});c.on('error',()=>{if(CL===C&&C.conn===c)retry()})}catch(e){retry()}}
+function link(){const C=CL;if(!C||!C.peer||C.peer.destroyed||C.peer.disconnected||(C.conn&&C.conn.open))return;try{const c=C.conn=C.peer.connect('smalaparty-'+C.code,{reliable:true});c.on('open',()=>c.send({t:'hello',id:myId,name:C.name,a:PS.me()}));c.on('data',d=>{if(CL===C&&C.conn===c)got(d)});c.on('close',()=>{if(CL===C&&C.conn===c)retry()});c.on('error',()=>{if(CL===C&&C.conn===c)retry()})}catch(e){retry()}}
 let rt=0;function retry(){if(!CL||rt)return;if(CL.ok)note(T.tel.lost);rt=setTimeout(()=>{rt=0;if(!CL||!CL.peer||CL.conn&&CL.conn.open&&!CL.peer.disconnected)return;if(CL.peer.disconnected&&!CL.peer.destroyed){try{CL.peer.reconnect()}catch(e){}retry()}else{link();setTimeout(()=>{if(CL&&!(CL.conn&&CL.conn.open))retry()},4000)}},1800)}
 const note=t=>$('#pn').textContent=t;
 function leave(){const C=CL;CL=null;if(C){clearInterval(C.iv);try{C.peer&&C.peer.destroy()}catch(e){}}}
