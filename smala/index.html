@@ -119,6 +119,19 @@ textarea{min-height:130px;resize:vertical}
 .fr small{display:block;font-size:13px;color:#5d4a7d}
 .fr div{display:flex;justify-content:space-between;gap:8px;font-size:17px}
 .fr b{color:#b01257;white-space:nowrap}
+.btn.tele{display:flex;align-items:center;justify-content:center;gap:14px;text-align:start;background:#1a0833;color:#fff;border:4px solid var(--gold);padding:10px 14px;margin:10px 0 0}
+.btn.tele svg{width:64px;flex:none}.btn.tele small{color:#ffe27a}
+.btn.join{background:rgba(26,8,51,.55);color:#fff;border:3px dashed var(--gold);box-shadow:none;margin:9px 0 0;padding:11px}
+@media (orientation:landscape) and (min-width:760px){#telrow:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px}#telrow .btn{margin-top:12px}}
+/* télé et buzzers */
+.tvg{display:grid;gap:12px}.tvqr{width:min(60vw,250px);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:16px;padding:6px}.tvqr svg{width:100%;height:100%;display:block}
+.tvj{text-align:center}.tvcode{font-size:52px;font-weight:900;letter-spacing:10px;color:var(--gold);line-height:1.1;direction:ltr}.tvurl{font-size:13px;overflow-wrap:anywhere;direction:ltr}
+.tts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tt{border-radius:18px;padding:12px;min-height:110px;border:3px solid #ffffff40}.tt b{display:block;font-size:19px;margin-bottom:6px}.tt span{display:block;font-weight:800;font-size:17px;margin:5px 0;overflow-wrap:anywhere}
+.btn:disabled{opacity:.6}
+.pwait{text-align:center;font-size:58px;line-height:1.1;margin:14px 0}.pwait p{font-size:18px;font-weight:800;margin:8px 0;line-height:1.3}
+.pyou{text-align:center;font-weight:900;font-size:21px;color:var(--gold);margin:4px 0 8px;animation:pop .4s}
+.bigbuzz{display:block;border:0;border-radius:50%;width:min(78vw,46vh,400px);aspect-ratio:1;margin:26px auto 30px;font-size:44px;font-weight:900;box-shadow:0 18px 0 #0007,inset 0 9px 0 #fff5;touch-action:manipulation}.bigbuzz:active{transform:translateY(12px);box-shadow:0 6px 0 #0007}
+#pn{text-align:center;font-weight:800;min-height:22px;margin-top:6px}
 /* fenêtres */
 .modal{position:fixed;inset:0;z-index:60;background:#000a;display:none;place-items:center;padding:14px}
 .modal.on{display:grid}
@@ -148,7 +161,7 @@ textarea{min-height:130px;resize:vertical}
  #game .board{grid-column:1;grid-row:4/6;gap:9px;padding:13px}
  #game .t{min-height:clamp(46px,9.5vh,92px)}#game .t .w{font-size:clamp(15px,1.7vw,27px)}#game .t .p{font-size:clamp(16px,1.7vw,26px);min-width:46px}
  #game .side{grid-column:2;grid-row:4/6;margin-top:6px}
- .gc{height:auto}
+ .gc{height:auto}.tvg{grid-template-columns:1fr 1.3fr;align-items:start}.tvqr{width:min(38vh,280px)}#join.scr,#pad.scr{max-width:560px}#pad .bigbuzz{width:min(50vh,300px);margin:14px auto 22px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cross{animation:cross .85s both!important}}
 </style>
@@ -163,6 +176,7 @@ textarea{min-height:130px;resize:vertical}
  <div class="pills"><span class="pill" id="hc"></span><span class="pill" id="hs"></span><span class="pill" id="hd"></span></div>
  <div id="rsm"></div>
  <div class="acts"><button class="btn gold" id="bsolo"><span data-t="solo"></span><small id="bsolo2"></small></button><button class="btn pink" id="bmulti"><span data-t="multi"></span><small id="bm2">🔴 vs 🔵</small></button></div>
+ <div id="telrow" hidden><button class="btn tele" id="btv"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="6" y="2" width="52" height="30" rx="5" fill="#fff"/><rect x="11" y="7" width="42" height="6" rx="2" fill="#1488d8"/><rect x="11" y="16" width="28" height="6" rx="2" fill="#1488d8"/><rect x="42" y="16" width="11" height="6" rx="2" fill="#ffd23f"/><ellipse cx="18" cy="42" rx="13" ry="5" fill="#7a0a20"/><path d="M7 40q0-13 11-13t11 13z" fill="#ff5566"/><ellipse cx="46" cy="42" rx="13" ry="5" fill="#0d2f7d"/><path d="M35 40q0-13 11-13t11 13z" fill="#3f8cff"/></svg><span><span data-tt="tv"></span><small data-tt="md"></small></span></button><button class="btn join" id="bjoin" data-tt="joinB"></button></div>
  <div class="row2"><button class="btn" id="bday" data-t="daily"></button><button class="btn" id="bown" data-t="mine"></button></div>
  <div class="row2"><button class="btn ghost" id="bsma" data-t="smala"></button><button class="btn ghost" id="bshop" data-t="shop"></button></div>
  <div class="row2"><button class="btn ghost" id="btro" data-t="trophies"></button><button class="btn ghost" id="bhow" data-t="how"></button></div>
@@ -198,6 +212,20 @@ textarea{min-height:130px;resize:vertical}
 <section id="final" class="scr">
  <div class="gtop"><button class="quit" id="quit2" aria-label="Quitter">✕</button><div class="sc" id="fh"></div></div>
  <div id="fb"></div>
+</section>
+<section id="tv" class="scr">
+ <div class="top"><button class="chip" id="tvx"><span data-t="back"></span></button></div>
+ <div class="tvg"><div class="card tvj"><h2 style="margin:0" data-tt="title"></h2><p data-tt="scan"></p><div class="tvqr" id="tvqr"></div><div class="tvcode" id="tvcode">····</div><p class="tvurl" id="tvurl"></p><p id="tvst"></p></div>
+ <div><div class="tts" id="tvteams"></div><button class="btn gold" id="tvgo"></button></div></div>
+</section>
+<section id="join" class="scr">
+ <div class="top"><button class="chip" id="jx"><span data-t="back"></span></button></div>
+ <h2 data-tt="joinB"></h2>
+ <form class="card" id="jf"><label for="jc" data-tt="code"></label><input type="text" id="jc" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:8px;font-size:26px;text-align:center" dir="ltr"><label for="jn" data-tt="name"></label><input type="text" id="jn" maxlength="14" autocomplete="off"><p id="je" role="alert" style="margin:10px 0 0;color:var(--gold)"></p><button class="btn gold" data-tt="go"></button></form>
+</section>
+<section id="pad" class="scr">
+ <div class="gtop"><button class="quit" id="pq" aria-label="Quitter">✕</button><div class="sc" id="ps"></div></div>
+ <div id="pn" aria-live="polite"></div><div id="pb"></div>
 </section>
 <div class="modal" id="modal"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <script src="textes.js"></script>
