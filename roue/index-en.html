@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var L=localStorage.getItem('jeux_lang'),M={"fr":"index.html","en":"index-en.html","de":"index-de.html","ar":"index-ar.html"};if(L&&M[L]&&L!=='en'&&!/[?&]stay/.test(location.search))location.replace(M[L])}catch(e){}</script>
+<script>try{var L=localStorage.getItem('jeux_lang'),M={"fr":"index.html","en":"index-en.html","de":"index-de.html","ar":"index-ar.html"};if(L&&M[L]&&L!=='en'&&!/[?&](stay|join)/.test(location.search))location.replace(M[L])}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Roue Fiesta</title>
 <meta property="og:type" content="website"><meta property="og:title" content="Roue Fiesta"><meta property="og:description" content="Spin the wheel, solve the puzzles and unlock 10 colourful boards!"><meta property="og:url" content="https://bad-mah.github.io/jeux-famille/roue/index-en.html"><meta property="og:image" content="https://bad-mah.github.io/jeux-famille/roue/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Spin the wheel, solve the puzzles and unlock 10 colourful boards!">
@@ -150,6 +150,45 @@ body:has(#game.on){overflow:hidden}
 .tvbtn{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:45;width:38px;height:46px;border:0;border-radius:14px 0 0 14px;background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer}
 [dir=rtl] .tvbtn{right:auto;left:0;border-radius:0 14px 14px 0}
 [dir=rtl] .board{direction:rtl}
+.btn.tvb{background:linear-gradient(135deg,#00e5ff,#7b2ff7);color:#fff}
+.tvgrid{display:grid;gap:10px}
+.tvjoin{text-align:center}.tvjoin h2{margin:0 0 6px}
+.tvqr{width:min(62vw,260px);margin:0 auto;background:#fff;border-radius:16px;padding:6px;aspect-ratio:1;display:grid;place-items:center}
+.tvqr:empty::after{content:'⏳';font-size:40px}
+.tvqr svg{width:100%;height:100%}
+.tvcode{font-size:46px;font-weight:900;letter-spacing:10px;color:var(--gold);text-shadow:0 4px 0 #0005}
+.tvurl{font-size:13px;opacity:.8;word-break:break-all;margin:0}
+.tvhint{color:var(--mute);font-weight:800;text-align:center}
+.tvpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0}
+.tvp{background:rgba(0,0,0,.28);border-radius:14px;padding:10px;border-inline-start:6px solid var(--c);display:flex;align-items:center;gap:8px;font-size:17px;animation:pop .4s}
+.tvp span{font-size:26px}.tvp b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tvgo:disabled,#cstart:disabled{opacity:.55}
+.ctop{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border-radius:16px;padding:8px 10px;margin-bottom:8px}
+.ctop #cme{flex:1;font-size:18px}.ctop #cme span{font-size:14px;opacity:.85;font-weight:800}
+.cdot{width:12px;height:12px;border-radius:50%;background:#ff4d6d;flex:none}.cdot.on{background:#3ddc97}
+.cnote{background:#ff4d6d;border-radius:12px;padding:8px;text-align:center;font-weight:900;margin-bottom:8px}
+.cwait{text-align:center;padding:24px 0 10px}.cwait p{font-weight:900;font-size:19px;margin:8px 0}
+.cspin{font-size:70px;animation:spinL 3s linear infinite;display:inline-block}
+.cbig{font-size:40px;font-weight:900;text-shadow:0 4px 0 #0005}
+.cinfo{display:flex;justify-content:space-between;font-weight:900;font-size:14px;opacity:.9}
+.cmsg{text-align:center;font-weight:900;font-size:17px;min-height:26px;margin:8px 0}
+.ctit{text-align:center;font-weight:900;font-size:20px;margin:6px 0 10px}.ctit.you{font-size:28px;color:var(--gold);text-shadow:0 3px 0 #0005;animation:pop .4s}
+.cspinb{display:block;width:100%;border:0;border-radius:26px;padding:22px;font-size:30px;font-weight:900;cursor:pointer;background:linear-gradient(#ffe27a,#ffb703);color:#3a1a00;box-shadow:0 8px 0 #0005;margin-bottom:12px}
+.cspinb span{display:block;font-size:64px;line-height:1}.cspinb:disabled{opacity:.4}
+.cspinb:active{transform:translateY(4px);box-shadow:0 4px 0 #0005}
+.ckb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ckb.v{grid-template-columns:repeat(4,1fr)}
+.ckb button{border:0;border-radius:14px;height:60px;font-size:26px;font-weight:900;background:#fff;color:#4a1f8f;box-shadow:0 5px 0 #0004;cursor:pointer}
+.ckb.v button{background:linear-gradient(#ffe27a,#ffb703);color:#3a1a00}
+.ckb button:disabled{opacity:.25;box-shadow:none}
+.cscore{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-top:14px}
+.cscore div{background:rgba(0,0,0,.28);border-radius:12px;padding:6px 8px;border:3px solid transparent}
+.cscore div.cur{border-color:var(--gold)}
+.cscore small{display:block;font-weight:900;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cscore b{font-size:18px}.cscore i{font-style:normal;font-size:12px;opacity:.8;margin-inline-start:4px}
+#csbox input{margin-bottom:4px}
+.gcode{flex:none;background:rgba(0,0,0,.3);border-radius:12px;padding:6px 10px;font-weight:900;font-size:14px;display:none}
+@media (orientation:landscape) and (min-aspect-ratio:4/3){.tvgrid{grid-template-columns:minmax(280px,.8fr) 1.2fr;align-items:start}.tvqr{width:min(42vh,300px)}#tv .map{grid-template-columns:repeat(5,1fr)}}
 @media (orientation:landscape) and (min-aspect-ratio:4/3){
  .scr{max-width:min(100%,1200px)}
  #game.scr{max-width:min(100%,1280px)}
@@ -177,6 +216,8 @@ body:has(#game.on){overflow:hidden}
  <div id="rsm"></div>
  <button class="btn gold" id="bsolo"><span data-t="solo"></span><small id="bsolo2"></small></button>
  <div class="row2"><button class="btn pink" id="bmulti" data-t="multi"></button><button class="btn" id="bshop" data-t="shop"></button></div>
+ <button class="btn tvb" id="btv"><span data-t="tvBtn"></span><small data-t="tvSub"></small></button>
+ <button class="btn ghost" id="bjoin" data-t="joinBtn"></button>
  <div class="row2" style="margin-top:9px"><button class="btn ghost" id="btro" data-t="trophies"></button><button class="btn ghost" id="bhow" data-t="how"></button></div>
  <h2 data-t="boards"></h2>
  <div class="map" id="map"></div>
@@ -196,7 +237,7 @@ body:has(#game.on){overflow:hidden}
 </section>
 
 <section id="game" class="scr">
- <div class="gtop"><button class="quit" id="quit" aria-label="Quitter">✕</button><div class="plist" id="plist"></div></div>
+ <div class="gtop"><button class="quit" id="quit" aria-label="Quitter">✕</button><div class="plist" id="plist"></div><span class="gcode" id="gcode"></span></div>
  <div class="info"><span id="ginfo"></span><span class="cat" id="gcat"></span><span class="hearts" id="ghearts"></span></div>
  <div class="board" id="board"></div>
  <div class="msg" id="msg"></div>
@@ -208,13 +249,34 @@ body:has(#game.on){overflow:hidden}
  <div class="ctrl"><button class="btn gold" id="bspin"></button><button class="btn" id="bvow"></button><button class="btn pink" id="bsolve"></button></div>
 </section>
 
+<section id="tv" class="scr">
+ <div class="top"><button class="chip" id="tvx">✕ <span data-t="tvClose"></span></button><span class="pill" id="tvst"></span></div>
+ <div class="tvgrid">
+  <div class="card tvjoin"><h2 data-t="tvTitle"></h2><div id="tvqr" class="tvqr"></div><p class="tvhint" data-t="tvScan2"></p><div class="tvcode" id="tvcode">····</div><p class="tvurl" id="tvurl"></p></div>
+  <div><div class="card"><label data-t="tvPlayers"></label><div class="tvpl" id="tvpl"></div></div>
+  <div class="card"><label data-t="board"></label><div class="map" id="tvmap"></div></div>
+  <button class="btn gold" id="tvgo"></button></div>
+ </div>
+</section>
+<section id="join" class="scr">
+ <div class="top"><button class="chip" id="jback">← <span data-t="back"></span></button></div>
+ <div class="logo"><div class="bige">📱</div><h2 data-t="jTitle"></h2></div>
+ <div class="card"><label id="jcodeL" data-t="jCode"></label><input type="text" id="jcode" maxlength="4" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:8px;text-align:center;font-size:28px">
+ <label data-t="jName"></label><input type="text" id="jname" maxlength="14" autocomplete="given-name"><p id="jerr" style="color:#ffd23f;font-weight:900;min-height:20px;margin:8px 0 0"></p></div>
+ <button class="btn gold" id="jgo" data-t="jGo"></button>
+</section>
+<section id="ctrl" class="scr">
+ <div class="ctop"><span class="cdot" id="cdot"></span><span id="cme"></span><button class="chip" id="cquit">✕</button></div>
+ <div class="cnote" id="cnote" style="display:none"></div>
+ <div id="cbody"></div>
+</section>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="inst" id="inst"><img src="icon-192.png" alt=""><span data-t="install"></span><button id="ibtn" data-t="installb"></button><button class="x" id="ix">✕</button></div>
 
 <script>
 {
 const LANG='en';
-const T={"games": "Games", "tag": "Spin, guess, win!", "solo": "Play solo", "multi": "With friends", "shop": "Shop", "trophies": "Trophies", "how": "Rules", "boards": "The boards", "back": "Back", "nplayers": "Number of players", "board": "Board", "start": "Let’s go!", "lvlx": "Level {n}", "go": "Play!", "you": "You", "resume": "Resume game", "delg": "Delete saved game", "newOn": "New on the wheel", "newBig": "And bigger points on the wheel!", "goal": "Goal: {a} pts for ⭐⭐, {b} pts for ⭐⭐⭐. You have 3 hearts.", "pz": "Puzzle {n} / {t}", "turn": "Your turn, {n}!", "spin": "Spin", "vowel": "Vowel", "solve": "Solve", "pickC": "Pick a consonant", "pickV": "Pick a vowel", "found": "{n} × {l}! +{p}", "foundV": "{n} × {l}!", "none": "No {l}…", "noCons": "No consonants left: buy a vowel or solve!", "need250": "You need 250 points for a vowel", "shieldUsed": "Your joker protected you!", "shieldOn": "Shield on against bankruptcy", "hintD": "Hint: the letter {l}", "giftCoins": "Gift: 🪙 +{n} coins", "giftPts": "Gift: +{n} points", "giftItem": "Gift:", "solveT": "Your answer", "solvePh": "Type the answer…", "ok": "OK", "wrong": "Not quite… missed!", "solved": "Well done {n}!", "nextPz": "Next puzzle", "finish": "See results", "failT": "Out of hearts…", "failD": "This board got you! Try again, you can do it.", "retry": "Try again", "home": "Home", "lvDone": "Board complete!", "firstB": "first-time bonus", "chest": "Tap the surprise chest!", "newBoard": "New board unlocked:", "goNext": "Next board ➜", "winner": "{n} wins!", "again": "Play again", "pause": "Pause", "pauseD": "Your game is saved; resume it from the home screen.", "cont": "Continue", "pname": "Player {n}", "pdef": "Player {n}", "install": "Install Roue Fiesta on your phone", "installb": "Install", "shopNote": "Power-ups are used in solo games.", "seg": {"bank": "Bankrupt", "bank2": "Second bankrupt", "skip": "Lose a turn", "gift": "Mystery gift", "x2": "×2 space", "x2d": "The consonant is worth 1,000 points!", "joker": "Joker", "jokerd": "Joker! It protects you from one bankrupt.", "jack": "Jackpot", "jackd": "Jackpot! Solve this turn for +3,000!", "minus": "Penalty", "half": "Half", "steal": "Thief", "swap": "Swap", "free": "Free letter", "freev": "Free vowel", "freeze": "Freeze", "mystery": "Mystery", "x3": "×3 space"}, "it": {"hint": "Hint", "vow": "Vowel", "shield": "Shield", "heart": "Heart"}, "ite": {"hint": "💡 Hint", "vow": "🅰️ Free vowel", "shield": "🛡️ Shield", "heart": "❤️ Heart"}, "itd": {"hint": "Reveals a consonant", "vow": "A vowel for free", "shield": "Protects from one bankrupt", "heart": "One more heart in solo"}, "troN": {"first": ["First board", "Finish a board in solo"], "three": ["Three stars", "Get ⭐⭐⭐ on a board"], "jack": ["Jackpot!", "Land on the jackpot"], "genius": ["Genius", "Solve with half the letters hidden"], "five": ["Traveller", "Finish 5 boards"], "all": ["Golden volcano", "Finish all 10 boards"], "perfect": ["Legend", "Every star"], "thirty": ["Word champion", "30 puzzles solved"], "multi": ["Fiesta!", "Play with friends"]}, "howL": ["Spin the wheel: the space sets the value of each consonant.", "Pick a consonant: each letter found earns points.", "Buy a vowel for 250 points, or solve when you know it.", "💣 Bankrupt: you lose this round’s points. ⏭️ Lose a turn: next player.", "In solo, each mistake costs a heart. Earn stars and coins, unlock new boards!"], "boardsN": ["Funfair", "Tropical beach", "Wild jungle", "Ice floe", "Space station", "Candy land", "Pirate island", "Enchanted castle", "Neon city", "Golden volcano"], "cats": ["At the fair", "Holidays", "Animals", "Winter", "Space", "Sweet treats", "Adventure", "Fairy tales", "Expressions", "Around the world"], "specOn": "Special spaces", "stealSolo": "Sneaky thief: +500 points!", "stealMulti": "You steal {v} points from {n}!", "swapWin": "Double or nothing… won! Round:", "swapLose": "Double or nothing… lost, round reset!", "swapMulti": "You swap round points with {n}!", "freezeSolo": "Freeze! −300 and turn lost.", "freezeMulti": "{n} is frozen and will miss their next turn!", "segd": {"bank": "You lose all the round’s points", "skip": "You lose your turn", "joker": "Protects you from a bankrupt or a penalty", "gift": "Coins, power-ups or surprise points", "x2": "The consonant is worth 1,000 points", "x3": "The consonant is worth 1,500 points!", "jack": "Solve this turn for +3,000", "minus": "You lose 500 points and your turn", "half": "Your round points are cut in half", "steal": "You steal 500 points from the leader", "swap": "Swap points… or double or nothing in solo", "free": "A consonant is revealed for free", "freev": "Pick a vowel for free", "freeze": "The next player misses a turn (solo: −300)", "mystery": "A random space: good… or bad!"}};
+const T={"games": "Games", "tag": "Spin, guess, win!", "solo": "Play solo", "multi": "With friends", "shop": "Shop", "trophies": "Trophies", "how": "Rules", "boards": "The boards", "back": "Back", "nplayers": "Number of players", "board": "Board", "start": "Let’s go!", "lvlx": "Level {n}", "go": "Play!", "you": "You", "resume": "Resume game", "delg": "Delete saved game", "newOn": "New on the wheel", "newBig": "And bigger points on the wheel!", "goal": "Goal: {a} pts for ⭐⭐, {b} pts for ⭐⭐⭐. You have 3 hearts.", "pz": "Puzzle {n} / {t}", "turn": "Your turn, {n}!", "spin": "Spin", "vowel": "Vowel", "solve": "Solve", "pickC": "Pick a consonant", "pickV": "Pick a vowel", "found": "{n} × {l}! +{p}", "foundV": "{n} × {l}!", "none": "No {l}…", "noCons": "No consonants left: buy a vowel or solve!", "need250": "You need 250 points for a vowel", "shieldUsed": "Your joker protected you!", "shieldOn": "Shield on against bankruptcy", "hintD": "Hint: the letter {l}", "giftCoins": "Gift: 🪙 +{n} coins", "giftPts": "Gift: +{n} points", "giftItem": "Gift:", "solveT": "Your answer", "solvePh": "Type the answer…", "ok": "OK", "wrong": "Not quite… missed!", "solved": "Well done {n}!", "nextPz": "Next puzzle", "finish": "See results", "failT": "Out of hearts…", "failD": "This board got you! Try again, you can do it.", "retry": "Try again", "home": "Home", "lvDone": "Board complete!", "firstB": "first-time bonus", "chest": "Tap the surprise chest!", "newBoard": "New board unlocked:", "goNext": "Next board ➜", "winner": "{n} wins!", "again": "Play again", "pause": "Pause", "pauseD": "Your game is saved; resume it from the home screen.", "cont": "Continue", "pname": "Player {n}", "pdef": "Player {n}", "install": "Install Roue Fiesta on your phone", "installb": "Install", "shopNote": "Power-ups are used in solo games.", "seg": {"bank": "Bankrupt", "bank2": "Second bankrupt", "skip": "Lose a turn", "gift": "Mystery gift", "x2": "×2 space", "x2d": "The consonant is worth 1,000 points!", "joker": "Joker", "jokerd": "Joker! It protects you from one bankrupt.", "jack": "Jackpot", "jackd": "Jackpot! Solve this turn for +3,000!", "minus": "Penalty", "half": "Half", "steal": "Thief", "swap": "Swap", "free": "Free letter", "freev": "Free vowel", "freeze": "Freeze", "mystery": "Mystery", "x3": "×3 space"}, "it": {"hint": "Hint", "vow": "Vowel", "shield": "Shield", "heart": "Heart"}, "ite": {"hint": "💡 Hint", "vow": "🅰️ Free vowel", "shield": "🛡️ Shield", "heart": "❤️ Heart"}, "itd": {"hint": "Reveals a consonant", "vow": "A vowel for free", "shield": "Protects from one bankrupt", "heart": "One more heart in solo"}, "troN": {"first": ["First board", "Finish a board in solo"], "three": ["Three stars", "Get ⭐⭐⭐ on a board"], "jack": ["Jackpot!", "Land on the jackpot"], "genius": ["Genius", "Solve with half the letters hidden"], "five": ["Traveller", "Finish 5 boards"], "all": ["Golden volcano", "Finish all 10 boards"], "perfect": ["Legend", "Every star"], "thirty": ["Word champion", "30 puzzles solved"], "multi": ["Fiesta!", "Play with friends"]}, "howL": ["Spin the wheel: the space sets the value of each consonant.", "Pick a consonant: each letter found earns points.", "Buy a vowel for 250 points, or solve when you know it.", "💣 Bankrupt: you lose this round’s points. ⏭️ Lose a turn: next player.", "In solo, each mistake costs a heart. Earn stars and coins, unlock new boards!"], "boardsN": ["Funfair", "Tropical beach", "Wild jungle", "Ice floe", "Space station", "Candy land", "Pirate island", "Enchanted castle", "Neon city", "Golden volcano"], "cats": ["At the fair", "Holidays", "Animals", "Winter", "Space", "Sweet treats", "Adventure", "Fairy tales", "Expressions", "Around the world"], "specOn": "Special spaces", "stealSolo": "Sneaky thief: +500 points!", "stealMulti": "You steal {v} points from {n}!", "swapWin": "Double or nothing… won! Round:", "swapLose": "Double or nothing… lost, round reset!", "swapMulti": "You swap round points with {n}!", "freezeSolo": "Freeze! −300 and turn lost.", "freezeMulti": "{n} is frozen and will miss their next turn!", "segd": {"bank": "You lose all the round’s points", "skip": "You lose your turn", "joker": "Protects you from a bankrupt or a penalty", "gift": "Coins, power-ups or surprise points", "x2": "The consonant is worth 1,000 points", "x3": "The consonant is worth 1,500 points!", "jack": "Solve this turn for +3,000", "minus": "You lose 500 points and your turn", "half": "Your round points are cut in half", "steal": "You steal 500 points from the leader", "swap": "Swap points… or double or nothing in solo", "free": "A consonant is revealed for free", "freev": "Pick a vowel for free", "freeze": "The next player misses a turn (solo: −300)", "mystery": "A random space: good… or bad!"}, "tvBtn": "📺 TV + controllers mode", "tvSub": "The wheel on the TV, phones as controllers", "joinBtn": "📱 Join a TV game", "tvClose": "Close", "tvTitle": "Join the game!", "tvScan2": "Scan with your phone camera, or open Roue Fiesta › Join and type the code:", "tvPlayers": "Connected players", "jTitle": "Join the TV game", "jCode": "Code shown on the TV", "jName": "Your first name", "jGo": "Join ➜", "tv": {"loading": "Setting up the room…", "err": "Can’t connect: check the internet and try again", "wait": "Waiting for players…", "scan": "Players appear here when they scan the QR code", "need2": "At least 2 players needed", "start": "Start the game 🚀", "badCode": "The code has 4 characters", "conn": "Connecting to the TV…", "notFound": "Game not found: check the code on the TV", "lost": "Connection lost, reconnecting…", "ended": "The TV game has ended", "full": "The game has already started or is full", "joined": "Connected! Look for your name on the TV", "waitHost": "The first player starts the game…", "over": "Game over", "again": "Play again", "look": "Look at the TV!", "turnOf": "is playing now", "spinning": "The wheel is spinning…", "you": "Your turn!", "ok": "Confirm", "leave": "Leave the game"}};
 const PZ=[["Ferris wheel", "Cotton candy", "Bumper cars", "Candy apple", "Ghost train", "Merry go round", "Hook a duck", "Roller coaster"], ["Sandcastle", "Sunscreen", "Beach umbrella", "Swimming pool", "Seashell", "Surfboard", "Bucket and spade", "Ice cream truck"], ["Bengal tiger", "Green parrot", "Cheeky monkey", "Python snake", "Black panther", "Nile crocodile", "Silverback gorilla", "Lazy sloth"], ["Snowman", "Snowball fight", "Polar bear", "Hot chocolate", "Emperor penguin", "Woolly gloves", "Fast sledge", "Ice igloo"], ["Space station", "Shooting star", "Red planet", "Giant rocket", "Milky way", "Brave astronaut", "Black hole", "Rings of Saturn"], ["Chocolate cake", "Giant lollipop", "Vanilla ice cream", "Sugar pancake", "Marshmallow bear", "Strawberry tart", "Sour sweets", "Jam doughnut"], ["Treasure map", "Pirate captain", "Desert island", "Chest full of gold", "Black flag", "Talking parrot", "Sailing ship", "Wooden leg"], ["Sleeping beauty", "Fire breathing dragon", "Magic wand", "Princess and knight", "Enchanted pumpkin", "Glass slipper", "Rainbow unicorn", "Witch on a broomstick"], ["Piece of cake", "Break a leg", "Under the weather", "Once in a blue moon", "Spill the beans", "Hit the road", "Raining cats and dogs", "Cost an arm and a leg"], ["Great wall of China", "Pyramids of Egypt", "Eiffel tower", "Mount Everest", "Niagara falls", "Statue of Liberty", "Colosseum of Rome", "Machu Picchu"]];
 const KEYS={"v": ["A", "E", "I", "O", "U"], "c": ["B", "C", "D", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "V", "W", "X", "Y", "Z"]};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -314,7 +376,7 @@ function intro(lv,mode,players){ac();theme(lv);const segs=segments(lv);let news=
  $('#ilgo').onclick=()=>{closeM();newGame(lv,mode,players)};$('#ilno').onclick=()=>{closeM();renderHome()}}
 const goal=(lv,s)=>s===2?1500+lv*500:3200+lv*900;
 function pickPZ(lv){const all=PZ[lv],rec=store.get('rf_rec',[]);let c=shuffle(all.filter(p=>!rec.includes(p)));if(c.length<3)c=shuffle(all);const out=c.slice(0,3);store.set('rf_rec',[...out,...rec].slice(0,40));return out}
-function newGame(lv,mode,players){const cols=['#ff2e88','#2ec5ff','#3ddc97','#ffb703'];
+function newGame(lv,mode,players){const cols=['#ff2e88','#2ec5ff','#3ddc97','#ffb703','#b388ff','#ff7a00'];
  G={mode,lv,pz:pickPZ(lv),pi:0,cur:0,hearts:3,players:(players||[T.you]).map((n,i)=>({name:n,total:0,round:0,col:cols[i],joker:0,hint:mode==='multi'?1:0})),rev:[],used:[],jack:false,x2:false,pts:0,phase:'spin',rot:0,stat:{jack:0,gen:0}};
  prog.games++;saveP();startBoard()}
 /* ---------- normalisation ---------- */
@@ -458,11 +520,144 @@ function closeM(){$('#modal').classList.remove('on')}
 /* ---------- quitter ---------- */
 $('#quit').onclick=()=>{if(G&&G.phase==='busy')return;modal(`<div class="bige">⏸️</div><h3>${T.pause}</h3><p>${T.pauseD}</p><button class="btn gold" id="qno">${T.cont}</button><button class="btn ghost" id="qyes">${T.home}</button>`);
  $('#qno').onclick=closeM;$('#qyes').onclick=()=>{closeM();if(G&&(G.phase==='cons'||G.phase==='vow')){closeKB();G.phase='spin'}save();G=null;renderHome();show('home')}};
-window.__NAV={home:()=>$('#home.on')&&!$('#modal.on'),back:()=>{if($('#modal.on')){const b=$('#qno')||$('#sno')||$('#mx')||$('#ilno');if(b)b.click();return}if($('#game.on')){$('#quit').click();return}renderHome();show('home')}};
+window.__NAV={home:()=>($('#home.on')||$('#ctrl.on'))&&!$('#modal.on'),back:()=>{if($('#tv.on')){closeTV();return}if($('#join.on')){$('#jback').click();return}if($('#modal.on')){const b=$('#qno')||$('#sno')||$('#mx')||$('#ilno');if(b)b.click();return}if($('#game.on')){$('#quit').click();return}renderHome();show('home')}};
 /* ---------- installation ---------- */
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!store.get('rf_noinst',0))$('#inst').classList.add('on')});
 $('#ibtn').onclick=async()=>{$('#inst').classList.remove('on');if(dp){dp.prompt();dp=null}};$('#ix').onclick=()=>{$('#inst').classList.remove('on');store.set('rf_noinst',1)};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* ================= MODE TÉLÉ + MANETTES ================= */
+const QS=new URLSearchParams(location.search);
+const PH=QS.get('ph');/* serveur de test : ?ph=localhost:9000 */
+const PEER_OPT=PH?{host:PH.split(':')[0],port:+PH.split(':')[1]||9000,path:'/',secure:false,debug:0}:{debug:0};
+const LIBS={peer:'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',qr:'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'};
+const _lj={};function loadJS(u){return _lj[u]||(_lj[u]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete _lj[u];ko()};document.head.appendChild(s)}))}
+const TVC=['#ff2e88','#2ec5ff','#3ddc97','#ffb703','#b388ff','#ff7a00'];
+const myId=(()=>{let v=store.get('rf_cid',null);if(!v){v=Math.random().toString(36).slice(2,10);store.set('rf_cid',v)}return v})();
+let wakeL=null;async function wake(){try{if('wakeLock' in navigator&&!wakeL){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>wakeL=null)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(REM||CL))wake()});
+
+/* ---------- côté TÉLÉ (hôte) ---------- */
+let REM=null;
+const codeGen=()=>Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[rnd(31)]).join('');
+function joinURL(){return location.origin+location.pathname+'?join='+REM.code+'&stay'+(PH?'&ph='+PH:'')}
+async function openTV(){ac();wake();show('tv');theme(Math.min(mlv,unlocked()));
+ if(REM&&REM.peer&&!REM.peer.destroyed){renderLobby();return}
+ REM={code:store.get('rf_tvcode',null)||codeGen(),lobby:[],conns:{},started:false,lv:Math.min(mlv,unlocked())};
+ $('#tvst').textContent=T.tv.loading;$('#tvqr').innerHTML='';renderLobby();
+ try{await Promise.all([loadJS(LIBS.peer),loadJS(LIBS.qr)])}catch(e){$('#tvst').textContent=T.tv.err;return}
+ startPeer()}
+function startPeer(){const p=new Peer('rfiesta-'+REM.code,PEER_OPT);REM.peer=p;
+ p.on('open',()=>{store.set('rf_tvcode',REM.code);$('#tvst').textContent=T.tv.wait;drawQR();renderLobby()});
+ p.on('error',e=>{if(e.type==='unavailable-id'){p.destroy();REM.code=codeGen();store.set('rf_tvcode',null);startPeer();return}
+  if(e.type==='network'||e.type==='server-error'||e.type==='socket-error'||e.type==='browser-incompatible')$('#tvst').textContent=T.tv.err});
+ p.on('disconnected',()=>{try{if(!p.destroyed)p.reconnect()}catch(e){}});
+ p.on('connection',c=>{c.on('data',d=>hostData(c,d));c.on('close',()=>{for(const id in REM.conns)if(REM.conns[id]===c){delete REM.conns[id];renderLobby();bcLobby()}})})}
+function drawQR(){try{const q=qrcode(0,'M');q.addData(joinURL());q.make();$('#tvqr').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}
+ $('#tvcode').textContent=REM.code;$('#tvurl').textContent=joinURL().replace(/^https?:\/\//,'').replace(/&stay.*$/,'').replace('?join=','?join=')}
+function send(c,o){try{if(c&&c.open)c.send(o)}catch(e){}}
+function bcAll(o){for(const id in REM.conns)send(REM.conns[id],o)}
+function lobbyList(){return REM.lobby.map((p,i)=>({n:p.name,c:TVC[i],on:!!REM.conns[p.id]}))}
+function bcLobby(){if(!REM)return;REM.lobby.forEach((p,i)=>send(REM.conns[p.id],{t:'lobby',players:lobbyList(),idx:i,started:REM.started}))}
+function hostData(c,d){if(!d||typeof d!=='object')return;
+ if(d.t==='hello'){const name=String(d.name||'').slice(0,14).trim()||fmt(T.pdef,{n:REM.lobby.length+1});let i=REM.lobby.findIndex(p=>p.id===d.id);
+  if(i<0){if(REM.started||REM.lobby.length>=6){send(c,{t:'full'});return}REM.lobby.push({id:d.id,name});i=REM.lobby.length-1;SND.coin();toast('📱 '+esc(name))}
+  else if(!REM.started)REM.lobby[i].name=name;
+  REM.conns[d.id]=c;c._rid=d.id;send(c,{t:'welcome',idx:i,col:TVC[i]});renderLobby();bcLobby();if(REM.started)bcState(true);return}
+ const i=REM.lobby.findIndex(p=>p.id===c._rid);if(i<0)return;
+ if(d.t==='kick'&&i===0){return}
+ if(d.t==='start'&&i===0&&!REM.started){tvStart();return}
+ if(d.t==='again'&&i===0){closeM();toLobby();return}
+ if(!G||!G.remote||G.cur!==i)return;
+ const a=d.a;
+ if(a==='spin'&&G.phase==='spin'&&!$('#bspin').disabled)$('#bspin').click();
+ else if(a==='vow'&&G.phase==='spin'&&!$('#bvow').disabled)$('#bvow').click();
+ else if(a==='hint'){const b=$('[data-pw=mhint]');if(b&&!b.disabled)b.click()}
+ else if(a==='letter'&&(G.phase==='cons'||G.phase==='vow')){const b=$$('#kb [data-l]').find(x=>x.dataset.l===d.v);if(b&&!b.disabled)b.click()}
+ else if(a==='solve'&&G.phase==='spin')remoteSolve(String(d.v||''))}
+function remoteSolve(v){const k=s=>[...s].filter(isL).map(nrm).join('');
+ if(k(v)===k(phrase())){G.stat.gen=hidden().length/letters().length>=.5?1:G.stat.gen;G.rev=letters();renderBoard();win(true)}
+ else{SND.bad();say(T.wrong+(v.trim()?' « '+esc(v.trim().toUpperCase())+' »':''),true);shake();nextP(1600)}}
+function renderLobby(){if(!REM)return;const L=REM.lobby;
+ $('#tvpl').innerHTML=L.length?L.map((p,i)=>`<div class="tvp" style="--c:${TVC[i]}"><span>${['🦊','🐼','🐸','🦁','🐙','🦄'][i]}</span><b>${esc(p.name)}</b>${REM.conns[p.id]?'':'<i>📴</i>'}</div>`).join(''):`<p class="tvhint">${T.tv.scan}</p>`;
+ const u=unlocked();REM.lv=Math.min(REM.lv,u);$('#tvmap').innerHTML=BOARDS.map((b,i)=>i>u?'':`<button class="lv ${i===REM.lv?'next':''}" data-tl="${i}" style="background:linear-gradient(150deg,${b.bg[0]},${b.bg[1]});min-height:78px"><span class="e">${b.e}</span><b>${esc(T.boardsN[i])}</b></button>`).join('');
+ $('#tvgo').disabled=L.length<2;$('#tvgo').textContent=L.length<2?T.tv.need2:T.tv.start}
+$('#tvmap').onclick=e=>{const b=e.target.closest('[data-tl]');if(!b)return;REM.lv=+b.dataset.tl;theme(REM.lv);renderLobby()};
+$('#tvgo').onclick=()=>{if(REM&&REM.lobby.length>=2)tvStart()};
+$('#tvx').onclick=()=>closeTV();
+function closeTV(){if(REM){bcAll({t:'bye'});try{REM.peer&&REM.peer.destroy()}catch(e){}}REM=null;if(G&&G.remote)G.remote=false;renderHome();show('home')}
+function tvStart(){REM.started=true;bcLobby();const names=REM.lobby.map(p=>p.name);newGame(REM.lv,'multi',names);G.remote=true;
+ G.players.forEach((p,i)=>p.col=TVC[i]);renderAll();bcState(true);
+ modal(`<div class="bige">${BOARDS[G.lv].e}</div><h3>${esc(T.boardsN[G.lv])}</h3><p>${esc(T.cats[G.lv])}</p><p style="font-size:20px;color:#fff">${fmt(T.turn,{n:esc(P().name)})}</p>`);setTimeout(closeM,3500)}
+function toLobby(){if(!REM)return;REM.started=false;store.set('rf_game',null);G=null;show('tv');renderLobby();bcLobby();if(REM.peer&&REM.peer.open)drawQR()}
+/* état envoyé aux manettes */
+let _bq=0;function bcState(now){if(!REM||!REM.started||!G)return;if(!now){if(_bq)return;_bq=setTimeout(()=>{_bq=0;bcState(true)},60);return}
+ const p=P(),st={t:'state',cur:G.cur,ph:G.phase,pl:G.players.map(q=>({n:q.name,r:q.round,s:q.total,c:q.col,j:q.joker,h:q.hint})),used:G.used,
+  canSpin:!$('#bspin').disabled,canVow:!$('#bvow').disabled,msg:$('#msg').textContent,cat:T.cats[G.lv],pz:`${G.pi+1}/${G.pz.length}`,lv:G.lv,bg:BOARDS[G.lv].bg,e:BOARDS[G.lv].e,over:G.over||null};
+ bcAll(st)}
+const _rc=renderCtrl;renderCtrl=function(){_rc();if(G&&G.remote)bcState()};
+const _say=say;say=function(t,b){_say(t,b);if(G&&G.remote)bcState()};
+const _win=win;win=function(s){_win(s);if(G&&G.remote){bcState(true);const pi=G.pi;setTimeout(()=>{if(G&&G.remote&&G.pi===pi){const b=$('#wnext');if(b)b.click()}},5000)}};
+const _end=endLevel;endLevel=function(){const rem=G&&G.remote;if(rem)G.over=G.players.map(q=>({n:q.name,s:q.total,c:q.col})).sort((a,b)=>b.s-a.s);_end();
+ if(rem){bcState(true);$('#eag').onclick=()=>{closeM();toLobby()};$('#eho').onclick=()=>{closeM();closeTV()}}};
+$('#btv').onclick=()=>openTV();
+
+/* ---------- côté TÉLÉPHONE (manette) ---------- */
+let CL=null;
+function openJoin(code){show('join');theme(0);$('#jcode').value=code||'';$('#jname').value=store.get('rf_myname','');$('#jerr').textContent='';$('#jcodeL').style.display=code?'none':'';$('#jcode').style.display=code?'none':'';setTimeout(()=>(code?$('#jname'):$('#jcode')).focus(),150)}
+$('#bjoin').onclick=()=>openJoin('');
+$('#jback').onclick=()=>{leaveCL();renderHome();show('home')};
+$('#jgo').onclick=()=>{const code=$('#jcode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),name=$('#jname').value.trim();
+ if(code.length!==4){$('#jerr').textContent=T.tv.badCode;return}if(!name){$('#jname').focus();return}store.set('rf_myname',name);startCL(code,name)};
+$('#jname').onkeydown=e=>{if(e.key==='Enter')$('#jgo').click()};
+async function startCL(code,name){ac();wake();CL={code,name,idx:-1,st:null,lobby:null,conn:null,peer:null,ok:false,tries:0};show('ctrl');ctrlMsg(T.tv.conn);
+ try{await loadJS(LIBS.peer)}catch(e){ctrlMsg(T.tv.err);return}
+ const p=new Peer(PEER_OPT);CL.peer=p;
+ p.on('open',()=>link());
+ p.on('error',e=>{if(e.type==='peer-unavailable'){if(!CL.ok){leaveCL();openJoin(code);$('#jerr').textContent=T.tv.notFound}else retry()}else if(['network','server-error','socket-error'].includes(e.type))retry()});
+ p.on('disconnected',()=>{try{if(!p.destroyed)p.reconnect()}catch(e){}})}
+function link(){if(!CL||!CL.peer||CL.peer.destroyed)return;try{const c=CL.peer.connect('rfiesta-'+CL.code,{reliable:true});CL.conn=c;
+ c.on('open',()=>{CL.tries=0;c.send({t:'hello',id:myId,name:CL.name})});
+ c.on('data',d=>clData(d));c.on('close',()=>retry());c.on('error',()=>retry())}catch(e){retry()}}
+let _rt=0;function retry(){if(!CL||_rt)return;$('#cdot').classList.remove('on');if(CL.ok)ctrlNote(T.tv.lost);_rt=setTimeout(()=>{_rt=0;if(!CL)return;if(CL.peer&&CL.peer.disconnected)try{CL.peer.reconnect()}catch(e){}if(!CL.conn||!CL.conn.open)link()},1800)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CL&&(!CL.conn||!CL.conn.open))retry()});
+function leaveCL(){if(CL){try{CL.peer&&CL.peer.destroy()}catch(e){}}CL=null}
+function act(o){if(CL&&CL.conn&&CL.conn.open){CL.conn.send(o);SND.click()}else retry()}
+function clData(d){if(!CL||!d)return;$('#cdot').classList.add('on');ctrlNote('');
+ if(d.t==='full'){leaveCL();openJoin('');$('#jerr').textContent=T.tv.full;return}
+ if(d.t==='bye'){leaveCL();renderHome();show('home');toast('📺 '+T.tv.ended);return}
+ if(d.t==='welcome'){CL.ok=true;CL.idx=d.idx;CL.col=d.col;store.set('rf_lastjoin',CL.code);return}
+ if(d.t==='lobby'){CL.lobby=d;if(!d.started){CL.st=null;renderCtrlLobby()}return}
+ if(d.t==='state'){const was=CL.st&&CL.st.cur===CL.idx&&CL.st.ph==='spin';CL.st=d;const mine=d.cur===CL.idx&&d.ph==='spin';if(mine&&!was&&!d.over){try{navigator.vibrate&&navigator.vibrate([80,60,160])}catch(e){}SND.ding()}renderPad()}}
+function ctrlMsg(h){$('#cbody').innerHTML=`<div class="cwait"><div class="cspin">🎡</div><p>${h}</p></div>`}
+function ctrlNote(t){$('#cnote').textContent=t;$('#cnote').style.display=t?'':'none'}
+function ctrlHead(){const me=(CL.st&&CL.st.pl[CL.idx])||{n:CL.name,r:0,s:0,c:CL.col};$('#cme').innerHTML=`<b style="color:${me.c||CL.col||'#fff'}">${esc(me.n||CL.name)}</b>${CL.st?` <span>${me.r} · Σ ${me.s}</span>`:''}`}
+function renderCtrlLobby(){ctrlHead();const L=CL.lobby;document.body.style.background='linear-gradient(160deg,#ff2e88,#7b2ff7)';
+ $('#cbody').innerHTML=`<div class="cwait"><div class="cspin">📺</div><p>${T.tv.joined}</p></div><div class="tvpl">${L.players.map((p,i)=>`<div class="tvp" style="--c:${p.c}"><span>${['🦊','🐼','🐸','🦁','🐙','🦄'][i]}</span><b>${esc(p.n)}</b>${i===CL.idx?' ⭐':''}</div>`).join('')}</div>${CL.idx===0?`<button class="btn gold" id="cstart" ${L.players.length<2?'disabled':''}>${L.players.length<2?T.tv.need2:T.tv.start}</button>`:`<p class="tvhint">${T.tv.waitHost}</p>`}`;
+ const b=$('#cstart');if(b)b.onclick=()=>act({t:'start'})}
+function renderPad(){const s=CL.st;if(!s)return;ctrlHead();document.body.style.background=`linear-gradient(160deg,${s.bg[0]},${s.bg[1]})`;const mine=s.cur===CL.idx,cur=s.pl[s.cur];
+ const board=`<div class="cscore">${s.pl.map((q,i)=>`<div class="${i===s.cur?'cur':''}" style="--c:${q.c}"><small>${esc(q.n)}${q.j?' 🃏':''}</small><b>${q.r}</b><i>Σ ${q.s}</i></div>`).join('')}</div>`;
+ const top=`<div class="cinfo"><span>${s.e} ${esc(s.cat)}</span><span>${s.pz}</span></div><div class="cmsg">${esc(s.msg)}</div>`;
+ if(s.over){$('#cbody').innerHTML=`<h2>🎉 ${T.tv.over}</h2><div class="pod">${s.over.map((q,i)=>`<div><span>${['🥇','🥈','🥉','🏅','🏅','🏅'][i]} ${esc(q.n)}</span><span>${q.s}</span></div>`).join('')}</div>${CL.idx===0?`<button class="btn gold" id="cagain">${T.tv.again}</button>`:`<p class="tvhint">${T.tv.look}</p>`}`;const b=$('#cagain');if(b)b.onclick=()=>act({t:'again'});return}
+ let h='';
+ if(!mine)h=`<div class="cwait"><div class="cbig" style="color:${cur.c}">${esc(cur.n)}</div><p>${T.tv.turnOf}</p><p class="tvhint">${s.ph==='busy'?T.tv.spinning:T.tv.look}</p></div>`;
+ else if(s.ph==='cons'||s.ph==='vow'){const set=s.ph==='cons'?CONS:VOW;h=`<p class="ctit">${s.ph==='cons'?T.pickC:T.pickV}</p><div class="ckb ${s.ph==='vow'?'v':''}">${set.map(l=>`<button data-cl="${esc(l)}" ${s.used.includes(l)?'disabled':''}>${esc(l)}</button>`).join('')}</div>`}
+ else if(s.ph==='spin'){const me=s.pl[CL.idx];h=`<p class="ctit you">${T.tv.you}</p><button class="cspinb" id="cspin" ${s.canSpin?'':'disabled'}><span>🎡</span>${T.spin}</button>
+  <div class="row2"><button class="btn" id="cvow" ${s.canVow?'':'disabled'}>🅰️ ${T.vowel}<small>−250</small></button><button class="btn pink" id="csolve">💬 ${T.solve}</button></div>
+  ${me.h?`<button class="btn ghost" id="chint">💡 ${T.it.hint} ×${me.h}</button>`:''}
+  <div id="csbox" style="display:none" class="card"><input type="text" id="csin" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="auto" placeholder="${esc(T.solvePh)}"><button class="btn gold" id="csok">${T.tv.ok}</button></div>`}
+ else h=`<div class="cwait"><div class="cspin">🎡</div><p>${T.tv.spinning}</p></div>`;
+ const keep=$('#csin')&&$('#csbox').style.display!=='none'?$('#csin').value:null;
+ $('#cbody').innerHTML=top+h+board;
+ const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
+ on('#cspin',()=>act({t:'act',a:'spin'}));on('#cvow',()=>act({t:'act',a:'vow'}));on('#chint',()=>act({t:'act',a:'hint'}));
+ on('#csolve',()=>{$('#csbox').style.display='';$('#csin').focus()});on('#csok',()=>{const v=$('#csin').value;if(v.trim())act({t:'act',a:'solve',v})});
+ if($('#csin')){$('#csin').onkeydown=e=>{if(e.key==='Enter')$('#csok').click()};if(keep!=null){$('#csbox').style.display='';$('#csin').value=keep;$('#csin').focus()}}
+ $$('[data-cl]').forEach(b=>b.onclick=()=>{if(!b.disabled){b.disabled=true;act({t:'act',a:'letter',v:b.dataset.cl})}})}
+$('#cquit').onclick=()=>{if(confirm(T.tv.leave+' ?')){leaveCL();renderHome();show('home')}};
+if(QS.get('join'))setTimeout(()=>{const c=QS.get('join').toUpperCase().slice(0,4),n=store.get('rf_myname','');if(n&&store.get('rf_lastjoin','')===c)startCL(c,n);else openJoin(c)},0);
+
+const _ra=renderAll;renderAll=function(n){_ra(n);const g=$('#gcode');if(g){g.style.display=G&&G.remote&&REM?'':'none';if(REM)g.textContent='📱 '+REM.code}};
+
 window.__rf={land:k=>land({k}),G:()=>G,segs:segments};
 renderHome();
 }
