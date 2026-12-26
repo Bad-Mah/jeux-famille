@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>try{var L=localStorage.getItem('jeux_lang'),M={"fr":"index.html","en":"index-en.html","de":"index-de.html","ar":"index-ar.html"};if(L&&M[L]&&L!=='fr'&&!/[?&](stay|join)/.test(location.search))location.replace(M[L])}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Micro Fiesta</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Micro Fiesta"><meta property="og:description" content="Le karaoké de la famille : tape une chanson, chante, gagne des étoiles et monte de niveau !"><meta property="og:url" content="https://bad-mah.github.io/jeux-famille/karaoke/"><meta property="og:image" content="https://bad-mah.github.io/jeux-famille/karaoke/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Le karaoké de la famille : tape une chanson, chante, gagne des étoiles et monte de niveau !">
+<meta name="theme-color" content="#14062e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--a:#ff2e88;--b:#7b2ff7;--c:#00e5ff;--gold:#ffd23f;--ok:#3ddc97;--bad:#ff4d6d;--mute:#ffffffb3;--card:#1b0b3dcc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden}
+body{margin:0;min-height:100dvh;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 20% 0%,#ff2e8855,transparent 45%),radial-gradient(circle at 90% 30%,#00e5ff44,transparent 40%),linear-gradient(160deg,#2a0a5e,#0b0420);background-attachment:fixed;overflow-x:clip;transition:background .6s}
+button{font:inherit;color:inherit}
+.scr{display:none;position:relative;z-index:1;max-width:680px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom))}
+.scr.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}
+.hubl,.chip{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:13px;color:#fff;text-decoration:none;background:rgba(0,0,0,.3);border-radius:999px;padding:8px 12px;border:0;cursor:pointer}
+.lgrow{display:flex;justify-content:center;margin:2px 0 6px}
+.lgsw{display:inline-flex;gap:2px;background:rgba(0,0,0,.25);border-radius:999px;padding:3px}
+.lgsw a{color:#fff;text-decoration:none;font-weight:800;font-size:12px;padding:5px 9px;border-radius:999px}
+.lgsw a.on{background:#fff;color:#7b2ff7}
+.logo{text-align:center;margin:4px 0 8px}
+.logo .mic{font-size:74px;display:inline-block;animation:sway 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 0 #0005)}
+@keyframes sway{50%{transform:rotate(-12deg) scale(1.05)}}
+.logo h1{margin:0;font-size:clamp(40px,12vw,60px);line-height:.95;font-weight:900;letter-spacing:-1px;background:linear-gradient(90deg,#ff7ab6,#ffd23f,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px #ff2e8855}
+.logo p{margin:6px 0 0;color:var(--mute);font-weight:700}
+.lvcard{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;margin:10px 0}
+.lvcard .e{font-size:40px}.lvcard b{display:block;font-size:17px}.lvcard small{color:var(--mute);font-weight:700}
+.xpbar{height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:6px}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--gold))}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:15px 16px;font-size:19px;font-weight:900;cursor:pointer;background:#fff;color:#3b1d80;box-shadow:0 6px 0 #0005;margin:9px 0;transition:transform .1s;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #0005}
+.btn.gold{background:linear-gradient(#ffe27a,#ffb703);color:#3a1a00}
+.btn.pink{background:linear-gradient(#ff7ab6,#ff2e88);color:#fff}
+.btn.cyan{background:linear-gradient(#7ff3ff,#00b8d9);color:#062a33}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.btn small{display:block;font-size:12.5px;opacity:.8;font-weight:800;margin-top:2px}
+.btn:disabled{opacity:.45}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row2 .btn{margin:0}
+h2{margin:6px 0 10px;font-size:24px;text-align:center}
+.card{background:var(--card);border-radius:20px;padding:14px;margin:10px 0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+label{font-weight:800;font-size:14px;display:block;margin:8px 0 4px}
+input[type=text],input[type=search]{width:100%;border:0;border-radius:14px;padding:13px 14px;font-size:17px;font-weight:800;color:#2a0b55}
+.seg{display:flex;gap:6px}.seg button{flex:1;border:0;border-radius:12px;padding:10px 4px;font-weight:900;font-size:15px;background:rgba(255,255,255,.16);cursor:pointer}
+.seg button.on{background:#fff;color:#7b2ff7}
+.sbar{display:flex;gap:8px}.sbar input{flex:1}.sbar button{border:0;border-radius:14px;padding:0 16px;font-size:22px;background:var(--gold);cursor:pointer;color:#3a1a00}
+.res{display:grid;gap:8px;margin-top:10px}
+.ri{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:16px;padding:10px 12px;border:0;text-align:start;cursor:pointer;width:100%}
+.ri .e{font-size:26px;flex:none}.ri div{flex:1;min-width:0}.ri b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ri small{color:var(--mute);font-weight:700}
+.ri img{width:72px;height:40px;object-fit:cover;border-radius:8px;flex:none}
+.ri.sel{outline:3px solid var(--gold)}
+.hint{color:var(--mute);font-weight:700;text-align:center;font-size:14px}
+.pl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pl span{background:rgba(0,0,0,.3);border-radius:999px;padding:6px 12px;font-weight:900;border-bottom:3px solid var(--pc)}
+.pl span.cur{background:var(--pc);color:#14062e}
+/* scène */
+#sing.scr{max-width:1100px;padding-top:max(8px,env(safe-area-inset-top))}
+body:has(#sing.on){overflow:hidden}
+#sing.on{display:flex;flex-direction:column;height:100dvh;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.stop{display:flex;align-items:center;gap:8px}
+.stop .who{flex:1;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbtn{border:0;background:rgba(0,0,0,.35);border-radius:12px;min-width:40px;height:40px;font-size:17px;cursor:pointer;font-weight:900}
+.score{font-weight:900;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
+.vid{position:relative;width:100%;aspect-ratio:16/9;max-height:34vh;border-radius:16px;overflow:hidden;background:#000;margin:8px auto 0;box-shadow:0 8px 24px #0007}
+.vid>div,.vid iframe{position:absolute;inset:0;width:100%!important;height:100%!important}
+.lyr{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:8px 4px;overflow:hidden}
+.ln{font-weight:900;line-height:1.2;transition:all .3s}
+.ln.prev{font-size:18px;opacity:.35}
+.ln.cur{font-size:clamp(24px,6.4vw,44px);position:relative;color:#ffffff55;background:linear-gradient(90deg,#fff 0 var(--p,0%),#ffffff55 var(--p,0%));-webkit-background-clip:text;background-clip:text;text-shadow:none}
+.ln.cur.g{filter:drop-shadow(0 0 12px #3ddc97aa)}
+.ln.next{font-size:20px;opacity:.6}
+.ln.wait{font-size:22px;color:var(--gold)}
+.dots{font-size:30px;letter-spacing:8px;color:var(--gold)}
+.meter{display:flex;align-items:center;gap:8px;margin-top:4px}
+.vu{flex:1;height:14px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.vu i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--gold),var(--a));transition:width .08s}
+.grade{min-width:90px;text-align:center;font-weight:900;font-size:16px}
+.ctl{display:flex;gap:6px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.ctl button{border:0;border-radius:12px;padding:8px 10px;font-weight:900;font-size:13px;background:rgba(255,255,255,.14);cursor:pointer}
+.pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;pointer-events:none;z-index:40;animation:popf 1s ease forwards;text-shadow:0 4px 0 #0006}
+@keyframes popf{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:#000a;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.mbox{background:linear-gradient(160deg,#3b1d80,#14062e);border:3px solid #ffffff30;border-radius:24px;padding:20px;max-width:440px;width:100%;text-align:center;animation:in .3s;max-height:92dvh;overflow:auto}
+.mbox h3{margin:6px 0;font-size:26px}.mbox p{color:var(--mute);font-weight:700}
+.bige{font-size:70px;line-height:1}
+.stars{font-size:40px;letter-spacing:3px;margin:4px 0}.stars span{display:inline-block;opacity:.2;transform:scale(.5);transition:.4s}.stars span.on{opacity:1;transform:none}
+.pod div{display:flex;justify-content:space-between;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;font-weight:900;font-size:17px;margin:6px 0}
+.pod div:first-child{background:linear-gradient(#ffe27a,#ffb703);color:#3a1a00;font-size:20px}
+.bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bdg div{background:rgba(255,255,255,.1);border-radius:14px;padding:8px;font-weight:800;font-size:12px;text-align:center}.bdg div span{display:block;font-size:30px}.bdg div.off{opacity:.35;filter:grayscale(1)}
+.scenes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.scenes button{border:0;border-radius:16px;padding:12px 8px;font-weight:900;cursor:pointer;min-height:76px;box-shadow:0 4px 0 #0004}
+.scenes button.lock{filter:grayscale(.9) brightness(.6)}.scenes button.on{outline:3px solid var(--gold)}
+.scenes button span{display:block;font-size:28px}
+.toast{position:fixed;left:50%;top:max(64px,env(safe-area-inset-top));transform:translateX(-50%);z-index:70;background:#14062e;border:2px solid var(--gold);border-radius:16px;padding:10px 16px;font-weight:900;box-shadow:0 8px 24px #0007;max-width:90vw;text-align:center;animation:in .3s}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
+.tvbtn{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:45;width:38px;height:46px;border:0;border-radius:14px 0 0 14px;background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer}
+[dir=rtl] .tvbtn{right:auto;left:0;border-radius:0 14px 14px 0}
+.inst{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:65;background:#fff;color:#3b1d80;border-radius:18px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 10px 30px #0006;font-weight:800}
+.inst.on{display:flex}.inst img{width:42px;height:42px;border-radius:10px}.inst span{flex:1;font-size:14px}
+.inst button{border:0;border-radius:12px;padding:9px 12px;font-weight:900;background:#7b2ff7;color:#fff;cursor:pointer}.inst .x{background:none;color:#3b1d80}
+@media (orientation:landscape) and (min-aspect-ratio:4/3){
+ #sing.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:22px}
+ #sing .stop{grid-column:1/-1}#sing .vid{grid-column:1;grid-row:2;max-height:none;align-self:center}
+ #sing .lyr{grid-column:2;grid-row:2/4}#sing .meter{grid-column:1;grid-row:3}#sing .ctl{grid-column:1/-1;grid-row:4}
+ .ln.cur{font-size:clamp(28px,4.2vw,58px)}
+}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<section id="home" class="scr on">
+ <div class="top"><a class="hubl" href="../">🏠 <span data-t="games"></span></a><button class="chip" id="mute">🔊</button></div>
+ <div class="lgrow"><nav class="lgsw" aria-label="Langue / Language"><a href="index.html?stay" class="on" lang="fr" onclick="try{localStorage.setItem('jeux_lang','fr')}catch(e){}">FR</a><a href="index-en.html?stay" class="" lang="en" onclick="try{localStorage.setItem('jeux_lang','en')}catch(e){}">EN</a><a href="index-de.html?stay" class="" lang="de" onclick="try{localStorage.setItem('jeux_lang','de')}catch(e){}">DE</a><a href="index-ar.html?stay" class="" lang="ar" onclick="try{localStorage.setItem('jeux_lang','ar')}catch(e){}">ع</a></nav></div>
+ <div class="logo"><span class="mic">🎤</span><h1>Micro Fiesta</h1><p data-t="tag"></p></div>
+ <div class="lvcard" id="lvcard"></div>
+ <button class="btn gold" id="bsolo"><span data-t="solo"></span><small data-t="soloS"></small></button>
+ <button class="btn pink" id="bparty"><span data-t="party"></span><small data-t="partyS"></small></button>
+ <div class="row2"><button class="btn ghost" id="bprog" data-t="prog"></button><button class="btn ghost" id="bset" data-t="settings"></button></div>
+ <p class="hint" id="hbest"></p>
+</section>
+
+<section id="players" class="scr">
+ <div class="top"><button class="chip" data-home>← <span data-t="back"></span></button></div>
+ <h2 data-t="party"></h2>
+ <div class="card"><label data-t="nplayers"></label><div class="seg" id="np"></div><div id="names"></div></div>
+ <button class="btn gold" id="pgo" data-t="start"></button>
+</section>
+
+<section id="search" class="scr">
+ <div class="top"><button class="chip" id="sback">← <span data-t="back"></span></button><span class="chip" id="sscore" style="display:none"></span></div>
+ <div class="pl" id="splayers"></div>
+ <h2 id="stitle"></h2>
+ <div class="sbar"><input type="search" id="sq" autocomplete="off" enterkeyhint="search"><button id="sgo" aria-label="OK">🔎</button></div>
+ <div class="seg" id="vtype" style="margin-top:8px"></div>
+ <p class="hint" id="sstate"></p>
+ <div class="res" id="sres"></div>
+ <div id="ideas"></div>
+</section>
+
+<section id="sing" class="scr">
+ <div class="stop"><button class="qbtn" id="squit">✕</button><span class="who" id="swho"></span><span class="score" id="sscr">0</span></div>
+ <div class="vid"><div id="yt"></div></div>
+ <div class="lyr" id="lyr"></div>
+ <div class="meter"><span>🎤</span><div class="vu"><i id="vu"></i></div><span class="grade" id="grade"></span></div>
+ <div class="ctl"><button id="offm">⏪ <span data-t="early"></span></button><span id="offv" style="font-weight:900;padding:8px 4px">0.0 s</span><button id="offp"><span data-t="late"></span> ⏩</button><button id="other" data-t="other"></button></div>
+</section>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="inst" id="inst"><img src="icon-192.png" alt=""><span data-t="install"></span><button id="ibtn" data-t="installb"></button><button class="x" id="ix">✕</button></div>
+
+<script>
+{
+const LANG='fr';
+const T={"games": "Jeux", "tag": "Choisis ta chanson, prends le micro, deviens une star !", "solo": "🎤 Chanter en solo", "soloS": "Monte de niveau et débloque des scènes", "party": "🎉 Soirée karaoké", "partyS": "2 à 6 chanteurs, chacun son tour", "prog": "🏆 Mon parcours", "settings": "⚙️ Réglages", "back": "Retour", "nplayers": "Nombre de chanteurs", "start": "C’est parti !", "you": "Toi", "pname": "Chanteur {n}", "lvl": "Niveau {n}", "titles": ["Chanteur sous la douche", "Voix du salon", "Rossignol", "Crooner", "Star du quartier", "Bête de scène", "Idole des fans", "Disque d’or", "Disque de platine", "Légende vivante", "Icône mondiale", "Dieu du micro"], "nextAt": "encore {n} XP", "bestTxt": "{n} chansons chantées · record {b} pts", "pick": "Quelle chanson ?", "pickP": "À toi, {n} : quelle chanson ?", "sph": "Titre, artiste ou mots-clés…", "shint": "Tape quelques mots, on trouve la chanson et sa vidéo.", "vk": "🎶 Version karaoké", "vl": "🎤 Avec la voix", "recent": "Déjà chantées", "searching": "Recherche…", "netErr": "Pas de connexion : vérifie Internet.", "noLyr": "Pas de paroles synchronisées pour cette recherche, essaie d’autres mots.", "pickRes": "Choisis ta chanson :", "ytSearch": "On cherche la vidéo sur YouTube…", "kwK": "karaoke", "kwL": "paroles", "manT": "Choisis la vidéo", "manD": "La recherche YouTube automatique ne répond pas. Ouvre YouTube, copie le lien de la vidéo, puis colle-le ici.", "manOpen": "Ouvrir YouTube ↗", "go": "Chanter !", "micAsk": "🎤 Autorise le micro pour être noté", "noMic": "Micro non disponible : tu peux chanter, mais sans note.", "calib": "🤫 Silence 1 seconde…", "loadVid": "Chargement de la vidéo…", "nextVid": "Vidéo suivante…", "vidErr": "Cette vidéo ne peut pas être lue ici.", "early": "Paroles −", "late": "Paroles +", "other": "🔄 Autre vidéo", "g1": "Allez !", "g2": "Bien", "g3": "Super !", "g4": "Parfait !", "pause": "Pause", "cont": "Continuer", "endSong": "Terminer la chanson", "quit": "Changer de chanson", "pts": "pts", "noMicScore": "Sans micro : 3 étoiles de participation !", "lvUp": "Niveau {n} !", "newScene": "Nouvelle scène :", "newBadge": "Nouveau badge !", "again": "Une autre chanson", "nextSinger": "Chanteur suivant ➜", "endParty": "Fin de la soirée", "home": "Accueil", "winner": "{n} remporte la soirée !", "scenesT": "Mes scènes", "scenes": ["Salon", "Boîte disco", "Plage", "Ville néon", "Rock club", "Stade", "Concert spatial", "Palais royal"], "badges": "Badges", "bdg": {"first": ["Premier micro", "Chante ta 1re chanson"], "five": ["5 étoiles", "Une chanson parfaite"], "combo": ["En feu", "Combo de 8 lignes"], "ten": ["Habitué", "10 chansons"], "party": ["Soirée réussie", "Tout le monde a chanté"], "marathon": ["Marathon", "6 chansons dans une soirée"], "legend": ["Légende", "5 fois 5 étoiles"], "night": ["Oiseau de nuit", "Chanter après 22 h"]}, "ok": "OK", "keyD": "Recherche YouTube : le jeu passe par des serveurs publics gratuits. Pour une recherche plus fiable, tu peux coller ici une clé « YouTube Data API » (gratuite, Google Cloud). Facultatif.", "micTest": "Tester le micro", "micSing": "Chante quelques secondes…", "micOk": "Le micro t’entend bien !", "micLow": "Le micro t’entend mal : rapproche-toi ou chante plus fort.", "install": "Installe Micro Fiesta sur ton téléphone", "installb": "Installer"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n),pickr=a=>a[rnd(a.length)];
+$$('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(v!=null)e.textContent=v});
+/* ---------- progression ---------- */
+let prog=store.get('mf_prog',{xp:0,songs:0,best:0,stars5:0,badges:{},scene:0,hist:[]});
+const saveP=()=>store.set('mf_prog',prog);
+const LVX=[0,120,300,550,900,1350,1900,2600,3500,4600,6000,8000];
+const lvOf=x=>{let l=0;while(l<LVX.length-1&&x>=LVX[l+1])l++;return l};
+const SCENES=[{e:'🛋️',bg:['#2a0a5e','#0b0420']},{e:'🪩',bg:['#5a0a7a','#120326']},{e:'🏖️',bg:['#ff7a59','#2b1055']},{e:'🌃',bg:['#00b4db','#1a0533']},{e:'🎸',bg:['#d7261b','#1a0408']},{e:'🏟️',bg:['#1f8a4c','#06210f']},{e:'🌌',bg:['#0f0c29','#302b63']},{e:'👑',bg:['#c9a227','#2f0743']}];
+const SCLV=[0,1,2,4,5,7,9,11];
+function applyScene(){const s=SCENES[prog.scene]||SCENES[0];document.body.style.background=`radial-gradient(circle at 20% 0%,#ff2e8855,transparent 45%),radial-gradient(circle at 90% 30%,#00e5ff44,transparent 40%),linear-gradient(160deg,${s.bg[0]},${s.bg[1]})`;document.body.style.backgroundAttachment='fixed'}
+/* ---------- sons & effets ---------- */
+let mute=store.get('mf_mute',false),AC=null;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f,d=.12,t='triangle',v=.08,w=0){if(mute)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=t;o.frequency.setValueAtTime(f,a.currentTime+w);g.gain.setValueAtTime(v,a.currentTime+w);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+w+d);o.connect(g).connect(a.destination);o.start(a.currentTime+w);o.stop(a.currentTime+w+d+.02)}
+const SND={click:()=>tone(700,.05),ok:()=>{tone(880,.1);tone(1320,.14,'triangle',.07,.07)},win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,'triangle',.1,i*.1)),bad:()=>tone(220,.2,'sawtooth',.06)};
+$('#mute').onclick=()=>{mute=!mute;store.set('mf_mute',mute);$('#mute').textContent=mute?'🔇':'🔊'};$('#mute').textContent=mute?'🔇':'🔊';
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],fxOn=false;
+function sizeFx(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'}addEventListener('resize',sizeFx);sizeFx();
+function boom(n=140,x=.5,y=.35){const C=['#ffd23f','#ff2e88','#00e5ff','#3ddc97','#9b5cff','#fff'];for(let i=0;i<n;i++)parts.push({x:x*innerWidth,y:y*innerHeight,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,s:4+Math.random()*7,c:pickr(C),r:Math.random()*6,vr:(Math.random()-.5)*.4,l:90+rnd(60)});if(!fxOn){fxOn=true;requestAnimationFrame(fx)}}
+function fx(){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);parts=parts.filter(p=>p.l-->0&&p.y<innerHeight+40);for(const p of parts){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);cx.restore()}if(parts.length)requestAnimationFrame(fx);else{fxOn=false;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height)}}
+function toast(h,ms=2400){const d=document.createElement('div');d.className='toast';d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
+function popTxt(t,c){const d=document.createElement('div');d.className='pop';d.style.color=c;d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on')}
+/* ---------- accueil ---------- */
+function renderHome(){applyScene();const l=lvOf(prog.xp),a=LVX[l],b=LVX[l+1]||a+1;
+ $('#lvcard').innerHTML=`<span class="e">${SCENES[Math.min(SCENES.length-1,SCLV.filter(x=>x<=l).length-1)].e}</span><div style="flex:1"><b>${fmt(T.lvl,{n:l+1})} · ${esc(T.titles[l])}</b><small>${prog.xp} XP${l<LVX.length-1?' · '+fmt(T.nextAt,{n:b-prog.xp}):''}</small><div class="xpbar"><i style="width:${l<LVX.length-1?Math.min(100,(prog.xp-a)/(b-a)*100):100}%"></i></div></div>`;
+ $('#hbest').textContent=prog.songs?fmt(T.bestTxt,{n:prog.songs,b:prog.best}):''}
+$$('[data-home]').forEach(b=>b.onclick=()=>{renderHome();show('home')});
+/* ---------- joueurs ---------- */
+const PC=['#ff2e88','#00e5ff','#ffd23f','#3ddc97','#b388ff','#ff7a00'];
+let NP=store.get('mf_np',2),names=store.get('mf_names',['','','','','','']);
+let S=null;/* soirée : {players:[{name,col,total,songs}],cur,solo} */
+function renderPlayers(){$('#np').innerHTML=[2,3,4,5,6].map(n=>`<button data-n="${n}" class="${n===NP?'on':''}">${n}</button>`).join('');
+ $('#names').innerHTML=Array.from({length:NP},(_,i)=>`<label style="color:${PC[i]}">${fmt(T.pname,{n:i+1})}</label><input type="text" data-i="${i}" maxlength="14" value="${esc(names[i]||'')}" placeholder="${esc(fmt(T.pname,{n:i+1}))}">`).join('')}
+$('#np').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;NP=+b.dataset.n;store.set('mf_np',NP);renderPlayers()};
+$('#names').oninput=e=>{const i=e.target.dataset.i;if(i==null)return;names[i]=e.target.value;store.set('mf_names',names)};
+$('#bparty').onclick=()=>{SND.click();renderPlayers();show('players')};
+$('#pgo').onclick=()=>{S={solo:false,cur:0,players:Array.from({length:NP},(_,i)=>({name:(names[i]||'').trim()||fmt(T.pname,{n:i+1}),col:PC[i],total:0,songs:0}))};openSearch()};
+$('#bsolo').onclick=()=>{SND.click();S={solo:true,cur:0,players:[{name:T.you,col:PC[0],total:0,songs:0}]};openSearch()};
+/* ---------- recherche ---------- */
+let VT=store.get('mf_vt','k');/* k = karaoké (sans voix), l = avec paroles */
+function openSearch(){ac();show('search');const p=S.players[S.cur];
+ $('#splayers').innerHTML=S.solo?'':S.players.map((q,i)=>`<span class="${i===S.cur?'cur':''}" style="--pc:${q.col}">${esc(q.name)} · ${q.total}</span>`).join('');
+ $('#stitle').innerHTML=S.solo?T.pick:fmt(T.pickP,{n:`<span style="color:${p.col}">${esc(p.name)}</span>`});
+ $('#sq').placeholder=T.sph;$('#sq').value='';$('#sres').innerHTML='';$('#sstate').textContent=T.shint;
+ $('#vtype').innerHTML=[['k',T.vk],['l',T.vl]].map(([k,n])=>`<button data-v="${k}" class="${VT===k?'on':''}">${n}</button>`).join('');
+ const h=(prog.hist||[]).slice(0,6);$('#ideas').innerHTML=h.length?`<p class="hint" style="margin-top:16px">${T.recent}</p><div class="res">${h.map((x,i)=>`<button class="ri" data-h="${i}"><span class="e">🎵</span><div><b>${esc(x.t)}</b><small>${esc(x.a)} · ⭐ ${x.s}</small></div></button>`).join('')}</div>`:'';
+ setTimeout(()=>$('#sq').focus(),200)}
+$('#vtype').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;VT=b.dataset.v;store.set('mf_vt',VT);$$('#vtype button').forEach(x=>x.classList.toggle('on',x===b))};
+$('#sback').onclick=()=>{if(S&&!S.solo&&S.players.some(p=>p.songs))endParty();else{renderHome();show('home')}};
+$('#sgo').onclick=()=>doSearch($('#sq').value.trim());
+$('#sq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();doSearch($('#sq').value.trim())}};
+$('#ideas').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const x=prog.hist[+b.dataset.h];$('#sq').value=x.a+' '+x.t;doSearch($('#sq').value)};
+async function getJ(u,ms=8000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+let RES=[];
+async function doSearch(q){if(!q)return;SND.click();$('#sres').innerHTML='';$('#sstate').textContent=T.searching;
+ let L=[];try{L=await getJ('https://lrclib.net/api/search?q='+encodeURIComponent(q))}catch(e){$('#sstate').textContent=T.netErr;return}
+ const seen=new Set();RES=L.filter(x=>x.syncedLyrics&&!x.instrumental).filter(x=>{const k=(x.trackName+'|'+x.artistName).toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,12);
+ if(!RES.length){$('#sstate').textContent=T.noLyr;return}
+ $('#sstate').textContent=T.pickRes;
+ $('#sres').innerHTML=RES.map((x,i)=>`<button class="ri" data-r="${i}"><span class="e">🎤</span><div><b>${esc(x.trackName)}</b><small>${esc(x.artistName)} · ${Math.floor(x.duration/60)}:${String(Math.round(x.duration%60)).padStart(2,'0')}</small></div></button>`).join('')}
+$('#sres').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;$$('#sres .ri').forEach(x=>x.classList.toggle('sel',x===b));chooseSong(RES[+b.dataset.r])};
+/* ---------- YouTube : recherche par mots-clés ---------- */
+const INV=['https://inv.nadeko.net','https://invidious.nerdvpn.de','https://yewtu.be','https://invidious.privacyredirect.com','https://iv.melmac.space'];
+const PIP=['https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://api.piped.private.coffee'];
+async function ytSearch(q){const key=store.get('mf_ytkey','');
+ if(key){try{const j=await getJ('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(key));const r=(j.items||[]).map(x=>({id:x.id.videoId,t:x.snippet.title,a:x.snippet.channelTitle,th:(x.snippet.thumbnails.default||{}).url}));if(r.length)return r}catch(e){}}
+ const last=store.get('mf_inst','');const list=[...(last?[last]:[]),...INV.map(u=>'i|'+u),...PIP.map(u=>'p|'+u)].filter((v,i,a)=>a.indexOf(v)===i);
+ for(const s of list){const [k,u]=s.split('|');try{let r;
+  if(k==='i'){const j=await getJ(u+'/api/v1/search?type=video&q='+encodeURIComponent(q),6000);r=j.filter(x=>x.videoId).map(x=>({id:x.videoId,t:x.title,a:x.author,d:x.lengthSeconds}))}
+  else{const j=await getJ(u+'/search?filter=videos&q='+encodeURIComponent(q),6000);r=(j.items||[]).filter(x=>x.url).map(x=>({id:(x.url.match(/v=([\w-]{11})/)||[])[1],t:x.title,a:x.uploaderName,d:x.duration})).filter(x=>x.id)}
+  if(r&&r.length){store.set('mf_inst',s);return r.slice(0,8)}}catch(e){}}
+ return null}
+const vidId=s=>{const m=String(s).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||String(s).match(/^([\w-]{11})$/);return m?m[1]:null};
+let SONG=null;
+async function chooseSong(x){SONG={id:x.id,t:x.trackName,a:x.artistName,dur:x.duration,lines:parseLRC(x.syncedLyrics)};
+ if(SONG.lines.length<4){toast(T.noLyr);return}
+ $('#sstate').textContent=T.ytSearch;
+ const q=`${x.artistName} ${x.trackName} ${VT==='k'?T.kwK:T.kwL}`;
+ const r=await ytSearch(q);
+ if(r&&r.length){SONG.vids=r;SONG.vi=0;startSing();return}
+ manualVideo(q)}
+function manualVideo(q){$('#sstate').textContent='';modal(`<div class="bige">📺</div><h3>${T.manT}</h3><p>${T.manD}</p><a class="btn cyan" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="text-decoration:none">${T.manOpen}</a><input type="text" id="mlink" placeholder="https://youtu.be/…" style="margin-top:8px"><button class="btn gold" id="mok">${T.go}</button><button class="btn ghost" id="mno">${T.back}</button>`);
+ $('#mno').onclick=closeM;$('#mok').onclick=()=>{const id=vidId($('#mlink').value);if(!id){$('#mlink').focus();return}closeM();SONG.vids=[{id,t:'',a:''}];SONG.vi=0;startSing()}}
+/* ---------- paroles synchronisées ---------- */
+function parseLRC(txt){const out=[];String(txt||'').split(/\r?\n/).forEach(l=>{const ts=[...l.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];if(!ts.length)return;const text=l.replace(/\[[^\]]*\]/g,'').replace(/<\d+:\d+(?:\.\d+)?>/g,'').trim();ts.forEach(m=>out.push({t:+m[1]*60+ +m[2],x:text}))});
+ out.sort((a,b)=>a.t-b.t);for(let i=0;i<out.length;i++){const n=out[i+1];out[i].e=n?Math.min(n.t,out[i].t+Math.max(2.5,Math.min(9,(n.t-out[i].t)))):out[i].t+5}
+ return out.filter(l=>l.x)}
+/* ---------- micro ---------- */
+let MIC=null;
+async function micOn(){if(MIC)return true;try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});const a=ac(),src=a.createMediaStreamSource(st),an=a.createAnalyser();an.fftSize=2048;src.connect(an);MIC={st,an,buf:new Float32Array(2048),noise:.004};return true}catch(e){return false}}
+function micRead(){if(!MIC)return null;const b=MIC.buf;MIC.an.getFloatTimeDomainData(b);let r=0;for(let i=0;i<b.length;i++)r+=b[i]*b[i];r=Math.sqrt(r/b.length);
+ /* hauteur par autocorrélation (80–1000 Hz) */
+ const sr=AC.sampleRate,minL=Math.floor(sr/1000),maxL=Math.floor(sr/80),N=1024;let best=0,bl=-1,e0=0;for(let i=0;i<N;i++)e0+=b[i]*b[i];
+ if(r>.003){for(let l=minL;l<=maxL;l++){let c=0,e1=0;for(let i=0;i<N;i++){c+=b[i]*b[i+l];e1+=b[i+l]*b[i+l]}const n=c/Math.sqrt(e0*e1+1e-9);if(n>best){best=n;bl=l}}}
+ return {rms:r,clar:best,f:bl>0?sr/bl:0}}
+async function calibrate(){if(!MIC)return;let s=0,n=0;const t0=performance.now();while(performance.now()-t0<900){const m=micRead();if(m){s+=m.rms;n++}await new Promise(r=>setTimeout(r,40))}MIC.noise=Math.max(.003,Math.min(.05,(s/Math.max(1,n))))}
+/* ---------- YouTube player ---------- */
+let YT_P=null,ytReady=null;
+function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{if(window.YT&&YT.Player)return res();window.onYouTubeIframeAPIReady=()=>res();const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>res('err');document.head.appendChild(s)});return ytReady}
+/* ---------- chanter ---------- */
+let R=null;/* état de la chanson en cours */
+async function startSing(){closeM();show('sing');applyScene();const p=S.players[S.cur];
+ $('#swho').innerHTML=`<span style="color:${p.col}">${esc(p.name)}</span> · ${esc(SONG.t)} — ${esc(SONG.a)}`;$('#sscr').textContent='0';$('#grade').textContent='';
+ const off=store.get('mf_off',{})[SONG.id];
+ R={i:-1,score:0,max:SONG.lines.length*100,combo:0,lines:SONG.lines.map(()=>({f:0,v:0,ps:[]})),off:off!=null?off:0,done:false,playing:false,errs:0,t0:0};showOff();
+ $('#lyr').innerHTML=`<div class="ln wait">${T.micAsk}</div>`;
+ const ok=await micOn();R.mic=ok;if(!ok)toast(T.noMic,3500);else{$('#lyr').innerHTML=`<div class="ln wait">${T.calib}</div>`;await calibrate()}
+ $('#lyr').innerHTML=`<div class="ln wait">${T.loadVid}</div>`;
+ const e=await loadYT();if(e==='err'||!window.YT){manualFail();return}
+ mkPlayer()}
+function mkPlayer(){const v=SONG.vids[SONG.vi];if(YT_P){try{YT_P.loadVideoById(v.id);loop();return}catch(e){}}
+ $('#yt').innerHTML='<div id="ytp"></div>';
+ YT_P=new YT.Player('ytp',{videoId:v.id,playerVars:{playsinline:1,rel:0,modestbranding:1,controls:1,autoplay:1},events:{
+  onReady:ev=>{try{ev.target.playVideo()}catch(e){}loop()},
+  onStateChange:ev=>{R&&(R.playing=ev.data===1);if(ev.data===0&&R&&!R.done)finishSong()},
+  onError:()=>{if(!R)return;SONG.vi++;if(SONG.vi<SONG.vids.length){toast(T.nextVid);try{YT_P.loadVideoById(SONG.vids[SONG.vi].id)}catch(e){}}else manualFail()}}})}
+function manualFail(){toast(T.vidErr,3500);const q=`${SONG.a} ${SONG.t} ${VT==='k'?T.kwK:T.kwL}`;stopSing(true);show('search');manualVideo(q)}
+$('#other').onclick=()=>{if(!SONG||!SONG.vids)return;SONG.vi=(SONG.vi+1)%SONG.vids.length;toast(T.nextVid);try{YT_P.loadVideoById(SONG.vids[SONG.vi].id)}catch(e){}if(R){R.i=-1;R.score=0;R.combo=0;R.lines.forEach(l=>{l.f=0;l.v=0;l.ps=[]})}};
+function showOff(){$('#offv').textContent=(R.off>0?'+':'')+R.off.toFixed(1)+' s'}
+function setOff(d){if(!R)return;R.off=Math.round((R.off+d)*10)/10;showOff();const o=store.get('mf_off',{});o[SONG.id]=R.off;store.set('mf_off',o)}
+$('#offm').onclick=()=>setOff(-.5);$('#offp').onclick=()=>setOff(.5);
+let raf=0;
+function loop(){cancelAnimationFrame(raf);const step=()=>{if(!R||R.done)return;raf=requestAnimationFrame(step);tick()};raf=requestAnimationFrame(step)}
+let lastM=0;
+function tick(){let t=0;try{t=YT_P.getCurrentTime()}catch(e){return}t-=R.off;
+ const L=SONG.lines;let i=-1;for(let k=0;k<L.length;k++){if(L[k].t<=t)i=k;else break}
+ /* micro */
+ const now=performance.now();if(R.mic&&R.playing&&now-lastM>45){lastM=now;const m=micRead();if(m){const lvl=Math.min(1,m.rms/(MIC.noise*12));$('#vu').style.width=(lvl*100)+'%';
+   const act=i>=0&&t<L[i].e;if(act){const st=R.lines[i];st.f++;const voiced=m.rms>MIC.noise*2.2&&m.clar>.55&&m.f>70;if(voiced){st.v++;st.ps.push(12*Math.log2(m.f/440))}}}}
+ if(i!==R.i){if(R.i>=0)scoreLine(R.i);R.i=i;drawLines(i,t)}
+ if(i>=0){const l=L[i],p=Math.max(0,Math.min(1,(t-l.t)/Math.max(.5,l.e-l.t)));const c=$('#lyr .cur');if(c)c.style.setProperty('--p',(p*100).toFixed(1)+'%');if(t>l.e&&!$('#lyr .dots')&&L[i+1]&&L[i+1].t-t>3)drawLines(i,t,true)}
+ else{const n=L[0].t-t;const d=$('#lyr .dots');if(d)d.textContent=n<=3?'●'.repeat(Math.max(1,Math.ceil(n))):'♪ ♪ ♪'}
+ if(i===L.length-1&&t>L[i].e+1.5&&!R.done){let dur=0;try{dur=YT_P.getDuration()}catch(e){}if(!dur||t>dur-1)finishSong()}}
+function drawLines(i,t,gap){const L=SONG.lines,h=[];
+ if(i<0){h.push(`<div class="dots">♪ ♪ ♪</div>`,`<div class="ln next">${esc(L[0].x)}</div>`)}
+ else if(gap){h.push(`<div class="ln prev">${esc(L[i].x)}</div>`,`<div class="dots">♪ ♪ ♪</div>`,`<div class="ln next">${esc((L[i+1]||{}).x||'')}</div>`)}
+ else{h.push(`<div class="ln prev">${esc(L[i-1]?L[i-1].x:'')}</div>`,`<div class="ln cur" style="--p:0%">${esc(L[i].x)}</div>`,`<div class="ln next">${esc(L[i+1]?L[i+1].x:'')}</div>`)}
+ $('#lyr').innerHTML=h.join('')}
+function scoreLine(k){const st=R.lines[k];if(st.scored)return;st.scored=1;if(!R.mic||st.f<4)return;
+ const ratio=Math.min(1,st.v/st.f*1.25);let stab=0;if(st.ps.length>4){let s=0,n=0;for(let j=1;j<st.ps.length;j++){const d=Math.abs(st.ps[j]-st.ps[j-1]);s+=Math.min(d,6);n++}stab=Math.max(0,1-(s/n)/3)}
+ let pts=Math.round(100*ratio*(.65+.35*stab));if(pts>=65)R.combo++;else R.combo=0;const mult=R.combo>=6?1.5:R.combo>=3?1.2:1;const gain=Math.min(150,Math.round(pts*mult));R.score+=gain;
+ $('#sscr').textContent=R.score;const g=pts>=85?[T.g4,'#3ddc97']:pts>=65?[T.g3,'#ffd23f']:pts>=35?[T.g2,'#00e5ff']:[T.g1,'#ff7ab6'];$('#grade').textContent=g[0]+(R.combo>=3?' ×'+mult:'');$('#grade').style.color=g[1];
+ if(pts>=85){popTxt(g[0],g[1]);SND.ok()}}
+function stopSing(silent){if(R)R.done=true;cancelAnimationFrame(raf);try{YT_P&&YT_P.stopVideo()}catch(e){}}
+$('#squit').onclick=()=>{try{YT_P.pauseVideo()}catch(e){}modal(`<div class="bige">⏸️</div><h3>${T.pause}</h3><button class="btn gold" id="qc">${T.cont}</button><button class="btn" id="qe">${T.endSong}</button><button class="btn ghost" id="qq">${T.quit}</button>`);
+ $('#qc').onclick=()=>{closeM();try{YT_P.playVideo()}catch(e){}};$('#qe').onclick=()=>{closeM();finishSong()};$('#qq').onclick=()=>{closeM();stopSing();openSearch()}};
+/* ---------- fin de chanson : étoiles, XP, niveaux, badges ---------- */
+const BADGES=[['first','🎤'],['five','⭐'],['combo','🔥'],['ten','🎶'],['party','🎉'],['marathon','🏃'],['legend','👑'],['night','🌙']];
+function badge(k){if(prog.badges[k])return false;prog.badges[k]=1;return true}
+function finishSong(){if(!R||R.done)return;if(R.i>=0)scoreLine(R.i);stopSing();
+ const sung=SONG.lines.filter((l,k)=>R.lines[k].f>=4).length||1,pct=R.mic?R.score/(sung*100):0;
+ const st=R.mic?(pct>=.85?5:pct>=.7?4:pct>=.5?3:pct>=.3?2:1):3;
+ const p=S.players[S.cur];p.total+=R.score;p.songs++;
+ const xp=Math.round(R.score/8)+st*15+20,l0=lvOf(prog.xp);prog.xp+=xp;prog.songs++;prog.best=Math.max(prog.best,R.score);if(st===5)prog.stars5++;
+ prog.hist=[{t:SONG.t,a:SONG.a,s:st},...(prog.hist||[]).filter(x=>x.t!==SONG.t)].slice(0,12);
+ const nb=[];if(badge('first'))nb.push('first');if(st===5&&badge('five'))nb.push('five');if(R.combo>=8&&badge('combo'))nb.push('combo');if(prog.songs>=10&&badge('ten'))nb.push('ten');
+ if(!S.solo&&S.players.every(q=>q.songs>0)&&badge('party'))nb.push('party');if(S.players.reduce((a,q)=>a+q.songs,0)>=6&&badge('marathon'))nb.push('marathon');if(prog.stars5>=5&&badge('legend'))nb.push('legend');if(new Date().getHours()>=22&&badge('night'))nb.push('night');
+ const l1=lvOf(prog.xp);saveP();SND.win();boom(st*50);
+ const nsc=SCLV.findIndex(x=>x===l1);const unl=l1>l0&&nsc>0;
+ modal(`<div class="bige">${['😅','🙂','😃','🤩','🌟','👑'][st]}</div><h3>${esc(p.name)}</h3><div class="stars">${[1,2,3,4,5].map(k=>`<span>${k<=st?'⭐':'☆'}</span>`).join('')}</div>
+ <p style="font-size:26px;color:#fff;font-weight:900;margin:2px 0">${R.score} ${T.pts}</p>${R.mic?'':`<p>${T.noMicScore}</p>`}<p>+${xp} XP</p>
+ ${l1>l0?`<div class="card" style="background:linear-gradient(135deg,#ff2e88,#7b2ff7)"><b style="font-size:20px">🎉 ${fmt(T.lvUp,{n:l1+1})}</b><br>${esc(T.titles[l1])}${unl?`<br>${T.newScene} ${SCENES[nsc].e} ${esc(T.scenes[nsc])}`:''}</div>`:''}
+ ${nb.length?`<div class="card"><b>${T.newBadge}</b><br>${nb.map(k=>`${BADGES.find(b=>b[0]===k)[1]} ${esc(T.bdg[k][0])}`).join('<br>')}</div>`:''}
+ <button class="btn gold" id="fn">${S.solo?T.again:T.nextSinger}</button>${S.solo?'':`<button class="btn ghost" id="fe">${T.endParty}</button>`}<button class="btn ghost" id="fh">${T.home}</button>`);
+ $$('.stars span').forEach((e,k)=>setTimeout(()=>e.classList.add('on'),300+k*250));
+ $('#fn').onclick=()=>{closeM();if(!S.solo)S.cur=(S.cur+1)%S.players.length;openSearch()};
+ const fe=$('#fe');if(fe)fe.onclick=()=>{closeM();endParty()};$('#fh').onclick=()=>{closeM();if(!S.solo&&S.players.some(q=>q.songs))endParty();else{renderHome();show('home')}}}
+function endParty(){const ps=S.players.slice().sort((a,b)=>b.total-a.total);SND.win();boom(220);
+ modal(`<div class="bige">🏆</div><h3>${fmt(T.winner,{n:esc(ps[0].name)})}</h3><div class="pod">${ps.map((p,i)=>`<div><span>${['🥇','🥈','🥉','🎤','🎤','🎤'][i]} ${esc(p.name)}</span><span>${p.total}</span></div>`).join('')}</div><button class="btn gold" id="eh">${T.home}</button>`);
+ $('#eh').onclick=()=>{closeM();S=null;renderHome();show('home')}}
+/* ---------- parcours ---------- */
+$('#bprog').onclick=()=>{SND.click();const l=lvOf(prog.xp);
+ modal(`<h3>${T.prog}</h3><p>${fmt(T.lvl,{n:l+1})} · ${esc(T.titles[l])} · ${prog.xp} XP</p><h3 style="font-size:19px">${T.scenesT}</h3><div class="scenes">${SCENES.map((s,i)=>{const lk=l<SCLV[i];return `<button data-s="${i}" class="${lk?'lock':''} ${prog.scene===i?'on':''}" style="background:linear-gradient(150deg,${s.bg[0]},${s.bg[1]})"><span>${lk?'🔒':s.e}</span>${esc(T.scenes[i])}${lk?`<br><small>${fmt(T.lvl,{n:SCLV[i]+1})}</small>`:''}</button>`}).join('')}</div>
+ <h3 style="font-size:19px">${T.badges}</h3><div class="bdg">${BADGES.map(([k,e])=>`<div class="${prog.badges[k]?'':'off'}"><span>${e}</span>${esc(T.bdg[k][0])}<br><small style="opacity:.8">${esc(T.bdg[k][1])}</small></div>`).join('')}</div><button class="btn gold" id="mx">${T.ok}</button>`);
+ $('#mx').onclick=()=>{closeM();renderHome()};$$('[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;if(lvOf(prog.xp)<SCLV[i])return;prog.scene=i;saveP();applyScene();$$('[data-s]').forEach(x=>x.classList.toggle('on',x===b))})};
+/* ---------- réglages ---------- */
+$('#bset').onclick=()=>{SND.click();modal(`<h3>${T.settings}</h3><p style="text-align:start">${T.keyD}</p><input type="text" id="kin" value="${esc(store.get('mf_ytkey',''))}" placeholder="AIza…" autocomplete="off"><button class="btn gold" id="kok">${T.ok}</button><button class="btn ghost" id="mtest">🎤 ${T.micTest}</button><p id="mres"></p>`);
+ $('#kok').onclick=()=>{store.set('mf_ytkey',$('#kin').value.trim());closeM()};
+ $('#mtest').onclick=async()=>{const ok=await micOn();if(!ok){$('#mres').textContent=T.noMic;return}await calibrate();let mx=0;const t0=performance.now();$('#mres').textContent=T.micSing;while(performance.now()-t0<3000){const m=micRead();if(m&&m.clar>.55&&m.rms>MIC.noise*2.2)mx++;await new Promise(r=>setTimeout(r,50))}$('#mres').textContent=mx>8?'✅ '+T.micOk:'🤔 '+T.micLow}};
+window.__NAV={home:()=>$('#home.on')&&!$('#modal.on'),back:()=>{if($('#modal.on')){const b=$('#qc')||$('#mno')||$('#mx');if(b)b.click();else closeM();return}if($('#sing.on')){$('#squit').click();return}if($('#search.on')){$('#sback').click();return}renderHome();show('home')}};
+/* installation */
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!store.get('mf_noinst',0))$('#inst').classList.add('on')});
+$('#ibtn').onclick=()=>{$('#inst').classList.remove('on');if(dp){dp.prompt();dp=null}};$('#ix').onclick=()=>{$('#inst').classList.remove('on');store.set('mf_noinst',1)};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+window.__mf={parseLRC,S:()=>S,R:()=>R,prog:()=>prog,chooseSong:x=>chooseSong(x)};
+renderHome();
+}
+</script>
+<script>
+(function(){
+ if(!(screen.orientation&&screen.orientation.lock)||!('ontouchstart' in window))return;
+ const L=(document.documentElement.lang||'fr').slice(0,2);
+ const lab={fr:['Passer en paysage (télé)','Revenir en portrait'],en:['Switch to landscape (TV)','Back to portrait'],de:['Querformat (TV)','Zurück ins Hochformat'],ar:['الوضع الأفقي (تلفاز)','العودة إلى الوضع العمودي']}[L]||['Paysage','Portrait'];
+ const b=document.createElement('button');b.className='tvbtn';document.body.appendChild(b);
+ const land=()=>matchMedia('(orientation:landscape)').matches;
+ const upd=()=>{b.textContent=land()?'📱':'📺';b.setAttribute('aria-label',land()?lab[1]:lab[0]);b.title=b.getAttribute('aria-label')};
+ b.onclick=async()=>{try{
+   if(!land()){if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}
+   else{try{await screen.orientation.lock('portrait')}catch(e){}try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)await document.exitFullscreen()}
+  }catch(e){}setTimeout(upd,400)};
+ addEventListener('resize',upd);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){try{screen.orientation.unlock()}catch(e){}}setTimeout(upd,300)});upd();
+})();
+(function(){
+ let pushed=false,ignore=false,q=0;
+ const sync=()=>{q=0;const h=__NAV.home();if(!h&&!pushed){history.pushState({nav:1},'');pushed=true}else if(h&&pushed){pushed=false;ignore=true;history.back()}};
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(sync)}).observe(document.body,{subtree:true,attributes:true,childList:true,attributeFilter:['class']});
+ addEventListener('popstate',()=>{if(ignore){ignore=false;return}pushed=false;if(!__NAV.home()){__NAV.back();setTimeout(sync,80)}});
+})();
+</script>
+
+</body>
+</html>

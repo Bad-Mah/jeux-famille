@@ -10,6 +10,7 @@ Tous nos jeux mobiles réunis sous une seule icône.
 - 🤔 **Sur le front** : devinettes, téléphone sur le front
 - 🌍 **Globe-Trotteur** : une photo, un pays, défi du jour
 - 🪘 **Jungle Tam-Tam** : plateau fantasy façon manga, énigmes, mini-jeux et 5 mondes
+- 🎤 **Micro Fiesta** : karaoké avec paroles synchronisées, vidéo YouTube et note au micro
 - 🎡 **Roue Fiesta** : roue à lettres, énigmes, récompenses et 10 plateaux
 - 👨‍👩‍👧‍👦 **Smala Party** : trouve les réponses les plus populaires, solo ou deux équipes, téléphones en buzzers sur la télé (dossier `smala`)
 - 🔦 **Qui a éteint le phare ?** : enquête sur une île au rythme des marées, solo ou jusqu'à 6
