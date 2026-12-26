@@ -10,6 +10,7 @@ Tous nos jeux mobiles réunis sous une seule icône.
 - 🤔 **Sur le front** : devinettes, téléphone sur le front
 - 🌍 **Globe-Trotteur** : une photo, un pays, défi du jour
 - 🪘 **Jungle Tam-Tam** : plateau fantasy façon manga, énigmes, mini-jeux et 5 mondes
+- 🎡 **Roue Fiesta** : roue à lettres, énigmes, récompenses et 10 plateaux
 - 🔦 **Qui a éteint le phare ?** : enquête sur une île au rythme des marées, solo ou jusqu'à 6
 - 🌼 **Le Jardin de Mamie** : douze jeux de mots en gros caractères et un jardin qui fleurit (dossier `mamie`)
 - 🃏 **Cote mes cartes** : scanner, estimer et ranger ses cartes à collectionner (dossier `cartes`)
