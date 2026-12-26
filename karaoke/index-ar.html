@@ -118,7 +118,9 @@ body:has(#sing.on){overflow:hidden}
 <canvas id="fx"></canvas>
 
 <section id="home" class="scr on">
- <div class="top"><a class="hubl" href="../">🏠 <span data-t="games"></span></a><button class="chip" id="mute">🔊</button></div>
+ <div class="top"><style id="hubcss">a.hubl.hubl{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;box-sizing:border-box;min-height:46px;margin:0;padding:0 14px 0 11px;opacity:1;white-space:nowrap;text-decoration:none;line-height:1;transition:transform .1s;-webkit-tap-highlight-color:transparent;font:900 16px 'Trebuchet MS',system-ui,sans-serif;color:#062a33;background:linear-gradient(#7ff3ff,#00b8d9);border:0;border-radius:16px;box-shadow:0 4px 0 #00667c,inset 0 2px 0 #ffffff80}
+a.hubl.hubl svg{width:24px;height:24px;flex:none}a.hubl.hubl:active{transform:translateY(3px)}a.hubl.hubl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[dir=rtl] a.hubl.hubl{padding:0 11px 0 14px}@media(min-width:1200px){a.hubl.hubl{min-height:56px;font-size:21px}}</style><a class="hubl" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.9 11.3a1 1 0 0 0 .7 1.800H4.300V19.500A2 2 0 0 0 6.300 21.500H10V15.500a2 2 0 0 1 4 0v6h3.700a2 2 0 0 0 2-2V13.100h1.700a1 1 0 0 0 .7-1.800Z" fill="currentColor"/></svg><span data-t="games"></span></a><button class="chip" id="mute">🔊</button></div>
  <div class="lgrow"><nav class="lgsw" aria-label="Langue / Language"><a href="index.html?stay" class="" lang="fr" onclick="try{localStorage.setItem('jeux_lang','fr')}catch(e){}">FR</a><a href="index-en.html?stay" class="" lang="en" onclick="try{localStorage.setItem('jeux_lang','en')}catch(e){}">EN</a><a href="index-de.html?stay" class="" lang="de" onclick="try{localStorage.setItem('jeux_lang','de')}catch(e){}">DE</a><a href="index-ar.html?stay" class="on" lang="ar" onclick="try{localStorage.setItem('jeux_lang','ar')}catch(e){}">ع</a></nav></div>
  <div class="logo"><span class="mic">🎤</span><h1>Micro Fiesta</h1><p data-t="tag"></p></div>
  <div class="lvcard" id="lvcard"></div>
