@@ -18,7 +18,7 @@ ar:{me:'من يلعب؟',start:'احفظوا نقاطكم برمز العائل�
 const T=TX[LG]||TX.fr;
 
 /* ---------- ce qui appartient à un joueur ---------- */
-const KEYS=['pp_seen','pp_unl','pp_best','ppde_seen','ppde_unl','ppde_best','pp_prof','pp_daily','bt_best','bt_solo_best','bt_top','slf_best','slf_unl','slf_played','gt_best','gt_total','gt_seen','gt_daily','jt2_prog','jt2_seen','sp_prog','sp_seen','rf_prog','mf_prog','phare1','mamie1'];
+const KEYS=['pp_seen','pp_unl','pp_best','ppde_seen','ppde_unl','ppde_best','pp_prof','pp_daily','bt_best','bt_solo_best','bt_top','slf_best','slf_unl','slf_played','gt_best','gt_total','gt_seen','gt_daily','jt2_prog','jt2_seen','sp_prog','sp_seen','rf_prog','mf_prog','phare1','mamie1','cc_prog','cc_seen'];
 /* parties en cours : changent avec le joueur, mais restent sur l'appareil */
 const LOCAL=['pp_game','ppde_game','parp_game','bt_game','gt_game','jt2_save','sp_run','rf_game','phareG'];
 const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -42,13 +42,14 @@ const JEUX=[
 ['sp','👨‍👩‍👧‍👦','Smala Party','#ff8f5c','st',d=>sum((d.sp_prog||{}).stars)],
 ['rf','🎡','Roue Fiesta','#ff4f9a','st',d=>sum((d.rf_prog||{}).stars)],
 ['mf','🎙️','Micro Fiesta','#5ee6ff','so',d=>(d.mf_prog||{}).songs],
+['cc','⛓️','Casse-Chaîne','#ffd36b','rec',d=>(d.cc_prog||{}).best,1],
 ['ph','🔦','Le phare','#ff8a5c','xp',d=>(d.phare1||{}).xp],
 ['ma','🌼','Le Jardin de Mamie','#f59ad1','fl',d=>len((d.mamie1||{}).j)]];
 const mes=d=>Object.fromEntries(JEUX.map(j=>[j[0],Math.round(+j[5](d)||0)]));
 
 /* ---------- fusion à trois : base = dernier état commun ---------- */
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
-const CUMUL=/^(xp|coins|games|songs|solved|gt_total|top|chests|nd|stars5|hint|rub|joker|shield|vow|heart|n)$/;
+const CUMUL=/^(xp|coins|gold|flair|games|songs|solved|gt_total|top|chests|nd|stars5|hint|rub|joker|shield|vow|heart|n)$/;
 function mix(b,l,r,k='',p=''){
  if(l===undefined)return r;if(r===undefined)return l;
  /* compteurs : on additionne ce que chaque appareil a gagné depuis le dernier état commun */
