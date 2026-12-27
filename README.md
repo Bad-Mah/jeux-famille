@@ -10,6 +10,7 @@ Tous nos jeux mobiles réunis sous une seule icône.
 - 🤔 **Sur le front** : devinettes, téléphone sur le front
 - 🌍 **Globe-Trotteur** : une photo, un pays, défi du jour
 - 🪘 **Jungle Tam-Tam** : plateau fantasy façon manga, énigmes, mini-jeux et 5 mondes
+- ⛓️ **Casse-Chaîne** : quiz à élimination, six niveaux de questions, vote secret et grand duel final (dossier `chaine`)
 - 🎤 **Micro Fiesta** : karaoké avec paroles synchronisées, vidéo YouTube et note au micro
 - 🎡 **Roue Fiesta** : roue à lettres, énigmes, récompenses et 10 plateaux
 - 👨‍👩‍👧‍👦 **Smala Party** : trouve les réponses les plus populaires, solo ou deux équipes, téléphones en buzzers sur la télé (dossier `smala`)
