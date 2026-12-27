@@ -99,6 +99,8 @@ h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(40px,12vw
 {
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 const LV=[[0,'Shower singer'],[200,'Backing singer'],[600,'Pro hummer'],[1200,'Crooner'],[2500,'Mic diva'],[5000,'Karaoke star'],[9000,'Platinum record'],[15000,'Living legend']];
+function tuiles(){
+document.querySelectorAll('.g em[id]').forEach(e=>{e.dataset.v??=e.textContent;e.textContent=e.dataset.v});
 const pp=get('pp_prof',null);
 if(pp&&pp.xp){let i=0;while(i<LV.length-1&&pp.xp>=LV[i+1][0])i++;document.getElementById('sPP').textContent=`Level ${i+1} · ${LV[i][1]}${pp.soloBest?' · solo record '+pp.soloBest:''}`}
 const jt=get('jt2_prog',null);if(jt&&jt.stars){const st=jt.stars.reduce((a,b)=>a+b,0),w=Math.min(5,1+jt.stars.filter(x=>x>0).length);if(st)document.getElementById('sJT').textContent=`⭐ ${st} / 15 stars · world ${w} unlocked`}
@@ -109,9 +111,13 @@ const sm=get('sp_prog',null);if(sm&&sm.stars){const st=sm.stars.reduce((a,b)=>a+
 const mf=get('mf_prog',null);if(mf&&mf.songs){const X=[0,120,300,550,900,1350,1900,2600,3500,4600,6000,8000];let l=0;while(l<X.length-1&&mf.xp>=X[l+1])l++;l++;const n=mf.songs;document.getElementById('sMF').textContent=`🎤 Level ${l} · ${n} songs`}
 const rf=get('rf_prog',null);if(rf&&rf.stars){const st=rf.stars.reduce((a,b)=>a+(b||0),0),w=Math.min(10,1+rf.stars.filter(x=>x>0).length);if(st)document.getElementById('sRF').textContent=`⭐ ${st} / 30 stars · board ${w} unlocked`}
 const bt=get('bt_solo_best',0);if(bt)document.getElementById('sBT').textContent=`Solo record: ${bt} pts`;
+}
+tuiles();addEventListener('famille',tuiles);
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('inst').remove();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script>window.FAMILLE_API=''</script>
+<script src="famille.js?v=1"></script>
 </body>
 </html>

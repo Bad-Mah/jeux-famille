@@ -20,3 +20,6 @@ Tous nos jeux mobiles réunis sous une seule icône.
 
 ## L'installer
 Chrome : menu ⋮ puis « Ajouter à l'écran d'accueil ». iPhone : Safari, Partager, « Sur l'écran d'accueil ».
+
+## Code famille
+`famille.js` ajoute les joueurs, l'historique et la synchronisation. Le service (`service/worker.js`, Cloudflare Workers + D1) ne garde qu'un paquet chiffré par famille. Aucun code ni score ne va dans ce dépôt.
