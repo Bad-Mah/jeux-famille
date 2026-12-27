@@ -73,6 +73,7 @@ body:has(#sing.on){overflow:hidden}
 .ln{font-weight:900;line-height:1.2;transition:all .3s}
 .ln.prev{font-size:18px;opacity:.35}
 .ln.cur{font-size:clamp(24px,6.4vw,44px);position:relative;color:#ffffff55;background:linear-gradient(90deg,#fff 0 var(--p,0%),#ffffff55 var(--p,0%));-webkit-background-clip:text;background-clip:text;text-shadow:none}
+.ln.cur.rtl{background:linear-gradient(270deg,#fff 0 var(--p,0%),#ffffff55 var(--p,0%));-webkit-background-clip:text;background-clip:text}
 .ln.cur.g{filter:drop-shadow(0 0 12px #3ddc97aa)}
 .ln.next{font-size:20px;opacity:.6}
 .ln.wait{font-size:22px;color:var(--gold)}
@@ -91,7 +92,6 @@ body:has(#sing.on){overflow:hidden}
 .mbox h3{margin:6px 0;font-size:26px}.mbox p{color:var(--mute);font-weight:700}
 .bige{font-size:70px;line-height:1}
 .stars{font-size:40px;letter-spacing:3px;margin:4px 0}.stars span{display:inline-block;opacity:.2;transform:scale(.5);transition:.4s}.stars span.on{opacity:1;transform:none}
-.pface{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:var(--pb);display:inline-grid;place-items:center;font-size:28px;line-height:1}.pface .ps{height:43px;vertical-align:0}.bige .ps{height:1.6em;margin-inline-end:.12em}#sface{font-size:20px}#sface .ps{height:1.9em}
 .pod div{display:flex;justify-content:space-between;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;font-weight:900;font-size:17px;margin:6px 0}
 .pod div:first-child{background:linear-gradient(#ffe27a,#ffb703);color:#3a1a00;font-size:20px}
 .bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -119,9 +119,7 @@ body:has(#sing.on){overflow:hidden}
 <canvas id="fx"></canvas>
 
 <section id="home" class="scr on">
- <div class="top"><style id="hubcss">a.hubl.hubl{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;box-sizing:border-box;min-height:46px;margin:0;padding:0 14px 0 11px;opacity:1;white-space:nowrap;text-decoration:none;line-height:1;transition:transform .1s;-webkit-tap-highlight-color:transparent;font:900 16px 'Trebuchet MS',system-ui,sans-serif;color:#062a33;background:linear-gradient(#7ff3ff,#00b8d9);border:0;border-radius:16px;box-shadow:0 4px 0 #00667c,inset 0 2px 0 #ffffff80}
-a.hubl.hubl svg{width:24px;height:24px;flex:none}a.hubl.hubl:active{transform:translateY(3px)}a.hubl.hubl:focus-visible{outline:3px solid #fff;outline-offset:3px}
-[dir=rtl] a.hubl.hubl{padding:0 11px 0 14px}@media(min-width:1200px){a.hubl.hubl{min-height:56px;font-size:21px}}</style><a class="hubl" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.9 11.3a1 1 0 0 0 .7 1.800H4.300V19.500A2 2 0 0 0 6.300 21.500H10V15.500a2 2 0 0 1 4 0v6h3.700a2 2 0 0 0 2-2V13.100h1.700a1 1 0 0 0 .7-1.800Z" fill="currentColor"/></svg><span data-t="games"></span></a><button class="chip" id="mute">🔊</button></div>
+ <div class="top"><a class="hubl" href="../">🏠 <span data-t="games"></span></a><button class="chip" id="mute">🔊</button></div>
  <div class="lgrow"><nav class="lgsw" aria-label="Langue / Language"><a href="index.html?stay" class="on" lang="fr" onclick="try{localStorage.setItem('jeux_lang','fr')}catch(e){}">FR</a><a href="index-en.html?stay" class="" lang="en" onclick="try{localStorage.setItem('jeux_lang','en')}catch(e){}">EN</a><a href="index-de.html?stay" class="" lang="de" onclick="try{localStorage.setItem('jeux_lang','de')}catch(e){}">DE</a><a href="index-ar.html?stay" class="" lang="ar" onclick="try{localStorage.setItem('jeux_lang','ar')}catch(e){}">ع</a></nav></div>
  <div class="logo"><span class="mic">🎤</span><h1>Micro Fiesta</h1><p data-t="tag"></p></div>
  <div class="lvcard" id="lvcard"></div>
@@ -160,11 +158,10 @@ a.hubl.hubl svg{width:24px;height:24px;flex:none}a.hubl.hubl:active{transform:tr
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="inst" id="inst"><img src="icon-192.png" alt=""><span data-t="install"></span><button id="ibtn" data-t="installb"></button><button class="x" id="ix">✕</button></div>
 
-<script src="perso.js"></script>
 <script>
 {
 const LANG='fr';
-const T={"games": "Jeux", "tag": "Choisis ta chanson, prends le micro, deviens une star !", "solo": "🎤 Chanter en solo", "soloS": "Monte de niveau et débloque des scènes", "party": "🎉 Soirée karaoké", "partyS": "2 à 6 chanteurs, chacun son tour", "prog": "🏆 Mon parcours", "settings": "⚙️ Réglages", "back": "Retour", "nplayers": "Nombre de chanteurs", "start": "C’est parti !", "you": "Toi", "pname": "Chanteur {n}", "lvl": "Niveau {n}", "titles": ["Chanteur sous la douche", "Voix du salon", "Rossignol", "Crooner", "Star du quartier", "Bête de scène", "Idole des fans", "Disque d’or", "Disque de platine", "Légende vivante", "Icône mondiale", "Dieu du micro"], "nextAt": "encore {n} XP", "bestTxt": "{n} chansons chantées · record {b} pts", "pick": "Quelle chanson ?", "pickP": "À toi, {n} : quelle chanson ?", "sph": "Titre, artiste ou mots-clés…", "shint": "Tape quelques mots, on trouve la chanson et sa vidéo.", "vk": "🎶 Version karaoké", "vl": "🎤 Avec la voix", "recent": "Déjà chantées", "searching": "Recherche…", "netErr": "Pas de connexion : vérifie Internet.", "noLyr": "Pas de paroles synchronisées pour cette recherche, essaie d’autres mots.", "pickRes": "Choisis ta chanson :", "ytSearch": "On cherche la vidéo sur YouTube…", "kwK": "karaoke", "kwL": "paroles", "manT": "Choisis la vidéo", "manD": "La recherche automatique ne marche pas : les serveurs gratuits sont en panne. Ouvre YouTube, copie le lien de la vidéo et colle-le ici. Le jeu s’en souviendra pour cette chanson.", "manOpen": "Ouvrir YouTube ↗", "go": "Chanter !", "micAsk": "🎤 Autorise le micro pour être noté", "noMic": "Micro non disponible : tu peux chanter, mais sans note.", "calib": "🤫 Silence 1 seconde…", "loadVid": "Chargement de la vidéo…", "nextVid": "Vidéo suivante…", "vidErr": "Cette vidéo ne peut pas être lue ici.", "early": "Paroles −", "late": "Paroles +", "other": "🔄 Autre vidéo", "g1": "Allez !", "g2": "Bien", "g3": "Super !", "g4": "Parfait !", "pause": "Pause", "cont": "Continuer", "endSong": "Terminer la chanson", "quit": "Changer de chanson", "pts": "pts", "noMicScore": "Sans micro : 3 étoiles de participation !", "lvUp": "Niveau {n} !", "newScene": "Nouvelle scène :", "newBadge": "Nouveau badge !", "again": "Une autre chanson", "nextSinger": "Chanteur suivant ➜", "endParty": "Fin de la soirée", "home": "Accueil", "winner": "{n} remporte la soirée !", "scenesT": "Mes scènes", "scenes": ["Salon", "Boîte disco", "Plage", "Ville néon", "Rock club", "Stade", "Concert spatial", "Palais royal"], "badges": "Badges", "bdg": {"first": ["Premier micro", "Chante ta 1re chanson"], "five": ["5 étoiles", "Une chanson parfaite"], "combo": ["En feu", "Combo de 8 lignes"], "ten": ["Habitué", "10 chansons"], "party": ["Soirée réussie", "Tout le monde a chanté"], "marathon": ["Marathon", "6 chansons dans une soirée"], "legend": ["Légende", "5 fois 5 étoiles"], "night": ["Oiseau de nuit", "Chanter après 22 h"]}, "ok": "OK", "keyD": "Recherche YouTube automatique : colle ici ta clé « YouTube Data API v3 » (gratuite, créée sur Google Cloud). Elle reste sur cet appareil.", "micTest": "Tester le micro", "micSing": "Chante quelques secondes…", "micOk": "Le micro t’entend bien !", "micLow": "Le micro t’entend mal : rapproche-toi ou chante plus fort.", "install": "Installe Micro Fiesta sur ton téléphone", "installb": "Installer", "auto": "🔑 Réparer la recherche automatique", "keyOk": "Clé valide : la recherche automatique est active !", "keyBad": "YouTube refuse cette clé. Vérifie qu’elle est complète, que « YouTube Data API v3 » est activée et que le site bad-mah.github.io est autorisé.", "keyNet": "Pas de réponse de YouTube. Vérifie ta connexion.", "keyTest": "Vérification…", "quota": "Limite de recherches YouTube atteinte pour aujourd’hui. Ouvre YouTube, copie le lien de la vidéo et colle-le ici."};
+const T={"games": "Jeux", "tag": "Choisis ta chanson, prends le micro, deviens une star !", "solo": "🎤 Chanter en solo", "soloS": "Monte de niveau et débloque des scènes", "party": "🎉 Soirée karaoké", "partyS": "2 à 6 chanteurs, chacun son tour", "prog": "🏆 Mon parcours", "settings": "⚙️ Réglages", "back": "Retour", "nplayers": "Nombre de chanteurs", "start": "C’est parti !", "you": "Toi", "pname": "Chanteur {n}", "lvl": "Niveau {n}", "titles": ["Chanteur sous la douche", "Voix du salon", "Rossignol", "Crooner", "Star du quartier", "Bête de scène", "Idole des fans", "Disque d’or", "Disque de platine", "Légende vivante", "Icône mondiale", "Dieu du micro"], "nextAt": "encore {n} XP", "bestTxt": "{n} chansons chantées · record {b} pts", "pick": "Quelle chanson ?", "pickP": "À toi, {n} : quelle chanson ?", "sph": "Titre, artiste ou mots-clés…", "shint": "Tape quelques mots, on trouve la chanson et sa vidéo.", "vk": "🎶 Version karaoké", "vl": "🎤 Avec la voix", "recent": "Déjà chantées", "searching": "Recherche…", "netErr": "Pas de connexion : vérifie Internet.", "noLyr": "Pas de paroles synchronisées pour cette recherche, essaie d’autres mots.", "pickRes": "Choisis ta chanson :", "ytSearch": "On cherche la vidéo sur YouTube…", "kwK": "karaoke", "kwL": "paroles", "manT": "Choisis la vidéo", "manD": "La recherche YouTube automatique ne répond pas. Ouvre YouTube, copie le lien de la vidéo, puis colle-le ici.", "manOpen": "Ouvrir YouTube ↗", "go": "Chanter !", "micAsk": "🎤 Autorise le micro pour être noté", "noMic": "Micro non disponible : tu peux chanter, mais sans note.", "calib": "🤫 Silence 1 seconde…", "loadVid": "Chargement de la vidéo…", "nextVid": "Vidéo suivante…", "vidErr": "Cette vidéo ne peut pas être lue ici.", "early": "Paroles −", "late": "Paroles +", "other": "🔄 Autre vidéo", "g1": "Allez !", "g2": "Bien", "g3": "Super !", "g4": "Parfait !", "pause": "Pause", "cont": "Continuer", "endSong": "Terminer la chanson", "quit": "Changer de chanson", "pts": "pts", "noMicScore": "Sans micro : 3 étoiles de participation !", "lvUp": "Niveau {n} !", "newScene": "Nouvelle scène :", "newBadge": "Nouveau badge !", "again": "Une autre chanson", "nextSinger": "Chanteur suivant ➜", "endParty": "Fin de la soirée", "home": "Accueil", "winner": "{n} remporte la soirée !", "scenesT": "Mes scènes", "scenes": ["Salon", "Boîte disco", "Plage", "Ville néon", "Rock club", "Stade", "Concert spatial", "Palais royal"], "badges": "Badges", "bdg": {"first": ["Premier micro", "Chante ta 1re chanson"], "five": ["5 étoiles", "Une chanson parfaite"], "combo": ["En feu", "Combo de 8 lignes"], "ten": ["Habitué", "10 chansons"], "party": ["Soirée réussie", "Tout le monde a chanté"], "marathon": ["Marathon", "6 chansons dans une soirée"], "legend": ["Légende", "5 fois 5 étoiles"], "night": ["Oiseau de nuit", "Chanter après 22 h"]}, "ok": "OK", "keyD": "Recherche YouTube : le jeu passe par des serveurs publics gratuits. Pour une recherche plus fiable, tu peux coller ici une clé « YouTube Data API » (gratuite, Google Cloud). Facultatif.", "micTest": "Tester le micro", "micSing": "Chante quelques secondes…", "micOk": "Le micro t’entend bien !", "micLow": "Le micro t’entend mal : rapproche-toi ou chante plus fort.", "install": "Installe Micro Fiesta sur ton téléphone", "installb": "Installer"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
@@ -196,28 +193,25 @@ function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
 function closeM(){$('#modal').classList.remove('on')}
 /* ---------- accueil ---------- */
 function renderHome(){applyScene();const l=lvOf(prog.xp),a=LVX[l],b=LVX[l+1]||a+1;
- $('#lvcard').innerHTML=`${FAM()?`<span class="pface" style="--pb:${PS.bg(MEAV())}">${PS.draw(MEAV())}</span>`:PS.btn('me')}<span class="e">${SCENES[Math.min(SCENES.length-1,SCLV.filter(x=>x<=l).length-1)].e}</span><div style="flex:1"><b>${fmt(T.lvl,{n:l+1})} · ${esc(T.titles[l])}</b><small>${prog.xp} XP${l<LVX.length-1?' · '+fmt(T.nextAt,{n:b-prog.xp}):''}</small><div class="xpbar"><i style="width:${l<LVX.length-1?Math.min(100,(prog.xp-a)/(b-a)*100):100}%"></i></div></div>`;
+ $('#lvcard').innerHTML=`<span class="e">${SCENES[Math.min(SCENES.length-1,SCLV.filter(x=>x<=l).length-1)].e}</span><div style="flex:1"><b>${fmt(T.lvl,{n:l+1})} · ${esc(T.titles[l])}</b><small>${prog.xp} XP${l<LVX.length-1?' · '+fmt(T.nextAt,{n:b-prog.xp}):''}</small><div class="xpbar"><i style="width:${l<LVX.length-1?Math.min(100,(prog.xp-a)/(b-a)*100):100}%"></i></div></div>`;
  $('#hbest').textContent=prog.songs?fmt(T.bestTxt,{n:prog.songs,b:prog.best}):''}
 $$('[data-home]').forEach(b=>b.onclick=()=>{renderHome();show('home')});
 /* ---------- joueurs ---------- */
-/* joueur choisi dans « Qui joue ? » sur la page des jeux (code famille) */
-const FAM=()=>{const F=store.get('jf_fam',null),p=F&&F.doc&&F.doc.p&&F.doc.p[F.cur];if(!p||p.x)return null;const m=/^p([1-4])$/.exec(p.a),a=m?PS.C[m[1]-1]:p.a;return{n:p.n,a:PS.ok(a)?a:PS.C[0]}};
-const MEAV=()=>{const f=FAM();return f?f.a:PS.av('me')};
 const PC=['#ff2e88','#00e5ff','#ffd23f','#3ddc97','#b388ff','#ff7a00'];
 let NP=store.get('mf_np',2),names=store.get('mf_names',['','','','','','']);
 let S=null;/* soirée : {players:[{name,col,total,songs}],cur,solo} */
 function renderPlayers(){$('#np').innerHTML=[2,3,4,5,6].map(n=>`<button data-n="${n}" class="${n===NP?'on':''}">${n}</button>`).join('');
- $('#names').innerHTML=Array.from({length:NP},(_,i)=>`<label style="color:${PC[i]}">${fmt(T.pname,{n:i+1})}</label><div class="ps-row">${PS.btn(i)}<input type="text" data-i="${i}" maxlength="14" value="${esc(names[i]||'')}" placeholder="${esc(fmt(T.pname,{n:i+1}))}"></div>`).join('')}
+ $('#names').innerHTML=Array.from({length:NP},(_,i)=>`<label style="color:${PC[i]}">${fmt(T.pname,{n:i+1})}</label><input type="text" data-i="${i}" maxlength="14" value="${esc(names[i]||'')}" placeholder="${esc(fmt(T.pname,{n:i+1}))}">`).join('')}
 $('#np').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;NP=+b.dataset.n;store.set('mf_np',NP);renderPlayers()};
 $('#names').oninput=e=>{const i=e.target.dataset.i;if(i==null)return;names[i]=e.target.value;store.set('mf_names',names)};
 $('#bparty').onclick=()=>{SND.click();renderPlayers();show('players')};
-$('#pgo').onclick=()=>{S={solo:false,cur:0,players:Array.from({length:NP},(_,i)=>({name:(names[i]||'').trim()||fmt(T.pname,{n:i+1}),av:PS.av(i),col:PC[i],total:0,songs:0}))};openSearch()};
-$('#bsolo').onclick=()=>{SND.click();S={solo:true,cur:0,players:[{name:(FAM()||{}).n||T.you,av:MEAV(),col:PC[0],total:0,songs:0}]};openSearch()};
+$('#pgo').onclick=()=>{S={solo:false,cur:0,players:Array.from({length:NP},(_,i)=>({name:(names[i]||'').trim()||fmt(T.pname,{n:i+1}),col:PC[i],total:0,songs:0}))};openSearch()};
+$('#bsolo').onclick=()=>{SND.click();S={solo:true,cur:0,players:[{name:T.you,col:PC[0],total:0,songs:0}]};openSearch()};
 /* ---------- recherche ---------- */
 let VT=store.get('mf_vt','k');/* k = karaoké (sans voix), l = avec paroles */
 function openSearch(){ac();show('search');const p=S.players[S.cur];
- $('#splayers').innerHTML=S.solo?'':S.players.map((q,i)=>`<span class="${i===S.cur?'cur':''}" style="--pc:${q.col}">${PS.draw(q.av)} ${esc(q.name)} · ${q.total}</span>`).join('');
- $('#stitle').innerHTML=S.solo?T.pick:fmt(T.pickP,{n:`<span style="color:${p.col}">${PS.draw(p.av)} ${esc(p.name)}</span>`});
+ $('#splayers').innerHTML=S.solo?'':S.players.map((q,i)=>`<span class="${i===S.cur?'cur':''}" style="--pc:${q.col}">${esc(q.name)} · ${q.total}</span>`).join('');
+ $('#stitle').innerHTML=S.solo?T.pick:fmt(T.pickP,{n:`<span style="color:${p.col}">${esc(p.name)}</span>`});
  $('#sq').placeholder=T.sph;$('#sq').value='';$('#sres').innerHTML='';$('#sstate').textContent=T.shint;
  $('#vtype').innerHTML=[['k',T.vk],['l',T.vl]].map(([k,n])=>`<button data-v="${k}" class="${VT===k?'on':''}">${n}</button>`).join('');
  const h=(prog.hist||[]).slice(0,6);$('#ideas').innerHTML=h.length?`<p class="hint" style="margin-top:16px">${T.recent}</p><div class="res">${h.map((x,i)=>`<button class="ri" data-h="${i}"><span class="e">🎵</span><div><b>${esc(x.t)}</b><small>${esc(x.a)} · ⭐ ${x.s}</small></div></button>`).join('')}</div>`:'';
@@ -239,33 +233,25 @@ $('#sres').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;$$('#sr
 /* ---------- YouTube : recherche par mots-clés ---------- */
 const INV=['https://inv.nadeko.net','https://invidious.nerdvpn.de','https://yewtu.be','https://invidious.privacyredirect.com','https://iv.melmac.space'];
 const PIP=['https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://api.piped.private.coffee'];
-let YERR='';
-/* vidéos déjà trouvées ou collées : gardées par chanson, pour ne pas refaire la recherche */
-const VK=()=>SONG.id+'|'+VT,vGet=()=>store.get('mf_vids',{})[VK()],vSet=v=>{const o=store.get('mf_vids',{});delete o[VK()];if(v)o[VK()]=v;const k=Object.keys(o);k.slice(0,Math.max(0,k.length-150)).forEach(x=>delete o[x]);store.set('mf_vids',o)};
-const unesc=t=>{const e=document.createElement('textarea');e.innerHTML=t;return e.value};
-async function ytSearch(q){const key=store.get('mf_ytkey','');YERR='';
- if(key){try{const j=await getJ('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(key));const r=(j.items||[]).map(x=>({id:x.id.videoId,t:unesc(x.snippet.title),a:unesc(x.snippet.channelTitle)}));if(r.length)return r}
-  catch(e){const c=+e.message;YERR=c===429||(c===403&&await keyState(key)==='ok')?'quota':c===400||c===403?'key':''}}
- /* serveurs publics : tous en même temps, le premier qui répond gagne */
- const one=async s=>{const [k,u]=s.split('|');let r;
-  if(k==='i'){const j=await getJ(u+'/api/v1/search?type=video&q='+encodeURIComponent(q),6000);r=j.filter(x=>x.videoId).map(x=>({id:x.videoId,t:x.title,a:x.author}))}
-  else{const j=await getJ(u+'/search?filter=videos&q='+encodeURIComponent(q),6000);r=(j.items||[]).filter(x=>x.url).map(x=>({id:(x.url.match(/v=([\w-]{11})/)||[])[1],t:x.title,a:x.uploaderName})).filter(x=>x.id)}
-  if(!r.length)throw 0;return r.slice(0,8)};
- try{return await Promise.any([...INV.map(u=>'i|'+u),...PIP.map(u=>'p|'+u)].map(one))}catch(e){return null}}
-/* essai léger de la clé : ne consomme pas de recherche */
-async function keyState(k){try{await getJ('https://www.googleapis.com/youtube/v3/videos?part=id&id=dQw4w9WgXcQ&key='+encodeURIComponent(k));return'ok'}catch(e){return /^4/.test(e.message)?'bad':'net'}}
+async function ytSearch(q){const key=store.get('mf_ytkey','');
+ if(key){try{const j=await getJ('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(key));const r=(j.items||[]).map(x=>({id:x.id.videoId,t:x.snippet.title,a:x.snippet.channelTitle,th:(x.snippet.thumbnails.default||{}).url}));if(r.length)return r}catch(e){}}
+ const last=store.get('mf_inst','');const list=[...(last?[last]:[]),...INV.map(u=>'i|'+u),...PIP.map(u=>'p|'+u)].filter((v,i,a)=>a.indexOf(v)===i);
+ for(const s of list){const [k,u]=s.split('|');try{let r;
+  if(k==='i'){const j=await getJ(u+'/api/v1/search?type=video&q='+encodeURIComponent(q),6000);r=j.filter(x=>x.videoId).map(x=>({id:x.videoId,t:x.title,a:x.author,d:x.lengthSeconds}))}
+  else{const j=await getJ(u+'/search?filter=videos&q='+encodeURIComponent(q),6000);r=(j.items||[]).filter(x=>x.url).map(x=>({id:(x.url.match(/v=([\w-]{11})/)||[])[1],t:x.title,a:x.uploaderName,d:x.duration})).filter(x=>x.id)}
+  if(r&&r.length){store.set('mf_inst',s);return r.slice(0,8)}}catch(e){}}
+ return null}
 const vidId=s=>{const m=String(s).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||String(s).match(/^([\w-]{11})$/);return m?m[1]:null};
 let SONG=null;
 async function chooseSong(x){SONG={id:x.id,t:x.trackName,a:x.artistName,dur:x.duration,lines:parseLRC(x.syncedLyrics)};
  if(SONG.lines.length<4){toast(T.noLyr);return}
- const old=vGet();if(old&&old.length){SONG.vids=old;SONG.vi=0;startSing();return}
  $('#sstate').textContent=T.ytSearch;
  const q=`${x.artistName} ${x.trackName} ${VT==='k'?T.kwK:T.kwL}`;
  const r=await ytSearch(q);
- if(r&&r.length){vSet(r);SONG.vids=r;SONG.vi=0;startSing();return}
+ if(r&&r.length){SONG.vids=r;SONG.vi=0;startSing();return}
  manualVideo(q)}
-function manualVideo(q){$('#sstate').textContent='';modal(`<div class="bige">📺</div><h3>${T.manT}</h3><p>${YERR==='quota'?T.quota:YERR==='key'?T.keyBad:T.manD}</p><a class="btn cyan" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="text-decoration:none">${T.manOpen}</a><input type="text" id="mlink" placeholder="https://youtu.be/…" style="margin-top:8px"><button class="btn gold" id="mok">${T.go}</button>${YERR==='quota'?'':`<button class="btn ghost" id="mkey">${T.auto}</button>`}<button class="btn ghost" id="mno">${T.back}</button>`);
- $('#mno').onclick=closeM;if($('#mkey'))$('#mkey').onclick=settings;$('#mok').onclick=()=>{const id=vidId($('#mlink').value);if(!id){$('#mlink').focus();return}closeM();SONG.vids=[{id,t:'',a:''}];vSet(SONG.vids);SONG.vi=0;startSing()}}
+function manualVideo(q){$('#sstate').textContent='';modal(`<div class="bige">📺</div><h3>${T.manT}</h3><p>${T.manD}</p><a class="btn cyan" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener" style="text-decoration:none">${T.manOpen}</a><input type="text" id="mlink" placeholder="https://youtu.be/…" style="margin-top:8px"><button class="btn gold" id="mok">${T.go}</button><button class="btn ghost" id="mno">${T.back}</button>`);
+ $('#mno').onclick=closeM;$('#mok').onclick=()=>{const id=vidId($('#mlink').value);if(!id){$('#mlink').focus();return}closeM();SONG.vids=[{id,t:'',a:''}];SONG.vi=0;startSing()}}
 /* ---------- paroles synchronisées ---------- */
 function parseLRC(txt){const out=[];String(txt||'').split(/\r?\n/).forEach(l=>{const ts=[...l.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];if(!ts.length)return;const text=l.replace(/\[[^\]]*\]/g,'').replace(/<\d+:\d+(?:\.\d+)?>/g,'').trim();ts.forEach(m=>out.push({t:+m[1]*60+ +m[2],x:text}))});
  out.sort((a,b)=>a.t-b.t);for(let i=0;i<out.length;i++){const n=out[i+1];out[i].e=n?Math.min(n.t,out[i].t+Math.max(2.5,Math.min(9,(n.t-out[i].t)))):out[i].t+5}
@@ -285,7 +271,7 @@ function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{if(window.
 /* ---------- chanter ---------- */
 let R=null;/* état de la chanson en cours */
 async function startSing(){closeM();show('sing');applyScene();const p=S.players[S.cur];
- $('#swho').innerHTML=`<span id="sface">${PS.draw(p.av)}</span> <span style="color:${p.col}">${esc(p.name)}</span> · ${esc(SONG.t)} — ${esc(SONG.a)}`;$('#sscr').textContent='0';$('#grade').textContent='';
+ $('#swho').innerHTML=`<span style="color:${p.col}">${esc(p.name)}</span> · ${esc(SONG.t)} — ${esc(SONG.a)}`;$('#sscr').textContent='0';$('#grade').textContent='';
  const off=store.get('mf_off',{})[SONG.id];
  R={i:-1,score:0,max:SONG.lines.length*100,combo:0,lines:SONG.lines.map(()=>({f:0,v:0,ps:[]})),off:off!=null?off:0,done:false,playing:false,errs:0,t0:0};showOff();
  $('#lyr').innerHTML=`<div class="ln wait">${T.micAsk}</div>`;
@@ -299,7 +285,7 @@ function mkPlayer(){const v=SONG.vids[SONG.vi];if(YT_P){try{YT_P.loadVideoById(v
   onReady:ev=>{try{ev.target.playVideo()}catch(e){}loop()},
   onStateChange:ev=>{R&&(R.playing=ev.data===1);if(ev.data===0&&R&&!R.done)finishSong()},
   onError:()=>{if(!R)return;SONG.vi++;if(SONG.vi<SONG.vids.length){toast(T.nextVid);try{YT_P.loadVideoById(SONG.vids[SONG.vi].id)}catch(e){}}else manualFail()}}})}
-function manualFail(){YERR='';vSet(null);toast(T.vidErr,3500);const q=`${SONG.a} ${SONG.t} ${VT==='k'?T.kwK:T.kwL}`;stopSing(true);show('search');manualVideo(q)}
+function manualFail(){toast(T.vidErr,3500);const q=`${SONG.a} ${SONG.t} ${VT==='k'?T.kwK:T.kwL}`;stopSing(true);show('search');manualVideo(q)}
 $('#other').onclick=()=>{if(!SONG||!SONG.vids)return;SONG.vi=(SONG.vi+1)%SONG.vids.length;toast(T.nextVid);try{YT_P.loadVideoById(SONG.vids[SONG.vi].id)}catch(e){}if(R){R.i=-1;R.score=0;R.combo=0;R.lines.forEach(l=>{l.f=0;l.v=0;l.ps=[]})}};
 function showOff(){$('#offv').textContent=(R.off>0?'+':'')+R.off.toFixed(1)+' s'}
 function setOff(d){if(!R)return;R.off=Math.round((R.off+d)*10)/10;showOff();const o=store.get('mf_off',{});o[SONG.id]=R.off;store.set('mf_off',o)}
@@ -316,18 +302,18 @@ function tick(){let t=0;try{t=YT_P.getCurrentTime()}catch(e){return}t-=R.off;
  if(i>=0){const l=L[i],p=Math.max(0,Math.min(1,(t-l.t)/Math.max(.5,l.e-l.t)));const c=$('#lyr .cur');if(c)c.style.setProperty('--p',(p*100).toFixed(1)+'%');if(t>l.e&&!$('#lyr .dots')&&L[i+1]&&L[i+1].t-t>3)drawLines(i,t,true)}
  else{const n=L[0].t-t;const d=$('#lyr .dots');if(d)d.textContent=n<=3?'●'.repeat(Math.max(1,Math.ceil(n))):'♪ ♪ ♪'}
  if(i===L.length-1&&t>L[i].e+1.5&&!R.done){let dur=0;try{dur=YT_P.getDuration()}catch(e){}if(!dur||t>dur-1)finishSong()}}
+const isRTL=x=>/[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(x||'');
+const lnH=(c,x,st)=>`<div class="ln ${c}${isRTL(x)?' rtl':''}" dir="${isRTL(x)?'rtl':'ltr'}"${st?` style="${st}"`:''}>${esc(x||'')}</div>`;
 function drawLines(i,t,gap){const L=SONG.lines,h=[];
- if(i<0){h.push(`<div class="dots">♪ ♪ ♪</div>`,`<div class="ln next">${esc(L[0].x)}</div>`)}
- else if(gap){h.push(`<div class="ln prev">${esc(L[i].x)}</div>`,`<div class="dots">♪ ♪ ♪</div>`,`<div class="ln next">${esc((L[i+1]||{}).x||'')}</div>`)}
- else{h.push(`<div class="ln prev">${esc(L[i-1]?L[i-1].x:'')}</div>`,`<div class="ln cur" style="--p:0%">${esc(L[i].x)}</div>`,`<div class="ln next">${esc(L[i+1]?L[i+1].x:'')}</div>`)}
+ if(i<0){h.push(`<div class="dots">♪ ♪ ♪</div>`,lnH('next',L[0].x))}
+ else if(gap){h.push(lnH('prev',L[i].x),`<div class="dots">♪ ♪ ♪</div>`,lnH('next',(L[i+1]||{}).x))}
+ else{h.push(lnH('prev',L[i-1]?L[i-1].x:''),lnH('cur',L[i].x,'--p:0%'),lnH('next',L[i+1]?L[i+1].x:''))}
  $('#lyr').innerHTML=h.join('')}
 function scoreLine(k){const st=R.lines[k];if(st.scored)return;st.scored=1;if(!R.mic||st.f<4)return;
  const ratio=Math.min(1,st.v/st.f*1.25);let stab=0;if(st.ps.length>4){let s=0,n=0;for(let j=1;j<st.ps.length;j++){const d=Math.abs(st.ps[j]-st.ps[j-1]);s+=Math.min(d,6);n++}stab=Math.max(0,1-(s/n)/3)}
  let pts=Math.round(100*ratio*(.65+.35*stab));if(pts>=65)R.combo++;else R.combo=0;const mult=R.combo>=6?1.5:R.combo>=3?1.2:1;const gain=Math.min(150,Math.round(pts*mult));R.score+=gain;
  $('#sscr').textContent=R.score;const g=pts>=85?[T.g4,'#3ddc97']:pts>=65?[T.g3,'#ffd23f']:pts>=35?[T.g2,'#00e5ff']:[T.g1,'#ff7ab6'];$('#grade').textContent=g[0]+(R.combo>=3?' ×'+mult:'');$('#grade').style.color=g[1];
- /* le personnage réagit à chaque ligne : ravi, content ou déçu */
- const sf=$('#sface'),av=S.players[S.cur].av;if(sf){sf.innerHTML=PS.draw(av,pts>=65?1:pts>=35?0:2);clearTimeout(scoreLine.t);scoreLine.t=setTimeout(()=>{if(sf.isConnected)sf.innerHTML=PS.draw(av)},1800)}
- if(pts>=85){PS.pop(av,1);popTxt(g[0],g[1]);SND.ok()}}
+ if(pts>=85){popTxt(g[0],g[1]);SND.ok()}}
 function stopSing(silent){if(R)R.done=true;cancelAnimationFrame(raf);try{YT_P&&YT_P.stopVideo()}catch(e){}}
 $('#squit').onclick=()=>{try{YT_P.pauseVideo()}catch(e){}modal(`<div class="bige">⏸️</div><h3>${T.pause}</h3><button class="btn gold" id="qc">${T.cont}</button><button class="btn" id="qe">${T.endSong}</button><button class="btn ghost" id="qq">${T.quit}</button>`);
  $('#qc').onclick=()=>{closeM();try{YT_P.playVideo()}catch(e){}};$('#qe').onclick=()=>{closeM();finishSong()};$('#qq').onclick=()=>{closeM();stopSing();openSearch()}};
@@ -344,7 +330,7 @@ function finishSong(){if(!R||R.done)return;if(R.i>=0)scoreLine(R.i);stopSing();
  if(!S.solo&&S.players.every(q=>q.songs>0)&&badge('party'))nb.push('party');if(S.players.reduce((a,q)=>a+q.songs,0)>=6&&badge('marathon'))nb.push('marathon');if(prog.stars5>=5&&badge('legend'))nb.push('legend');if(new Date().getHours()>=22&&badge('night'))nb.push('night');
  const l1=lvOf(prog.xp);saveP();SND.win();boom(st*50);
  const nsc=SCLV.findIndex(x=>x===l1);const unl=l1>l0&&nsc>0;
- modal(`<div class="bige">${PS.draw(p.av,!R.mic?0:st>=3?1:st===2?0:2)}${['😅','🙂','😃','🤩','🌟','👑'][st]}</div><h3>${esc(p.name)}</h3><div class="stars">${[1,2,3,4,5].map(k=>`<span>${k<=st?'⭐':'☆'}</span>`).join('')}</div>
+ modal(`<div class="bige">${['😅','🙂','😃','🤩','🌟','👑'][st]}</div><h3>${esc(p.name)}</h3><div class="stars">${[1,2,3,4,5].map(k=>`<span>${k<=st?'⭐':'☆'}</span>`).join('')}</div>
  <p style="font-size:26px;color:#fff;font-weight:900;margin:2px 0">${R.score} ${T.pts}</p>${R.mic?'':`<p>${T.noMicScore}</p>`}<p>+${xp} XP</p>
  ${l1>l0?`<div class="card" style="background:linear-gradient(135deg,#ff2e88,#7b2ff7)"><b style="font-size:20px">🎉 ${fmt(T.lvUp,{n:l1+1})}</b><br>${esc(T.titles[l1])}${unl?`<br>${T.newScene} ${SCENES[nsc].e} ${esc(T.scenes[nsc])}`:''}</div>`:''}
  ${nb.length?`<div class="card"><b>${T.newBadge}</b><br>${nb.map(k=>`${BADGES.find(b=>b[0]===k)[1]} ${esc(T.bdg[k][0])}`).join('<br>')}</div>`:''}
@@ -353,7 +339,7 @@ function finishSong(){if(!R||R.done)return;if(R.i>=0)scoreLine(R.i);stopSing();
  $('#fn').onclick=()=>{closeM();if(!S.solo)S.cur=(S.cur+1)%S.players.length;openSearch()};
  const fe=$('#fe');if(fe)fe.onclick=()=>{closeM();endParty()};$('#fh').onclick=()=>{closeM();if(!S.solo&&S.players.some(q=>q.songs))endParty();else{renderHome();show('home')}}}
 function endParty(){const ps=S.players.slice().sort((a,b)=>b.total-a.total);SND.win();boom(220);
- modal(`<div class="bige">${PS.draw(ps[0].av,1)}🏆</div><h3>${fmt(T.winner,{n:esc(ps[0].name)})}</h3><div class="pod">${ps.map((p,i)=>`<div><span>${['🥇','🥈','🥉','🎤','🎤','🎤'][i]} ${PS.draw(p.av,i?i===ps.length-1?2:0:1)} ${esc(p.name)}</span><span>${p.total}</span></div>`).join('')}</div><button class="btn gold" id="eh">${T.home}</button>`);
+ modal(`<div class="bige">🏆</div><h3>${fmt(T.winner,{n:esc(ps[0].name)})}</h3><div class="pod">${ps.map((p,i)=>`<div><span>${['🥇','🥈','🥉','🎤','🎤','🎤'][i]} ${esc(p.name)}</span><span>${p.total}</span></div>`).join('')}</div><button class="btn gold" id="eh">${T.home}</button>`);
  $('#eh').onclick=()=>{closeM();S=null;renderHome();show('home')}}
 /* ---------- parcours ---------- */
 $('#bprog').onclick=()=>{SND.click();const l=lvOf(prog.xp);
@@ -361,9 +347,8 @@ $('#bprog').onclick=()=>{SND.click();const l=lvOf(prog.xp);
  <h3 style="font-size:19px">${T.badges}</h3><div class="bdg">${BADGES.map(([k,e])=>`<div class="${prog.badges[k]?'':'off'}"><span>${e}</span>${esc(T.bdg[k][0])}<br><small style="opacity:.8">${esc(T.bdg[k][1])}</small></div>`).join('')}</div><button class="btn gold" id="mx">${T.ok}</button>`);
  $('#mx').onclick=()=>{closeM();renderHome()};$$('[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;if(lvOf(prog.xp)<SCLV[i])return;prog.scene=i;saveP();applyScene();$$('[data-s]').forEach(x=>x.classList.toggle('on',x===b))})};
 /* ---------- réglages ---------- */
-$('#bset').onclick=()=>settings();
-function settings(){SND.click();modal(`<h3>${T.settings}</h3><p style="text-align:start">${T.keyD}</p><input type="text" id="kin" value="${esc(store.get('mf_ytkey',''))}" placeholder="AIza…" autocomplete="off"><button class="btn gold" id="kok">${T.ok}</button><button class="btn ghost" id="mtest">🎤 ${T.micTest}</button><p id="mres"></p>`);
- $('#kok').onclick=async()=>{const k=$('#kin').value.trim(),o=$('#mres');if(!k){store.set('mf_ytkey','');closeM();return}o.textContent=T.keyTest;const z=await keyState(k);if(z!=='bad')store.set('mf_ytkey',k);if(o.isConnected)o.textContent=z==='ok'?'✅ '+T.keyOk:z==='bad'?'❌ '+T.keyBad:T.keyNet};
+$('#bset').onclick=()=>{SND.click();modal(`<h3>${T.settings}</h3><p style="text-align:start">${T.keyD}</p><input type="text" id="kin" value="${esc(store.get('mf_ytkey',''))}" placeholder="AIza…" autocomplete="off"><button class="btn gold" id="kok">${T.ok}</button><button class="btn ghost" id="mtest">🎤 ${T.micTest}</button><p id="mres"></p>`);
+ $('#kok').onclick=()=>{store.set('mf_ytkey',$('#kin').value.trim());closeM()};
  $('#mtest').onclick=async()=>{const ok=await micOn();if(!ok){$('#mres').textContent=T.noMic;return}await calibrate();let mx=0;const t0=performance.now();$('#mres').textContent=T.micSing;while(performance.now()-t0<3000){const m=micRead();if(m&&m.clar>.55&&m.rms>MIC.noise*2.2)mx++;await new Promise(r=>setTimeout(r,50))}$('#mres').textContent=mx>8?'✅ '+T.micOk:'🤔 '+T.micLow}};
 window.__NAV={home:()=>$('#home.on')&&!$('#modal.on'),back:()=>{if($('#modal.on')){const b=$('#qc')||$('#mno')||$('#mx');if(b)b.click();else closeM();return}if($('#sing.on')){$('#squit').click();return}if($('#search.on')){$('#sback').click();return}renderHome();show('home')}};
 /* installation */
