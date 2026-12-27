@@ -54,7 +54,7 @@ function mix(b,l,r,k='',p=''){
  /* compteurs : on additionne ce que chaque appareil a gagné depuis le dernier état commun */
  const lg=/^\d{4}-\d\d-\d\d$/.test(p)&&!k.endsWith('!');
  if(typeof l==='number'&&typeof r==='number'&&(lg||(typeof b==='number'&&CUMUL.test(k))))return Math.max(0,r+l-(b||0));
- if(eq(l,r)||(b!==undefined&&eq(l,b)))return r;if(b!==undefined&&eq(r,b))return l;
+ if((b!==undefined&&eq(l,b))||(!isO(l)&&eq(l,r)))return r;if(b!==undefined&&eq(r,b))return l;
  if(typeof l==='number'&&typeof r==='number')return Math.max(l,r);
  if(Array.isArray(l)&&Array.isArray(r)){
   if([...l,...r].every(x=>typeof x==='number'||x==null)&&!/seen|played/.test(k)){const n=Math.max(l.length,r.length);return Array.from({length:n},(_,i)=>Math.max(+l[i]||0,+r[i]||0))}
