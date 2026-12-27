@@ -91,6 +91,7 @@ body:has(#sing.on){overflow:hidden}
 .mbox h3{margin:6px 0;font-size:26px}.mbox p{color:var(--mute);font-weight:700}
 .bige{font-size:70px;line-height:1}
 .stars{font-size:40px;letter-spacing:3px;margin:4px 0}.stars span{display:inline-block;opacity:.2;transform:scale(.5);transition:.4s}.stars span.on{opacity:1;transform:none}
+.pface{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:var(--pb);display:inline-grid;place-items:center;font-size:28px;line-height:1}.pface .ps{height:43px;vertical-align:0}.bige .ps{height:1.6em;margin-inline-end:.12em}#sface{font-size:20px}#sface .ps{height:1.9em}
 .pod div{display:flex;justify-content:space-between;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;font-weight:900;font-size:17px;margin:6px 0}
 .pod div:first-child{background:linear-gradient(#ffe27a,#ffb703);color:#3a1a00;font-size:20px}
 .bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -159,6 +160,7 @@ a.hubl.hubl svg{width:24px;height:24px;flex:none}a.hubl.hubl:active{transform:tr
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="inst" id="inst"><img src="icon-192.png" alt=""><span data-t="install"></span><button id="ibtn" data-t="installb"></button><button class="x" id="ix">✕</button></div>
 
+<script src="perso.js"></script>
 <script>
 {
 const LANG='de';
@@ -194,25 +196,28 @@ function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
 function closeM(){$('#modal').classList.remove('on')}
 /* ---------- accueil ---------- */
 function renderHome(){applyScene();const l=lvOf(prog.xp),a=LVX[l],b=LVX[l+1]||a+1;
- $('#lvcard').innerHTML=`<span class="e">${SCENES[Math.min(SCENES.length-1,SCLV.filter(x=>x<=l).length-1)].e}</span><div style="flex:1"><b>${fmt(T.lvl,{n:l+1})} · ${esc(T.titles[l])}</b><small>${prog.xp} XP${l<LVX.length-1?' · '+fmt(T.nextAt,{n:b-prog.xp}):''}</small><div class="xpbar"><i style="width:${l<LVX.length-1?Math.min(100,(prog.xp-a)/(b-a)*100):100}%"></i></div></div>`;
+ $('#lvcard').innerHTML=`${FAM()?`<span class="pface" style="--pb:${PS.bg(MEAV())}">${PS.draw(MEAV())}</span>`:PS.btn('me')}<span class="e">${SCENES[Math.min(SCENES.length-1,SCLV.filter(x=>x<=l).length-1)].e}</span><div style="flex:1"><b>${fmt(T.lvl,{n:l+1})} · ${esc(T.titles[l])}</b><small>${prog.xp} XP${l<LVX.length-1?' · '+fmt(T.nextAt,{n:b-prog.xp}):''}</small><div class="xpbar"><i style="width:${l<LVX.length-1?Math.min(100,(prog.xp-a)/(b-a)*100):100}%"></i></div></div>`;
  $('#hbest').textContent=prog.songs?fmt(T.bestTxt,{n:prog.songs,b:prog.best}):''}
 $$('[data-home]').forEach(b=>b.onclick=()=>{renderHome();show('home')});
 /* ---------- joueurs ---------- */
+/* joueur choisi dans « Qui joue ? » sur la page des jeux (code famille) */
+const FAM=()=>{const F=store.get('jf_fam',null),p=F&&F.doc&&F.doc.p&&F.doc.p[F.cur];if(!p||p.x)return null;const m=/^p([1-4])$/.exec(p.a),a=m?PS.C[m[1]-1]:p.a;return{n:p.n,a:PS.ok(a)?a:PS.C[0]}};
+const MEAV=()=>{const f=FAM();return f?f.a:PS.av('me')};
 const PC=['#ff2e88','#00e5ff','#ffd23f','#3ddc97','#b388ff','#ff7a00'];
 let NP=store.get('mf_np',2),names=store.get('mf_names',['','','','','','']);
 let S=null;/* soirée : {players:[{name,col,total,songs}],cur,solo} */
 function renderPlayers(){$('#np').innerHTML=[2,3,4,5,6].map(n=>`<button data-n="${n}" class="${n===NP?'on':''}">${n}</button>`).join('');
- $('#names').innerHTML=Array.from({length:NP},(_,i)=>`<label style="color:${PC[i]}">${fmt(T.pname,{n:i+1})}</label><input type="text" data-i="${i}" maxlength="14" value="${esc(names[i]||'')}" placeholder="${esc(fmt(T.pname,{n:i+1}))}">`).join('')}
+ $('#names').innerHTML=Array.from({length:NP},(_,i)=>`<label style="color:${PC[i]}">${fmt(T.pname,{n:i+1})}</label><div class="ps-row">${PS.btn(i)}<input type="text" data-i="${i}" maxlength="14" value="${esc(names[i]||'')}" placeholder="${esc(fmt(T.pname,{n:i+1}))}"></div>`).join('')}
 $('#np').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;NP=+b.dataset.n;store.set('mf_np',NP);renderPlayers()};
 $('#names').oninput=e=>{const i=e.target.dataset.i;if(i==null)return;names[i]=e.target.value;store.set('mf_names',names)};
 $('#bparty').onclick=()=>{SND.click();renderPlayers();show('players')};
-$('#pgo').onclick=()=>{S={solo:false,cur:0,players:Array.from({length:NP},(_,i)=>({name:(names[i]||'').trim()||fmt(T.pname,{n:i+1}),col:PC[i],total:0,songs:0}))};openSearch()};
-$('#bsolo').onclick=()=>{SND.click();S={solo:true,cur:0,players:[{name:T.you,col:PC[0],total:0,songs:0}]};openSearch()};
+$('#pgo').onclick=()=>{S={solo:false,cur:0,players:Array.from({length:NP},(_,i)=>({name:(names[i]||'').trim()||fmt(T.pname,{n:i+1}),av:PS.av(i),col:PC[i],total:0,songs:0}))};openSearch()};
+$('#bsolo').onclick=()=>{SND.click();S={solo:true,cur:0,players:[{name:(FAM()||{}).n||T.you,av:MEAV(),col:PC[0],total:0,songs:0}]};openSearch()};
 /* ---------- recherche ---------- */
 let VT=store.get('mf_vt','k');/* k = karaoké (sans voix), l = avec paroles */
 function openSearch(){ac();show('search');const p=S.players[S.cur];
- $('#splayers').innerHTML=S.solo?'':S.players.map((q,i)=>`<span class="${i===S.cur?'cur':''}" style="--pc:${q.col}">${esc(q.name)} · ${q.total}</span>`).join('');
- $('#stitle').innerHTML=S.solo?T.pick:fmt(T.pickP,{n:`<span style="color:${p.col}">${esc(p.name)}</span>`});
+ $('#splayers').innerHTML=S.solo?'':S.players.map((q,i)=>`<span class="${i===S.cur?'cur':''}" style="--pc:${q.col}">${PS.draw(q.av)} ${esc(q.name)} · ${q.total}</span>`).join('');
+ $('#stitle').innerHTML=S.solo?T.pick:fmt(T.pickP,{n:`<span style="color:${p.col}">${PS.draw(p.av)} ${esc(p.name)}</span>`});
  $('#sq').placeholder=T.sph;$('#sq').value='';$('#sres').innerHTML='';$('#sstate').textContent=T.shint;
  $('#vtype').innerHTML=[['k',T.vk],['l',T.vl]].map(([k,n])=>`<button data-v="${k}" class="${VT===k?'on':''}">${n}</button>`).join('');
  const h=(prog.hist||[]).slice(0,6);$('#ideas').innerHTML=h.length?`<p class="hint" style="margin-top:16px">${T.recent}</p><div class="res">${h.map((x,i)=>`<button class="ri" data-h="${i}"><span class="e">🎵</span><div><b>${esc(x.t)}</b><small>${esc(x.a)} · ⭐ ${x.s}</small></div></button>`).join('')}</div>`:'';
@@ -280,7 +285,7 @@ function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{if(window.
 /* ---------- chanter ---------- */
 let R=null;/* état de la chanson en cours */
 async function startSing(){closeM();show('sing');applyScene();const p=S.players[S.cur];
- $('#swho').innerHTML=`<span style="color:${p.col}">${esc(p.name)}</span> · ${esc(SONG.t)} — ${esc(SONG.a)}`;$('#sscr').textContent='0';$('#grade').textContent='';
+ $('#swho').innerHTML=`<span id="sface">${PS.draw(p.av)}</span> <span style="color:${p.col}">${esc(p.name)}</span> · ${esc(SONG.t)} — ${esc(SONG.a)}`;$('#sscr').textContent='0';$('#grade').textContent='';
  const off=store.get('mf_off',{})[SONG.id];
  R={i:-1,score:0,max:SONG.lines.length*100,combo:0,lines:SONG.lines.map(()=>({f:0,v:0,ps:[]})),off:off!=null?off:0,done:false,playing:false,errs:0,t0:0};showOff();
  $('#lyr').innerHTML=`<div class="ln wait">${T.micAsk}</div>`;
@@ -320,7 +325,9 @@ function scoreLine(k){const st=R.lines[k];if(st.scored)return;st.scored=1;if(!R.
  const ratio=Math.min(1,st.v/st.f*1.25);let stab=0;if(st.ps.length>4){let s=0,n=0;for(let j=1;j<st.ps.length;j++){const d=Math.abs(st.ps[j]-st.ps[j-1]);s+=Math.min(d,6);n++}stab=Math.max(0,1-(s/n)/3)}
  let pts=Math.round(100*ratio*(.65+.35*stab));if(pts>=65)R.combo++;else R.combo=0;const mult=R.combo>=6?1.5:R.combo>=3?1.2:1;const gain=Math.min(150,Math.round(pts*mult));R.score+=gain;
  $('#sscr').textContent=R.score;const g=pts>=85?[T.g4,'#3ddc97']:pts>=65?[T.g3,'#ffd23f']:pts>=35?[T.g2,'#00e5ff']:[T.g1,'#ff7ab6'];$('#grade').textContent=g[0]+(R.combo>=3?' ×'+mult:'');$('#grade').style.color=g[1];
- if(pts>=85){popTxt(g[0],g[1]);SND.ok()}}
+ /* le personnage réagit à chaque ligne : ravi, content ou déçu */
+ const sf=$('#sface'),av=S.players[S.cur].av;if(sf){sf.innerHTML=PS.draw(av,pts>=65?1:pts>=35?0:2);clearTimeout(scoreLine.t);scoreLine.t=setTimeout(()=>{if(sf.isConnected)sf.innerHTML=PS.draw(av)},1800)}
+ if(pts>=85){PS.pop(av,1);popTxt(g[0],g[1]);SND.ok()}}
 function stopSing(silent){if(R)R.done=true;cancelAnimationFrame(raf);try{YT_P&&YT_P.stopVideo()}catch(e){}}
 $('#squit').onclick=()=>{try{YT_P.pauseVideo()}catch(e){}modal(`<div class="bige">⏸️</div><h3>${T.pause}</h3><button class="btn gold" id="qc">${T.cont}</button><button class="btn" id="qe">${T.endSong}</button><button class="btn ghost" id="qq">${T.quit}</button>`);
  $('#qc').onclick=()=>{closeM();try{YT_P.playVideo()}catch(e){}};$('#qe').onclick=()=>{closeM();finishSong()};$('#qq').onclick=()=>{closeM();stopSing();openSearch()}};
@@ -337,7 +344,7 @@ function finishSong(){if(!R||R.done)return;if(R.i>=0)scoreLine(R.i);stopSing();
  if(!S.solo&&S.players.every(q=>q.songs>0)&&badge('party'))nb.push('party');if(S.players.reduce((a,q)=>a+q.songs,0)>=6&&badge('marathon'))nb.push('marathon');if(prog.stars5>=5&&badge('legend'))nb.push('legend');if(new Date().getHours()>=22&&badge('night'))nb.push('night');
  const l1=lvOf(prog.xp);saveP();SND.win();boom(st*50);
  const nsc=SCLV.findIndex(x=>x===l1);const unl=l1>l0&&nsc>0;
- modal(`<div class="bige">${['😅','🙂','😃','🤩','🌟','👑'][st]}</div><h3>${esc(p.name)}</h3><div class="stars">${[1,2,3,4,5].map(k=>`<span>${k<=st?'⭐':'☆'}</span>`).join('')}</div>
+ modal(`<div class="bige">${PS.draw(p.av,!R.mic?0:st>=3?1:st===2?0:2)}${['😅','🙂','😃','🤩','🌟','👑'][st]}</div><h3>${esc(p.name)}</h3><div class="stars">${[1,2,3,4,5].map(k=>`<span>${k<=st?'⭐':'☆'}</span>`).join('')}</div>
  <p style="font-size:26px;color:#fff;font-weight:900;margin:2px 0">${R.score} ${T.pts}</p>${R.mic?'':`<p>${T.noMicScore}</p>`}<p>+${xp} XP</p>
  ${l1>l0?`<div class="card" style="background:linear-gradient(135deg,#ff2e88,#7b2ff7)"><b style="font-size:20px">🎉 ${fmt(T.lvUp,{n:l1+1})}</b><br>${esc(T.titles[l1])}${unl?`<br>${T.newScene} ${SCENES[nsc].e} ${esc(T.scenes[nsc])}`:''}</div>`:''}
  ${nb.length?`<div class="card"><b>${T.newBadge}</b><br>${nb.map(k=>`${BADGES.find(b=>b[0]===k)[1]} ${esc(T.bdg[k][0])}`).join('<br>')}</div>`:''}
@@ -346,7 +353,7 @@ function finishSong(){if(!R||R.done)return;if(R.i>=0)scoreLine(R.i);stopSing();
  $('#fn').onclick=()=>{closeM();if(!S.solo)S.cur=(S.cur+1)%S.players.length;openSearch()};
  const fe=$('#fe');if(fe)fe.onclick=()=>{closeM();endParty()};$('#fh').onclick=()=>{closeM();if(!S.solo&&S.players.some(q=>q.songs))endParty();else{renderHome();show('home')}}}
 function endParty(){const ps=S.players.slice().sort((a,b)=>b.total-a.total);SND.win();boom(220);
- modal(`<div class="bige">🏆</div><h3>${fmt(T.winner,{n:esc(ps[0].name)})}</h3><div class="pod">${ps.map((p,i)=>`<div><span>${['🥇','🥈','🥉','🎤','🎤','🎤'][i]} ${esc(p.name)}</span><span>${p.total}</span></div>`).join('')}</div><button class="btn gold" id="eh">${T.home}</button>`);
+ modal(`<div class="bige">${PS.draw(ps[0].av,1)}🏆</div><h3>${fmt(T.winner,{n:esc(ps[0].name)})}</h3><div class="pod">${ps.map((p,i)=>`<div><span>${['🥇','🥈','🥉','🎤','🎤','🎤'][i]} ${PS.draw(p.av,i?i===ps.length-1?2:0:1)} ${esc(p.name)}</span><span>${p.total}</span></div>`).join('')}</div><button class="btn gold" id="eh">${T.home}</button>`);
  $('#eh').onclick=()=>{closeM();S=null;renderHome();show('home')}}
 /* ---------- parcours ---------- */
 $('#bprog').onclick=()=>{SND.click();const l=lvOf(prog.xp);
