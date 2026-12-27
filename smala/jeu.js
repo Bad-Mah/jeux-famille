@@ -6,6 +6,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.codePointAt(0))>>>0;return h};
+/* questions ajoutées chaque jour (questions-plus.js) : toujours à la fin de chaque thème */
+try{const P=window.QP||{};for(const L in P)if(Array.isArray(P[L])&&window.QS&&QS[L])P[L].forEach(([x,q])=>{if(QS[L][x]&&!QS[L][x].includes(q))QS[L][x].push(q)})}catch(e){}
 let LANG='fr',T;try{LANG=localStorage.getItem('jeux_lang')||'fr'}catch(e){}if(!TX[LANG])LANG='fr';
 
 /* ---------- plateaux et surprises ---------- */
@@ -19,7 +21,18 @@ const BOARDS=[
  {e:'💼',bg:['#3a4a8c','#7d3c98'],tile:'#c9541c',deco:['☕','💻','📎','🔨','📌']},
  {e:'💘',bg:['#e0315e','#ef7f8d'],tile:'#7b2ff7',deco:['🌹','💌','🍫','💍','🕊️']},
  {e:'👵',bg:['#7b3fa0','#c2577f'],tile:'#1c8a8a',deco:['🧶','🍪','🕰️','🫖','🃏']},
- {e:'👑',bg:['#3a0a6b','#b8860b'],tile:'#c2185b',deco:['✨','🏆','💎','🎤','⭐']}];
+ {e:'👑',bg:['#3a0a6b','#b8860b'],tile:'#c2185b',deco:['✨','🏆','💎','🎤','⭐']},
+ /* saison 2 */
+ {"e": "⚽", "bg": ["#1f9d55", "#0b5e8a"], "tile": "#e0641b", "deco": ["⚽", "🏀", "🎾", "🏅", "🚴"]},
+ {"e": "🛒", "bg": ["#e65100", "#2e7d32"], "tile": "#1565c0", "deco": ["🛒", "🥖", "🧾", "🥫", "🍎"]},
+ {"e": "🚗", "bg": ["#c62828", "#283593"], "tile": "#f9a825", "deco": ["🚗", "⛽", "🚦", "🗺️", "🛣️"]},
+ {"e": "🧸", "bg": ["#ff6f91", "#ffb347"], "tile": "#2e86de", "deco": ["🧸", "🍼", "🎈", "🖍️", "🪀"]},
+ {"e": "🎄", "bg": ["#b71c1c", "#1b5e20"], "tile": "#f9a825", "deco": ["🎄", "🎅", "🎁", "⛄", "🔔"]},
+ {"e": "🎬", "bg": ["#1a1a2e", "#e94560"], "tile": "#f5a623", "deco": ["🎬", "🍿", "📺", "🎥", "⭐"]},
+ {"e": "🌦️", "bg": ["#0277bd", "#558b2f"], "tile": "#ff8f00", "deco": ["🌳", "🌧️", "🌈", "🍄", "🦔"]},
+ {"e": "👷", "bg": ["#ef6c00", "#37474f"], "tile": "#00897b", "deco": ["👩‍⚕️", "👨‍🚒", "👩‍🍳", "👮", "🧑‍🏫"]},
+ {"e": "🦸", "bg": ["#4a148c", "#00838f"], "tile": "#ffb300", "deco": ["🦸", "🧙", "🐉", "🪄", "🛸"]},
+ {"e": "🏙️", "bg": ["#263238", "#00acc1"], "tile": "#e91e63", "deco": ["🏙️", "🚇", "🚲", "🏪", "🚕"]}];
 const NL=BOARDS.length;
 const SP={x2:'✖️',coin:'🪙',hint:'🔍',heal:'🩹',time:'⏱️',bomb:'💣',open:'🗝️',x3:'🔥',jack:'💎'},SPK=Object.keys(SP);
 const spFor=lv=>SPK.slice(0,Math.min(SPK.length,lv+2));
@@ -119,11 +132,14 @@ function home(){const u=unlocked(),c=clan();theme(prog.stars[NL-1]?0:u);{const m
  $('#map').innerHTML=BOARDS.map((b,i)=>{const s=prog.stars[i]||0,lk=i>u;return`<button class="lv ${lk?'lock':''} ${i===u&&!s?'next':''}" data-lv="${i}" style="background:linear-gradient(150deg,${b.bg[0]},${b.bg[1]})"><span class="n">${i+1}</span><span class="e">${lk?'🔒':b.e}</span><b>${T.themes[i]}</b><span class="st">${lk?'':'★'.repeat(s)+'☆'.repeat(3-s)}</span></button>`}).join('')}
 $('#map').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const i=+b.dataset.lv;SND.click();i>unlocked()?toast('🔒 '+T.locked):intro(i)};
 on('bsolo',()=>{SND.click();intro(unlocked())});
+const _hNew=home;home=function(){_hNew();try{const q=window.QNEW,d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ if(q&&q.d===ds&&q.n&&store.get('sp_newseen','')!==ds){store.set('sp_newseen',ds);const m={fr:'🆕 {n} nouvelles questions aujourd’hui !',en:'🆕 {n} new questions today!',de:'🆕 {n} neue Fragen heute!',ar:'🆕 {n} أسئلة جديدة اليوم!'};setTimeout(()=>toast(fmt(m[LANG]||m.fr,{n:q.n}),3800),700)}}catch(e){}};
+
 function tro(k){if(prog.tro[k])return;prog.tro[k]=1;prog.coins+=50;saveP();setTimeout(()=>toast('🏆 '+T.tro[k][0]+' · 🪙 +50',2600),1300)}
 
 /* ---------- solo ---------- */
 function intro(lv){const b=BOARDS[lv],nw=lv?[SPK[lv+1]].filter(Boolean):SPK.slice(0,2),win=!prog.stars[lv];
- modal(`<div class="bige">${win?face(lv+2):b.e}</div><p style="margin:0">${fmt(T.lvl,{n:lv+1})}</p><h3>${b.e} ${T.themes[lv]}</h3>${win?`<p>${fmt(T.unlockC,{n:`<b style="color:var(--gold)">${T.names[lv+2]}</b>`})}</p>`:''}<p>${T.introD}</p>${nw.length?`<div class="card"><b>${T.newS}</b><br>${nw.map(k=>SP[k]+' '+T.sp[k]).join('<br>')}</div>`:''}<button class="btn gold" id="mgo1">${T.go}</button><button class="btn ghost" id="mno">${T.back}</button>`);
+ modal(`<div class="bige">${win&&CH[lv+2]?face(lv+2):b.e}</div><p style="margin:0">${fmt(T.lvl,{n:lv+1})}</p><h3>${b.e} ${T.themes[lv]}</h3>${win&&CH[lv+2]?`<p>${fmt(T.unlockC,{n:`<b style="color:var(--gold)">${T.names[lv+2]}</b>`})}</p>`:''}<p>${T.introD}</p>${nw.length?`<div class="card"><b>${T.newS}</b><br>${nw.map(k=>SP[k]+' '+T.sp[k]).join('<br>')}</div>`:''}<button class="btn gold" id="mgo1">${T.go}</button><button class="btn ghost" id="mno">${T.back}</button>`);
  on('mno',closeM);on('mgo1',()=>{closeM();newSolo(lv)})}
 function newSolo(lv){tok++;theme(lv);G={mode:'solo',lang:LANG,lv,refs:draw(lv,4),i:0,score:0,max:0,extra:0,stat:{full:0}};G.fin=draw('mix',5,G.refs);const P=G.refs.map(r=>parse(raw(r))),Q=G.fin.map(r=>parse(raw(r)));const m=P.reduce((a,q)=>a+q.a.reduce((x,y)=>x+y.p,0),0)+Q.reduce((a,q)=>a+q.a[0].p,0);G.goal=[.45,.62,.8].map(x=>Math.round(m*x/5)*5);startQ()}
 function saveRun(){const o={mode:G.mode,lang:LANG,lv:G.lv,refs:G.refs,fin:G.fin,i:G.i,score:G.score,extra:G.extra,goal:G.goal,stat:G.stat,teams:G.teams,rounds:G.rounds,voice:G.voice,lead:G.lead};store.set('sp_run',o)}
@@ -196,7 +212,7 @@ function reveal(qs,all,done){let tot=0,n=0;$('#fh').innerHTML=`<small>${T.total}
 function soloEnd(){store.set('sp_run',null);const lv=G.lv,sc=G.score,s=sc>=G.goal[2]?3:sc>=G.goal[1]?2:sc>=G.goal[0]?1:0,g=fmt(T.goalS,{a:G.goal[0],b:G.goal[1],c:G.goal[2]});prog.best[lv]=Math.max(prog.best[lv]||0,sc);
  if(!s){prog.coins+=20;saveP();SND.lose();modal(`<div class="bige sad">${face(clan().at(-1))}</div><h3>${T.lose}</h3><p style="color:#fff;font-size:22px">${sc} ${T.pts}</p><p>${fmt(T.loseD,{n:G.goal[0]})}</p><p>🪙 +20</p><button class="btn gold" id="e1">${T.retry}</button><button class="btn ghost" id="e2">${T.home}</button>`);on('e1',()=>{closeM();newSolo(lv)});on('e2',goHome);return}
  const first=!prog.stars[lv],nb=lv+1<NL&&first;prog.stars[lv]=Math.max(prog.stars[lv]||0,s);const c=Math.floor(sc/10)+s*30;prog.coins+=c;saveP();tro('first');if(s===3)tro('three');const n=clan().length;if(n>=7)tro('five');if(n>=12)tro('all');
- modal(`<div class="bige ${first?'happy':''}">${first?face(lv+2):BOARDS[lv].e}</div><h3>${T.win}</h3>${first?`<p style="color:var(--gold);font-size:18px">${fmt(T.joins,{n:T.names[lv+2]})}</p>`:''}<div class="stars">${[1,2,3].map(i=>`<span>${i<=s?'⭐':'☆'}</span>`).join('')}</div><p style="color:#fff;font-size:24px">${sc} ${T.pts}</p><p>${g}</p><p>🪙 +${c}</p><button class="btn pink" id="e0">🎁 ${T.chest}</button><button class="btn gold" id="e1" hidden>${nb?`${T.goNext} ${BOARDS[lv+1].e}`:T.home}</button><button class="btn ghost" id="e2">${T.home}</button>`);
+ modal(`<div class="bige ${first?'happy':''}">${first&&CH[lv+2]?face(lv+2):BOARDS[lv].e}</div><h3>${T.win}</h3>${first&&CH[lv+2]?`<p style="color:var(--gold);font-size:18px">${fmt(T.joins,{n:T.names[lv+2]})}</p>`:''}<div class="stars">${[1,2,3].map(i=>`<span>${i<=s?'⭐':'☆'}</span>`).join('')}</div><p style="color:#fff;font-size:24px">${sc} ${T.pts}</p><p>${g}</p><p>🪙 +${c}</p><button class="btn pink" id="e0">🎁 ${T.chest}</button><button class="btn gold" id="e1" hidden>${nb?`${T.goNext} ${BOARDS[lv+1].e}`:T.home}</button><button class="btn ghost" id="e2">${T.home}</button>`);
  $('#e2').hidden=!nb;SND.fan();boom(240);$$('.stars span').forEach((e,i)=>setTimeout(()=>e.classList.add('on'),300+i*300));
  on('e0',function(){const r=Math.random();let t;if(r<.4){const k=100+rnd(5)*50;prog.coins+=k;t='🪙 +'+k}else{const k=pick(['hint','rub','joker']);prog.inv[k]=(prog.inv[k]||0)+1;t=T.pw[k]+' +1'}saveP();SND.win();boom(110);$('#e0').outerHTML=`<p style="color:var(--gold);font-size:24px">✨ ${t}</p>`;$('#e1').hidden=false});
  on('e1',()=>{if(nb){closeM();tok++;home();show('home');intro(lv+1)}else goHome()});on('e2',goHome)}

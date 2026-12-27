@@ -92,3 +92,86 @@ QS.fr=[
 "Quelque chose qui coule|L'eau,rivière,robinet|Un bateau,titanic|Le nez|Le maquillage,mascara|Les larmes,larme|Le miel|Le fromage,camembert",
 "Un endroit où il faut faire la queue|Le supermarché,caisse,magasin|Un parc d'attractions,disney,manège|La poste|Les toilettes|La boulangerie|L'aéroport|Le cinéma"
 ]];
+/* Saison 2 : 10 nouveaux plateaux */
+QS.fr.push(...[
+[
+"Un sport qu'on regarde à la télé|Le football,foot|Le tennis|Le rugby|Le cyclisme,tour de france,vélo|Le basket,basketball|La formule 1,f1,course auto|Le handball,hand",
+"Quelque chose qu'on emporte à la salle de sport|Une bouteille d'eau,eau,gourde|Une serviette|Des baskets,chaussures,tennis|Un sac,sac de sport|Un casque,écouteurs|Un cadenas|Une tenue,jogging,short",
+"Ce que crie un supporter|But,goal|Allez,allez allez|Arbitre,arbitre vendu|Hors-jeu,hors jeu|Carton,carton rouge|On est les champions,champions|Penalty",
+"Une excuse pour ne pas faire de sport|Je suis fatigué,fatigue|Il pleut,pluie,mauvais temps|J'ai mal,mal au dos,blessure|Pas le temps,je n'ai pas le temps|Il fait froid,froid|Je commence lundi,lundi,demain|J'ai trop mangé",
+"Un sport qu'on pratique dans l'eau|La natation,nager|Le surf|Le water-polo,water polo|La plongée|Le kayak,canoë|L'aviron|Le ski nautique",
+"Quelque chose qu'on voit aux Jeux olympiques|Les anneaux,anneaux olympiques|La flamme,flamme olympique,torche|Des médailles,médaille|Le podium|Des drapeaux,drapeau|Les athlètes,sportifs|L'hymne,hymne national"
+],
+[
+"Un produit qu'on achète chaque semaine|Le pain,baguette|Le lait|Les œufs,oeufs|Le fromage|Les fruits,fruit,pommes,bananes|L'eau,bouteilles d'eau|Le papier toilette,pq",
+"Quelque chose qui énerve à la caisse|La queue,attendre,file d'attente|La personne qui compte ses pièces,pièces,monnaie|Le code qui ne marche pas,carte refusée,carte|L'article sans prix,prix|Une seule caisse ouverte,caisses fermées|Le chariot qui ne roule pas,chariot|Les bonbons pour les enfants,bonbons",
+"Un rayon où les enfants veulent toujours aller|Les bonbons,confiserie|Les jouets|Les gâteaux,biscuits|Les glaces,surgelés|Les céréales|Les boissons,sodas|Les magazines,livres",
+"Quelque chose qu'on oublie d'acheter|Le pain|Le lait|Le papier toilette,pq|Les œufs,oeufs|Le beurre|Le sel|Les piles",
+"Une chose qu'on trouve dans un chariot abandonné|Un ticket,ticket de caisse|Une liste de courses,liste|Un sac,sacs|Une pièce,jeton|Un doudou,jouet|Des prospectus,publicité|Une banane",
+"Ce qu'on fait en attendant à la caisse|Regarder son téléphone,téléphone|Lire les magazines,magazine|Regarder les autres chariots,chariots|Prendre des bonbons,bonbons,chewing-gum|Soupirer,râler|Compter ses articles|Discuter,parler"
+],
+[
+"Quelque chose qu'on trouve sur le siège arrière|Des miettes|Des jouets,jouet|Un siège auto,rehausseur,siège bébé|Des papiers de bonbons,papiers|Un sac,sacs|Un parapluie|Une couverture,plaid",
+"Quelque chose qu'on trouve dans la boîte à gants|Les papiers,carte grise,assurance|Des lunettes de soleil,lunettes|Une lampe,lampe torche|Des mouchoirs|Le manuel,notice|Un stylo|Des bonbons",
+"Une chose qui énerve au volant|Les bouchons,embouteillages,trafic|Celui qui ne met pas son clignotant,clignotant|Les feux rouges,feu rouge|Celui qui colle,coller|Chercher une place,se garer,parking|Les travaux|Les radars,radar",
+"Un jeu qu'on fait en voiture|Le jeu des plaques,plaques d'immatriculation|Ni oui ni non|Chanter,chansons|Devine à quoi je pense|Compter les voitures,voitures rouges|Le baccalauréat,petit bac|Dormir",
+"Quelque chose qu'on achète sur l'aire d'autoroute|Un café|Un sandwich|De l'essence,carburant,plein|Des bonbons|Une boisson,eau,soda|Des chips|Un magazine,journal",
+"Une chose qu'on oublie avant de partir en voiture|Fermer la porte,fermer à clé,clés|Le chargeur|Faire le plein,essence|Le GPS,gps|Les lunettes de soleil,lunettes|Éteindre la lumière,lumière|Aller aux toilettes,pipi"
+],
+[
+"Une excuse d'enfant pour ne pas aller se coucher|J'ai soif,soif,un verre d'eau,eau|J'ai pas sommeil,pas fatigué|J'ai peur,peur,monstre|Encore un dessin animé,dessin animé,télé|Encore une histoire,histoire|J'ai faim,faim|J'ai envie de faire pipi,pipi",
+"Ce qu'un enfant demande à Noël|Des jouets,jouet|Une console,jeu vidéo,switch|Un téléphone,portable|Un vélo,trottinette|Des lego,lego|Une poupée|Un chien,un chat,animal",
+"Une bêtise que font les enfants|Dessiner sur les murs,murs,dessiner sur le mur|Se couper les cheveux,couper les cheveux|Manger des bonbons en cachette,bonbons|Casser quelque chose,casser|Mettre de l'eau partout,inonder|Cacher les clés,clés|Se maquiller en cachette,maquillage",
+"Une question qu'un enfant pose tout le temps|Pourquoi|On mange quoi,quand est-ce qu'on mange|On arrive quand|Je peux avoir un bonbon,bonbon|Je peux jouer,jouer|Je peux regarder la télé,télé|D'où viennent les bébés,bébés",
+"Un endroit où un enfant se cache à cache-cache|Sous le lit,lit|Dans l'armoire,armoire,placard|Derrière le rideau,rideau|Derrière la porte,porte|Sous la table,table|Derrière le canapé,canapé|Dans la douche,baignoire",
+"Ce qu'on trouve dans un cartable|Une trousse|Des cahiers,cahier|Des livres,livre|Un goûter|Une gourde,bouteille|Des stylos,crayons|Un agenda,cahier de textes"
+],
+[
+"Un personnage qu'on voit à Noël|Le père Noël|Les lutins,lutin|Le renne,rennes|Le bonhomme de neige|Un ange,anges|Les rois mages|La mère Noël",
+"Un plat du repas de Noël|La dinde,dinde aux marrons|Le foie gras|La bûche,bûche de noël|Les huîtres|Le saumon,saumon fumé|Le chapon|Les marrons",
+"Une chanson qu'on chante à Noël|Vive le vent|Petit papa Noël|Douce nuit|Mon beau sapin|Il est né le divin enfant|Jingle bells|Le petit renne au nez rouge,petit renne",
+"Quelque chose qu'on fait le soir du 31 décembre|Compter à rebours,décompte|S'embrasser,bisous,bisou|Boire du champagne,champagne|Danser|Faire la fête,fête|Manger,réveillon|Regarder les feux d'artifice,feux d'artifice",
+"Quelque chose qu'on mange en janvier|La galette des rois,galette|Les restes,restes du réveillon|La soupe|Les crêpes|La raclette|La fondue|Des clémentines,oranges",
+"Quelque chose qu'on voit sur un marché de Noël|Du vin chaud|Des chalets,chalet|Des décorations|Des lumières|Le père Noël|Des crêpes,gaufres,churros|Une patinoire"
+],
+[
+"Quelque chose qu'on mange devant un film|Du pop-corn,popcorn|Des chips|Des bonbons|De la pizza,pizza|Du chocolat|Des glaces,glace|Des cacahuètes,apéro",
+"Un genre de film|L'action|La comédie|L'horreur,épouvante,film d'horreur|L'animation,dessin animé|La science-fiction,sf|Le policier,thriller|Le romantique,film d'amour",
+"Ce qui énerve au cinéma|Le téléphone qui sonne,téléphone|Les gens qui parlent,bavards|Celui qui est devant,grand devant|Le bruit du pop-corn,pop-corn|Les pubs,publicité|Le prix,cher|Celui qui donne des coups dans le siège,siège",
+"Une émission qu'on regarde en famille|Les jeux télévisés,jeu télé|Le journal,info|Les dessins animés|La météo|Les émissions de cuisine,cuisine|Les films|Le foot,match",
+"Ce qu'on fait pendant la pub|Aller aux toilettes,toilettes|Aller chercher à manger,frigo,manger|Zapper,changer de chaîne|Regarder son téléphone,téléphone|Faire la vaisselle|Parler|Se resservir à boire,boire",
+"Une raison de se disputer pour la télécommande|Le film,choisir le film|Le foot,match|Les infos|Le volume,son trop fort|Les dessins animés|Zapper tout le temps,zapper|L'émission préférée,série"
+],
+[
+"Quelque chose qu'on fait quand il pleut|Regarder la télé,télé|Jouer à des jeux de société,jeux de société|Dormir,faire la sieste|Lire|Sauter dans les flaques,flaques|Cuisiner,faire des gâteaux|Regarder un film,film",
+"Un animal qu'on voit en forêt|Un écureuil|Un cerf,biche|Un sanglier|Un renard|Des oiseaux,oiseau|Un hérisson|Un lapin",
+"Quelque chose qu'on ramasse en promenade|Des champignons|Des châtaignes,marrons|Des fleurs|Des cailloux,pierres|Des feuilles|Des mûres,fruits|Un bâton,branche",
+"Un mot pour dire qu'il fait très chaud|Canicule|Étouffant|Une fournaise,four|On crève de chaud,crever|Caniculaire|Torride|On fond,fondre",
+"Ce qu'on voit dans le ciel|Les nuages,nuage|Le soleil|Un avion|Des oiseaux|La lune|Les étoiles|Un arc-en-ciel",
+"Quelque chose qui fait peur pendant un orage|Le tonnerre|Les éclairs|La coupure de courant,panne,électricité|Le vent|La grêle|Un arbre qui tombe,arbre|Le bruit"
+],
+[
+"Un métier qu'on ne voudrait pas faire|Éboueur|Égoutier,égouts|Dentiste|Croque-mort,pompes funèbres|Laveur de vitres,vitres|Démineur|Agent de péage,péage",
+"Un métier où l'on porte un uniforme|Policier,police|Pompier|Militaire,soldat|Infirmier,infirmière|Pilote|Facteur|Cuisinier,chef",
+"Un métier où l'on se lève très tôt|Boulanger|Agriculteur,fermier|Facteur|Éboueur|Chauffeur de bus,chauffeur|Pêcheur|Infirmier,infirmière",
+"Un métier qu'on appelle en urgence|Plombier|Médecin,docteur|Serrurier|Pompier|Électricien|Dépanneur|Vétérinaire",
+"Un objet qu'on trouve dans la sacoche d'un médecin|Un stéthoscope|Un thermomètre|Un tensiomètre|Des pansements|Une seringue|Des médicaments|Une ordonnance",
+"Un métier qu'on voit à l'école|Professeur,maîtresse,instituteur|Directeur,directrice|Cantinière,cantine|Surveillant,pion|Infirmière scolaire,infirmière|Agent d'entretien,ménage|Gardien"
+],
+[
+"Un objet magique qu'on aimerait avoir|Une baguette magique,baguette|Un tapis volant|Une cape d'invisibilité,cape|Une lampe magique,lampe,génie|Des bottes de sept lieues,bottes|Un balai volant,balai|Une boule de cristal",
+"Un animal qu'on aimerait avoir chez soi s'il n'y avait aucune limite|Un lion|Un dauphin|Une licorne|Un panda|Un dragon|Un tigre|Un éléphant",
+"Un endroit où l'on rêve de partir|Les Maldives|Le Japon|New York,états-unis,amérique|Bora-Bora,tahiti|Disneyland,disney|L'Australie|Le Canada",
+"Une créature des contes et légendes|Un dragon|Une fée|Une sorcière|Un ogre|Une licorne|Un vampire|Un lutin",
+"Ce qu'on emporterait sur une île déserte|De l'eau|Un couteau|Un briquet,allumettes,feu|Un téléphone|Un livre|De la nourriture|Sa famille,son chéri,amoureux",
+"Ce qu'on demanderait à un génie|Être riche,argent|Être en bonne santé,santé|Plus de vœux,des voeux en plus|Être heureux,bonheur|Voler|Être immortel,ne jamais mourir|Une maison"
+],
+[
+"Un magasin qu'on trouve dans toutes les villes|La boulangerie|La pharmacie|Le supermarché|Le bureau de tabac,tabac|La banque|Le coiffeur|La poste",
+"Un moyen de transport en ville|Le bus|Le métro|Le tramway,tram|Le vélo|La voiture|La trottinette|Le taxi",
+"Un bruit qu'on entend en ville|Les klaxons,klaxon|Les sirènes,sirène,ambulance|Les voitures,circulation|Les travaux|Les gens qui parlent,gens|La musique|Les pigeons,oiseaux",
+"Ce qu'on trouve sur une place de village|L'église|La mairie|Une fontaine|Un café,bar|Le marché|Des bancs,banc|Le monument aux morts",
+"Une chose qu'on fait le samedi en ville|Faire les magasins,shopping|Boire un café,café|Aller au cinéma,cinéma|Aller au marché,marché|Manger au restaurant,restaurant|Se promener,balade|Aller chez le coiffeur",
+"Quelque chose qui énerve en ville|Les bouchons,embouteillages|Trouver une place,se garer|Le bruit|La pollution|Les crottes de chien,crottes|Le monde,la foule|Le prix du parking,parking"
+]
+]);
