@@ -145,7 +145,7 @@ function newSolo(lv){tok++;theme(lv);G={mode:'solo',lang:LANG,lv,refs:draw(lv,4)
 function saveRun(){const o={mode:G.mode,lang:LANG,lv:G.lv,refs:G.refs,fin:G.fin,i:G.i,score:G.score,extra:G.extra,goal:G.goal,stat:G.stat,teams:G.teams,rounds:G.rounds,voice:G.voice,lead:G.lead};store.set('sp_run',o)}
 function resume(r){if(r.refs.concat(r.fin||[]).some(x=>!raw(x))){store.set('sp_run',null);home();return}tok++;G=r;theme(G.lv);G.i>=G.refs.length?(G.mode==='solo'?soloFinal():multiEnd()):startQ()}
 function startQ(){const solo=G.mode!=='multi';if(G.mode!=='day')saveRun();
- G.q=parse(raw(G.refs[G.i]));G.x=0;G.pot=0;G.combo=0;G.lock=false;G.over=false;G.peek=false;G.last=-1;G.hist='';G.who=null;G.said='';G.step=(G.step||0)+1;G.hand=false;
+ G.q=parse(raw(G.refs[G.i]));G.x=0;G.pot=0;G.combo=0;G.lock=false;G.over=false;G.peek=false;G.last=-1;G.gift=-1;G.hist='';G.who=null;G.said='';G.step=(G.step||0)+1;G.hand=false;
  const ks=G.mode==='solo'?spFor(G.lv):['x2','x3','bomb','open','jack'],n=G.mode==='day'?0:G.mode==='multi'?1:1+Math.floor((G.lv+1)/3);
  shuffle(G.q.a.map((_,i)=>i).slice(1)).slice(0,n).forEach(i=>G.q.a[i].sp=pick(ks));
  if(!solo){G.mult=G.i===G.rounds-1?3:G.i===G.rounds-2?2:1;G.ph='buzz';G.cur=-1;G.best=null;G.tries=0;crowd($('#gc'),shuffle([...CH.keys()]).slice(0,6))}else{G.ph='play';crowd($('#gc'),clan().slice(-6))}
@@ -159,7 +159,7 @@ function render(){push();const multi=G.mode==='multi',a=G.q.a;
  $('#gx').innerHTML=[0,1,2].map(i=>`<i class="${i<G.x?'on':''}">✗</i>`).join('');
  $('#qb').textContent=G.q.q;const B=$('#board');B.style.gridTemplateRows=`repeat(${Math.ceil(a.length/2)},auto)`;
  const tap=multi&&G.voice&&!G.over&&G.ph!=='buzz'&&G.ph!=='choose';
- B.innerHTML=a.map((r,i)=>{const v=r.f||r.r;return`<button class="t ${r.f?'v':r.r?'r':''} ${i===G.last?'new':''} ${tap&&!v?'tap':''} ${G.peek&&!v?'peek':''}" data-i="${i}" ${tap&&!v?'':'tabindex="-1"'}>${v?`<span class="w" dir="auto">${esc(r.d)}</span><span class="p">${r.p}</span>`:G.peek?`<span class="no">${i+1}</span><span class="w" dir="auto">${esc(r.d)}</span>`:`<span class="no">${i+1}</span>${r.sp?'<span class="g">🎁</span>':''}`}</button>`}).join('');
+ B.innerHTML=a.map((r,i)=>{const v=r.f||r.r;return`<button class="t ${r.f?'v':r.r?'r':''} ${i===G.last?'new':''} ${i===G.gift?'new gift':''} ${tap&&!v?'tap':''} ${G.peek&&!v?'peek':''}" data-i="${i}" ${tap&&!v?'':'tabindex="-1"'}>${v?`<span class="w" dir="auto">${esc(r.d)}</span><span class="p">${r.p}</span>`:G.peek?`<span class="no">${i+1}</span><span class="w" dir="auto">${esc(r.d)}</span>`:`<span class="no">${i+1}</span>${r.sp?'<span class="g">🎁</span>':''}`}</button>`}).join('');
  const P=$('#pw');P.hidden=G.mode!=='solo'||G.over;if(!P.hidden)P.innerHTML=[['hint','🔍'],['rub','🧽'],['joker','🃏']].map(([k,e])=>`<button data-p="${k}" ${!prog.inv[k]||(k==='rub'&&!G.x)?'disabled':''}>${e} ${T.pw[k]} ×${prog.inv[k]||0}</button>`).join('')}
 function ctl(){push();const C=$('#ctl');
  if(G.over){C.innerHTML=`<button class="btn gold" id="cn">${T.next}</button>`;on('cn',nextQ);$('#cn').focus({preventScroll:true});return}
@@ -176,9 +176,9 @@ const left=()=>G.q.a.map((r,i)=>i).filter(i=>!G.q.a[i].f);
 function hit(i){if(!G||G.lock||G.over)return;const a=G.q.a[i];if(a&&a.f){toast(T.already);return}
  const solo=G.mode!=='multi';
  if(i<0){SND.bad();mood('sad');G.combo=0;G.hist+='🟥';if(solo||G.ph==='play')G.x++;cross(G.ph==='play'?G.x:1);render();say((G.said?G.said+' : ':'')+pick(T.miss),true);G.said='';G.lock=true;later(()=>{G.lock=false;solo?(G.x>=3?endQ():0):after(-1)},solo&&G.x<3?450:900);return}
- a.f=1;G.last=i;G.hist+='🟩';let p=a.p,m=i?pick(T.good):T.top;const sd=G.said;G.said='';if(!i){SND.top();boom(90);prog.top++;saveP();if(prog.top>=25)tro('top')}else SND.ding();mood('happy');
+ a.f=1;G.last=i;G.gift=-1;G.hist+='🟩';let p=a.p,m=i?pick(T.good):T.top;const sd=G.said;G.said='';if(!i){SND.top();boom(90);prog.top++;saveP();if(prog.top>=25)tro('top')}else SND.ding();mood('happy');
  if(G.mode==='solo'){G.combo++;if(G.combo>1){const b=(G.combo-1)*2;p+=b;m=fmt(T.combo,{n:G.combo,p:b})}}
- if(a.sp){const k=a.sp;m=SP[k]+' '+T.sp[k];later(SND.coin,250);if(k==='x2')p+=a.p;if(k==='x3')p+=a.p*2;if(k==='bomb'){p-=15;later(SND.bad,250)}if(k==='jack'){p+=50;boom(150)}if(k==='coin')prog.coins+=40;if(k==='hint')prog.inv.hint++;if(k==='heal')G.x=Math.max(0,G.x-1);if(k==='time')G.extra+=8;if(k==='open'){const l=left();if(l.length){const o=G.q.a[pick(l)];o.f=1;o.sp=null;p+=o.p}}saveP()}
+ if(a.sp){const k=a.sp;m=SP[k]+' '+T.sp[k];later(SND.coin,250);if(k==='x2')p+=a.p;if(k==='x3')p+=a.p*2;if(k==='bomb'){p-=15;later(SND.bad,250)}if(k==='jack'){p+=50;boom(150)}if(k==='coin')prog.coins+=40;if(k==='hint')prog.inv.hint++;if(k==='heal')G.x=Math.max(0,G.x-1);if(k==='time')G.extra+=8;if(k==='open'){const l=left();if(l.length){const j=pick(l),o=G.q.a[j];o.f=1;o.sp=null;p+=o.p;G.gift=j;m=SP[k]+' '+T.sp[k]+' : « '+o.d+' » (+'+o.p+')'}}saveP()}
  G.pot=Math.max(0,G.pot+p);render();say(sd?sd+' : '+m:m,true);
  if(solo){if(!left().length){G.lock=true;later(endQ,700)}}else{G.lock=true;later(()=>{G.lock=false;after(i)},800)}}
 $('#pw').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled||!G||G.lock||G.over)return;const k=b.dataset.p;prog.inv[k]--;saveP();
