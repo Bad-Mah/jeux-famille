@@ -15,7 +15,7 @@ Tous nos jeux mobiles réunis sous une seule icône.
 - 🎡 **Roue Fiesta** : roue à lettres, énigmes, récompenses et 10 plateaux
 - 👨‍👩‍👧‍👦 **Smala Party** : trouve les réponses les plus populaires, solo ou deux équipes, téléphones en buzzers sur la télé (dossier `smala`)
 - 🔦 **Qui a éteint le phare ?** : enquête sur une île au rythme des marées, solo ou jusqu'à 6
-- 🌼 **Le Jardin de Mamie** : douze jeux de mots en gros caractères et un jardin qui fleurit (dossier `mamie`)
+- 🌼 **Le Jardin de Mamie** : dix-huit jeux en gros caractères et un jardin qui fleurit (dossier `mamie`)
 - 🃏 **Cote mes cartes** : scanner, estimer et ranger ses cartes à collectionner (dossier `cartes`)
 
 ## L'installer
